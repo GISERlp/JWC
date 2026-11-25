@@ -1,0 +1,105 @@
+:root,
+[data-theme='lzu-blue'] {
+  /* Fluid proportional unit matching SDU 1920px = 100px cadence without breaking root rem a11y */
+  --u: clamp(68px, calc(100vw / 19.2), 100px);
+
+  /* Brand palette grounded in LZU captured style.css (#00356b, #0e3a69, #1e50a2) */
+  --brand-primary: #00356b;
+  --brand-primary-rgb: 0, 53, 107;
+  --brand-primary-deep: #072447;
+  --brand-primary-mid: #0e3a69;
+  --brand-accent: #1e50a2;
+  --brand-accent-light: #2b67c4;
+  --brand-gold: #c59a45;
+  --brand-gold-soft: #eecca2;
+  --brand-gold-tint: #f8f2e6;
+
+  /* 4-column Service Accordion heritage tones (harmonized LZU academic palette) */
+  --service-student: rgba(0, 53, 107, 0.9);
+  --service-student-solid: #00356b;
+  --service-teacher: rgba(197, 154, 69, 0.9);
+  --service-teacher-solid: #c59a45;
+  --service-academic: rgba(36, 91, 158, 0.9);
+  --service-academic-solid: #245b9e;
+  --service-social: rgba(184, 93, 66, 0.9);
+  --service-social-solid: #b85d42;
+
+  /* Surfaces & neutral hierarchy */
+  --surface-white: #ffffff;
+  --surface-paper: #f7f4f0;
+  --surface-paper-deep: #efeae2;
+  --surface-service-panel: rgba(245, 241, 235, 0.95);
+  --surface-scrim-top: linear-gradient(
+    to bottom,
+    rgba(4, 22, 46, 0.78) 0%,
+    rgba(4, 22, 46, 0.42) 55%,
+    rgba(4, 22, 46, 0) 100%
+  );
+  --surface-scrim-bottom: linear-gradient(
+    to top,
+    rgba(4, 20, 42, 0.72) 0%,
+    rgba(4, 20, 42, 0.25) 38%,
+    rgba(4, 20, 42, 0) 70%
+  );
+
+  /* Text tokens */
+  --text-primary: #2b2e34;
+  --text-secondary: #59606b;
+  --text-muted: #8b929c;
+  --text-inverse: #ffffff;
+  --text-inverse-soft: rgba(255, 255, 255, 0.78);
+
+  /* Borders & shadows */
+  --border-subtle: #e7e0d6;
+  --border-line: #e0e0e0;
+  --border-accent-soft: rgba(0, 53, 107, 0.2);
+  --shadow-card: 0 8px 24px rgba(0, 26, 56, 0.06);
+  --shadow-dropdown: 0 10px 28px rgba(0, 18, 42, 0.24);
+  --shadow-service: 0 12px 24px rgba(0, 20, 44, 0.14);
+
+  /* Typography stacks */
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-numeric: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif;
+
+  /* Geometry */
+  --container-home: min(94%, calc(16 * var(--u)));
+  --container-inner: min(94%, calc(15 * var(--u)));
+  --header-height: calc(1.25 * var(--u));
+  --nav-height: calc(0.68 * var(--u));
+  --service-height: calc(2.15 * var(--u));
+
+  /* Motion timings grounded in SDU source analysis */
+  --dur-fast: 300ms;
+  --dur-base: 500ms;
+  --dur-reveal: 750ms;
+  --dur-draw: 2000ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-header: 200;
+  --z-dropdown: 260;
+  --z-overlay: 900;
+  --z-modal: 1000;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --u: clamp(46px, calc(100vw / 10.5), 72px);
+    --container-home: 92%;
+    --container-inner: 92%;
+    --header-height: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --u: 52px;
+    --container-home: 92%;
+    --container-inner: 92%;
+    --header-height: 60px;
+  }
+}

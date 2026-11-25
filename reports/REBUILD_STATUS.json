@@ -1,0 +1,186 @@
+{
+  "project": "lzu_jwc_redesign",
+  "version": "V1",
+  "updated_at": "2026-11-25T17:35:00+08:00",
+  "workspace_root": "E:/frontend_rebuild_workflow",
+  "source_workspace": "E:/frontend_rebuild_workflow",
+  "project_root": "E:/frontend_rebuild_workflow/projects/lzu_jwc_redesign",
+  "frontend_root": "E:/frontend_rebuild_workflow/projects/lzu_jwc_redesign/frontend",
+  "git_baseline_commit": "28f33c6d4c5e0993141a638a9d7da9952e3af476",
+  "current_stage": "R8",
+  "next_resume_point": "V1 frozen locally; ready for Codex review or V2 data/rights integration.",
+  "status_dimensions": {
+    "evidence_status": "PARTIAL",
+    "evidence_type": "MIXED_LOCAL_STATIC_AND_P0_S_REF",
+    "implementation_status": "COMPLETED_V1",
+    "qa_status": "PASS",
+    "rights_status": "UNKNOWN"
+  },
+  "stages": {
+    "R0": {
+      "name": "接管盘点与可运行环境确认",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "reports/HANDOVER_INVENTORY_CN.md",
+        "reports/HANDOVER_MANIFEST.json",
+        "reports/REBUILD_STATUS.json",
+        "reports/REBUILD_PROGRESS_CN.md",
+        "frontend/start-dev.ps1",
+        "frontend/package.json"
+      ]
+    },
+    "R1": {
+      "name": "原站技术指纹与真实组件识别",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "design/original-stack-analysis.md",
+        "design/sdu-layout-tree.json",
+        "design/original-components.json",
+        "design/original-animation-config.json"
+      ]
+    },
+    "R2": {
+      "name": "设计系统与视觉基线",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "design/design-system.md",
+        "design/design-tokens.json",
+        "design/component-specs.json",
+        "design/animation-specs.json",
+        "design/resource-fallback-registry.json",
+        "frontend/src/styles/tokens.css",
+        "frontend/public/assets/decorative/qilian-mist-bg.svg",
+        "frontend/public/assets/decorative/campus-lattice-bg.svg",
+        "frontend/public/assets/decorative/footer-skyline.svg"
+      ]
+    },
+    "R3": {
+      "name": "兰大真实内容库与双源映射",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "content/lzu/asset-rights-manifest.json",
+        "design/component-content-mapping.json",
+        "frontend/src/types/portal.ts",
+        "frontend/src/types/assistant.ts",
+        "frontend/src/data/site.json",
+        "frontend/src/data/navigation.json",
+        "frontend/src/data/banners.json",
+        "frontend/src/data/services.json",
+        "frontend/src/data/notices.json",
+        "frontend/src/data/news.json",
+        "frontend/src/data/special-columns.json",
+        "frontend/src/data/characteristic-programs.json",
+        "frontend/src/data/teaching-style.json",
+        "frontend/src/data/impressions.json",
+        "frontend/src/data/quick-links.json",
+        "frontend/src/data/categories.json",
+        "frontend/src/data/footer.json"
+      ]
+    },
+    "R4": {
+      "name": "Vue 3 首页与公共组件",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "frontend/src/layouts/PortalLayout.vue",
+        "frontend/src/components/layout/PortalHeader.vue",
+        "frontend/src/components/layout/PortalFooter.vue",
+        "frontend/src/components/layout/BackToTopButton.vue",
+        "frontend/src/components/navigation/SearchDialog.vue",
+        "frontend/src/components/navigation/MobileNavDrawer.vue",
+        "frontend/src/components/home/HeroBanner.vue",
+        "frontend/src/components/home/ServiceAccordionBar.vue",
+        "frontend/src/components/home/NoticeGridSection.vue",
+        "frontend/src/components/home/TeachingNewsSection.vue",
+        "frontend/src/components/home/SpecialColumnsCarousel.vue",
+        "frontend/src/components/home/CharacteristicMatrixSection.vue",
+        "frontend/src/components/home/TeachingStyleCarousel.vue",
+        "frontend/src/components/home/CampusImpressionsSection.vue",
+        "frontend/src/components/home/QuickSystemsSection.vue",
+        "frontend/src/views/HomeView.vue"
+      ]
+    },
+    "R5": {
+      "name": "栏目、文章与真实跳转",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "frontend/src/router/index.ts",
+        "frontend/src/views/CategoryView.vue",
+        "frontend/src/views/ArticleView.vue",
+        "frontend/src/views/AssistantPlaceholderView.vue",
+        "frontend/src/views/NotFoundView.vue"
+      ]
+    },
+    "R6": {
+      "name": "动效与响应式专项",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "frontend/src/composables/useScrollReveal.ts",
+        "frontend/src/styles/animations.css",
+        "frontend/src/styles/responsive.css"
+      ]
+    },
+    "R7": {
+      "name": "浏览器视觉迭代与自动化验收",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "frontend/scripts/visual-audit.mjs",
+        "frontend/scripts/qa-artifacts.mjs",
+        "frontend/tests/portal.spec.ts",
+        "qa/screenshots/round-1/audit-summary.json",
+        "qa/screenshots/round-1-fixed/audit-summary.json",
+        "qa/screenshots/round-2/audit-summary.json",
+        "qa/screenshots/round-2-final/audit-summary.json",
+        "qa/comparisons/compare-home-1920x1080-sdu-vs-lzu.png",
+        "qa/comparisons/compare-dropdown-1920-sdu-vs-lzu.png",
+        "qa/comparisons/pixelmatch-report.json",
+        "qa/videos/lzu-portal-v1-walkthrough.mp4",
+        "qa/test-results/playwright-results.json"
+      ]
+    },
+    "R8": {
+      "name": "工程验收、冻结与本地交付",
+      "implementation_status": "DONE",
+      "qa_status": "PASS",
+      "outputs": [
+        "frontend/README.md",
+        "reports/VISUAL_ITERATION_CN.md",
+        "reports/REBUILD_V1_FINAL_REPORT_CN.md",
+        "reports/CODEX_REVIEW_HANDOFF_CN.md",
+        "reports/REBUILD_STATUS.json",
+        "reports/REBUILD_PROGRESS_CN.md"
+      ]
+    }
+  },
+  "qa_summary": {
+    "typecheck": "PASS (vue-tsc -b, 0 errors)",
+    "build": "PASS (vite v8.3.8, CSS 93.16 kB, JS 327.42 kB)",
+    "playwright_e2e": "PASS (6/6 passed in 32.2s)",
+    "offline_network_block": "PASS (0 console errors, 0 page errors, 0 failed local requests, 27/27 images loaded)",
+    "responsive_zero_overflow": "PASS (1920x1080, 1440x900, 1366x768, 768x1024, 390x844)",
+    "pixelmatch_reload_drift": "0 / 2073600 px (0%)",
+    "pixelmatch_service_tab_change": "98373 / 2073600 px (4.7441%)"
+  },
+  "missing_items": [
+    "SDU 26 CSS relative assets (fonts + decorative images/icons) -> resolved via local CSS/SVG fallback registry",
+    "SDU representative article page (permission BLOCKED) -> generic ArticleView inferred from nycss.css and labeled INFERRED",
+    "LZU verified publish dates & full article bodies -> honest non-fabricated presentation + official links",
+    "LZU 10 optimized local images reuse permission -> marked rights_status=UNKNOWN for non-public local prototype"
+  ],
+  "commands_executed": [
+    "git init -b main && git add -A && git commit (baseline 28f33c6)",
+    "node manifest generator -> reports/HANDOVER_MANIFEST.json",
+    "npm ci --prefer-offline && npm install swiper lucide-vue-next --prefer-offline",
+    "npm run typecheck && npm run build",
+    "node scripts/visual-audit.mjs round-1 / round-1-fixed / round-2 / round-2-final",
+    "node scripts/qa-artifacts.mjs http://127.0.0.1:4173",
+    "npm run test (playwright test -> 6/6 passed)"
+  ]
+}

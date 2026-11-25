@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-11-25T08:57:13.527Z",
+  "note": "Derived optimized local copies for prototype performance only; original files in capture/ remain completely untouched.",
+  "assets": [
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/logo.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/logo.png",
+      "original_bytes": 13851,
+      "original_sha256": "af78aaa524dd3e5cf104793045c5d691d0e5744ca75d264da15f3a22b5546327",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20231206162915.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/images/20231206162915.jpg",
+      "original_bytes": 1864218,
+      "original_sha256": "c2cb8342a8d2be0cf3cf13441825b823a6f80ef3cb08ae2eed08eb9cbf29f466",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20231206162934.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/images/20231206162934.jpg",
+      "original_bytes": 335210,
+      "original_sha256": "47fe8f5700648421cc52559c80f245c806df0cc227c9fda975ad8cf3becbbccb",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/banner.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/banner.png",
+      "original_bytes": 24108,
+      "original_sha256": "3a21b2237cca82dba57cc86762f75f57b954e0a5c1c42ba43ce77db1beafa6a1",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "ARCHIVED_ONLY_NOT_USED",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20261105181856.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20261105181856.jpg",
+      "original_bytes": 6423935,
+      "original_sha256": "dd758e3f1d7d0b5a8b3e7d127ccf74f8f4a2472597b8ca332cd8a08566ac4802",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20261008091126.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20261008091126.png",
+      "original_bytes": 2774707,
+      "original_sha256": "d2752578b64f832ab492f663a2fefd10073aba9e191c42fee020b6f070f00c32",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260910095230.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260910095230.jpg",
+      "original_bytes": 1614466,
+      "original_sha256": "0743b9343d62afeece76ac6390fca1f2f930511edbd83f5c39c7971edca9c799",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260615113138.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260615113138.jpg",
+      "original_bytes": 1354312,
+      "original_sha256": "861e2ef4efc1e3f467901697021ee8027dd3cc711d0688b7070248d1d2162f11",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260529114624.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260529114624.jpg",
+      "original_bytes": 4807761,
+      "original_sha256": "80a97fbea4070b18034b33031403cab3bbc81c0237d4397d929b2eb0591e7648",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260416204105.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260416204105.png",
+      "original_bytes": 1135776,
+      "original_sha256": "1fbd1750c8ea03dd2f5464745a757706da736399410f34bd22115cfab1de4708",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/foot.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/foot.png",
+      "original_bytes": 6851,
+      "original_sha256": "6f9005b0fff8e3f5e58ad653f818016dd246288b6d13ddc3cd8fa308ee936269",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "ARCHIVED_ONLY_NOT_USED",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    },
+    {
+      "original_local_path": "capture/lzu_content_source/lzu-home-20261125_files/sy-logo.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/sy-logo.png",
+      "original_bytes": 6112,
+      "original_sha256": "cfa8b41cc5da009614ce4230c7cb9b1235b9d8f6c932ab7c250a534341bc8116",
+      "rights_status": "UNKNOWN",
+      "usage_in_v1": "PROTOTYPE_LOCAL_COPY",
+      "public_release_clearance": "REQUIRED_BEFORE_PUBLIC_DEPLOY"
+    }
+  ]
+}

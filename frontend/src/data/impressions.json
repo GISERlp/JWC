@@ -1,0 +1,62 @@
+[
+  {
+    "id": "imp-1",
+    "title": "至公堂 · 百年兰大文脉地标",
+    "caption": "校园地标",
+    "image": "/assets/banners/banner-zhigongtang.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "localRoute": "/category/jigoushezhi",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  },
+  {
+    "id": "imp-2",
+    "title": "2026年秋季学期第2次本科教学工作例会",
+    "caption": "教学动态",
+    "image": "/assets/news/news-20261105-meeting.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1105/339830.html",
+    "localRoute": "/article/news-1",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  },
+  {
+    "id": "imp-3",
+    "title": "本科为本 固本跃升 · 教学工作专题会议",
+    "caption": "教改研讨",
+    "image": "/assets/news/news-20260930-autumn-meeting.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/tongzhigonggao/2026/0930/337936.html",
+    "localRoute": "/article/news-3",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  },
+  {
+    "id": "imp-4",
+    "title": "庆祝第42个教师节 · 致敬师道 立德树人",
+    "caption": "师道传承",
+    "image": "/assets/news/news-20260910-teachers-day.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0910/336887.html",
+    "localRoute": "/article/news-5",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  },
+  {
+    "id": "imp-5",
+    "title": "教务处党支部与网信办党支部联合主题党日",
+    "caption": "支部建设",
+    "image": "/assets/news/news-20260615-party-day.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhibujianshe/2026/0615/333181.html",
+    "localRoute": "/article/news-7",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  },
+  {
+    "id": "imp-6",
+    "title": "现代化校园教学建筑与育人空间",
+    "caption": "校园风貌",
+    "image": "/assets/banners/banner-campus-courtyard.jpg",
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "localRoute": "/category/zhuanyeshezhi",
+    "targetType": "local",
+    "rightsStatus": "UNKNOWN"
+  }
+]

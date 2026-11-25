@@ -1,0 +1,172 @@
+{
+  "address": "兰州市天水南路222号（730000）",
+  "postcode": "730000",
+  "phone": "0931-8912165",
+  "email": "jwcoffice@lzu.edu.cn",
+  "fax": "0931-8912165",
+  "supervisionHotline": "0931-8912436",
+  "supervisionEmail": "jcb@lzu.edu.cn",
+  "linkGroups": [
+    {
+      "id": "sys-links",
+      "title": "校内业务系统",
+      "items": [
+        {
+          "label": "本科教育教学审核评估网",
+          "href": "https://shpg.lzu.edu.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "教务管理信息系统",
+          "href": "http://jwk.lzu.edu.cn/academic/login/lzu/loginIds6Valid.jsp",
+          "targetType": "external"
+        },
+        {
+          "label": "注册管理信息系统",
+          "href": "https://zczx.lzu.edu.cn/register/lzindex/login/loginIds6Valid.jsp",
+          "targetType": "external"
+        },
+        {
+          "label": "网络教学综合平台",
+          "href": "https://jwc.lzu.edu.cn/wljxzhpt/index.html",
+          "targetType": "external"
+        },
+        {
+          "label": "教师教学发展中心",
+          "href": "http://lzu.ctld.chaoxing.com/portal",
+          "targetType": "external"
+        },
+        {
+          "label": "本科招生网",
+          "href": "http://zsb.lzu.edu.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "教学质量与改革工程平台",
+          "href": "https://jwc.lzu.edu.cn/jxzlygggcpt/index.html",
+          "targetType": "external"
+        },
+        {
+          "label": "毕业设计（论文）管理系统",
+          "href": "https://co2.cnki.net/Login.html?dp=lzu&r=1644891318929",
+          "targetType": "external"
+        }
+      ]
+    },
+    {
+      "id": "special-links",
+      "title": "教务专题栏目",
+      "items": [
+        {
+          "label": "本科教育教学审核评估网",
+          "href": "https://shpg.lzu.edu.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "2023年暑期工作会议材料",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/2023nsqgzhycl/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "暑期学校",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/shuqixuexiao/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "一流本科建设",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/yiliubenkejianshe/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "教学节专题",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/jiaoxuejiezhuanti/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "“3468”工程专栏",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/3468gczl/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "高等理科教育研讨会",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/gdlkjyyth/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "教育教学工作会议",
+          "href": "https://jwc.lzu.edu.cn/zhuantilanmu/jyjxgzhy/index.html",
+          "targetType": "official"
+        }
+      ]
+    },
+    {
+      "id": "feature-links",
+      "title": "特色培养与风采",
+      "items": [
+        {
+          "label": "拔尖人才培养试验计划",
+          "href": "https://jwc.lzu.edu.cn/tesepeiyang/bjrcpysyjh/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "国家基础学科人才培养基地",
+          "href": "https://jwc.lzu.edu.cn/tesepeiyang/gjjcxkrcpyjd/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "本研贯通人才培养计划",
+          "href": "https://jwc.lzu.edu.cn/tesepeiyang/bygtrcpyjh/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "微专业建设",
+          "href": "https://jwc.lzu.edu.cn/zhuanyeshezhi/weizhuanye/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "辅修专业与辅修学位",
+          "href": "https://jwc.lzu.edu.cn/zhuanyeshezhi/fxzyhfxxsxw/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "名师风采",
+          "href": "https://jwc.lzu.edu.cn/jiaoxuefengcai/mingshifengcai/index.html",
+          "targetType": "official"
+        },
+        {
+          "label": "教学成果奖",
+          "href": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuechengguojiang/index.html",
+          "targetType": "official"
+        }
+      ]
+    },
+    {
+      "id": "friend-links",
+      "title": "友情链接",
+      "items": [
+        {
+          "label": "中国教育在线",
+          "href": "https://www.eol.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "中国高等教育学生信息网",
+          "href": "https://www.chsi.com.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "中华人民共和国教育部",
+          "href": "http://www.moe.gov.cn/",
+          "targetType": "external"
+        },
+        {
+          "label": "兰州大学官网",
+          "href": "http://www.lzu.edu.cn/",
+          "targetType": "official"
+        }
+      ]
+    }
+  ],
+  "copyright": "兰州大学教务处门户重建 V1 演示原型｜内容观察基线：2026-11-25",
+  "prototypeDisclaimer": "本页面为本地独立运行的 Vue 3 前端改造原型，非兰州大学教务处正式官方网站，不提供账号登录认证，不采集任何个人凭据。"
+}

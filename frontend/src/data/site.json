@@ -1,0 +1,39 @@
+{
+  "schoolName": "兰州大学",
+  "departmentName": "教务处",
+  "englishName": "ACADEMIC AFFAIRS OFFICE · LANZHOU UNIVERSITY",
+  "fullTitle": "兰州大学教务处",
+  "officialSiteUrl": "https://jwc.lzu.edu.cn/",
+  "logoPath": "/assets/branding/lzu-logo-white.png",
+  "govBadgePath": "/assets/branding/lzu-gov-badge.png",
+  "govBadgeUrl": "http://bszs.conac.cn/sitename?method=show&id=5701B3C7A3E46C8FE053022819AC1458",
+  "observedBaselineDate": "2026-11-25",
+  "prototypeNotice": "独立本地前端改造演示原型（非兰州大学教务处正式官网 · 不采集账号凭据）",
+  "utilityLinks": [
+    {
+      "id": "lzu-home",
+      "label": "兰大首页",
+      "href": "http://www.lzu.edu.cn/",
+      "targetType": "official"
+    },
+    {
+      "id": "jwc-home",
+      "label": "原官网入口",
+      "href": "https://jwc.lzu.edu.cn/",
+      "targetType": "official"
+    },
+    {
+      "id": "dean-mail",
+      "label": "处长信箱",
+      "href": "mailto:jwcoffice@lzu.edu.cn",
+      "targetType": "official"
+    },
+    {
+      "id": "notices-shortcut",
+      "label": "通知公告",
+      "href": "/category/tongzhigonggao",
+      "localRoute": "/category/tongzhigonggao",
+      "targetType": "local"
+    }
+  ]
+}

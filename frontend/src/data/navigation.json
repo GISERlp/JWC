@@ -1,0 +1,439 @@
+[
+  {
+    "id": "home",
+    "name": "网站首页",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "targetType": "local",
+    "localRoute": "/",
+    "verificationStatus": "VERIFIED",
+    "children": []
+  },
+  {
+    "id": "jigoushezhi",
+    "name": "机构设置",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/index.html",
+    "targetType": "local",
+    "localRoute": "/category/jigoushezhi",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "jigoushezhi-1",
+        "name": "教务处简介",
+        "parentId": "jigoushezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/jiaowuchujianjie/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jigoushezhi?sub=%E6%95%99%E5%8A%A1%E5%A4%84%E7%AE%80%E4%BB%8B",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jigoushezhi-2",
+        "name": "科室职责",
+        "parentId": "jigoushezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/keshizhize/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jigoushezhi?sub=%E7%A7%91%E5%AE%A4%E8%81%8C%E8%B4%A3",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jigoushezhi-3",
+        "name": "内部规程",
+        "parentId": "jigoushezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/neibuguicheng/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jigoushezhi?sub=%E5%86%85%E9%83%A8%E8%A7%84%E7%A8%8B",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jigoushezhi-4",
+        "name": "联系方式",
+        "parentId": "jigoushezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/lianxifangshi/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jigoushezhi?sub=%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "guizhangzhidu",
+    "name": "规章制度",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/index.html",
+    "targetType": "local",
+    "localRoute": "/category/guizhangzhidu",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "guizhangzhidu-1",
+        "name": "教学管理",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaoxueguanli/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E6%95%99%E5%AD%A6%E7%AE%A1%E7%90%86",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-2",
+        "name": "课程建设",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/kechengjianshe/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E8%AF%BE%E7%A8%8B%E5%BB%BA%E8%AE%BE",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-3",
+        "name": "教学研究与教学改革",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/jxyjyjxgg/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-4",
+        "name": "实践教学",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/shijianjiaoxue/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E5%AE%9E%E8%B7%B5%E6%95%99%E5%AD%A6",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-5",
+        "name": "学籍注册",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/xuejizhuce/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E5%AD%A6%E7%B1%8D%E6%B3%A8%E5%86%8C",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-6",
+        "name": "教学质量管理",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaoxuezhiliangguanli/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E6%95%99%E5%AD%A6%E8%B4%A8%E9%87%8F%E7%AE%A1%E7%90%86",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "guizhangzhidu-7",
+        "name": "毕业与学位",
+        "parentId": "guizhangzhidu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/biyeyuxuewei/index.html",
+        "targetType": "official",
+        "localRoute": "/category/guizhangzhidu?sub=%E6%AF%95%E4%B8%9A%E4%B8%8E%E5%AD%A6%E4%BD%8D",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "zhuanyeshezhi",
+    "name": "专业设置",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/index.html",
+    "targetType": "local",
+    "localRoute": "/category/zhuanyeshezhi",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "zhuanyeshezhi-1",
+        "name": "微专业",
+        "parentId": "zhuanyeshezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/weizhuanye/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuanyeshezhi?sub=%E5%BE%AE%E4%B8%93%E4%B8%9A",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuanyeshezhi-2",
+        "name": "辅修专业和辅修学士学位",
+        "parentId": "zhuanyeshezhi",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/fxzyhfxxsxw/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuanyeshezhi?sub=%E8%BE%85%E4%BF%AE%E4%B8%93%E4%B8%9A%E5%92%8C%E8%BE%85%E4%BF%AE%E5%AD%A6%E5%A3%AB%E5%AD%A6%E4%BD%8D",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "zhuantilanmu",
+    "name": "专题栏目",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/index.html",
+    "targetType": "local",
+    "localRoute": "/category/zhuantilanmu",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "zhuantilanmu-1",
+        "name": "本科教育教学审核评估网",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://shpg.lzu.edu.cn/",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E6%9C%AC%E7%A7%91%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E5%AE%A1%E6%A0%B8%E8%AF%84%E4%BC%B0%E7%BD%91",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-2",
+        "name": "2023年暑期工作会议材料",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/2023nsqgzhycl/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=2023%E5%B9%B4%E6%9A%91%E6%9C%9F%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E6%9D%90%E6%96%99",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-3",
+        "name": "暑期学校",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/shuqixuexiao/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E6%9A%91%E6%9C%9F%E5%AD%A6%E6%A0%A1",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-4",
+        "name": "一流本科建设",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/yiliubenkejianshe/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E4%B8%80%E6%B5%81%E6%9C%AC%E7%A7%91%E5%BB%BA%E8%AE%BE",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-5",
+        "name": "教学节专题",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/jiaoxuejiezhuanti/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E6%95%99%E5%AD%A6%E8%8A%82%E4%B8%93%E9%A2%98",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-6",
+        "name": "“3468”工程专栏",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/3468gczl/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E2%80%9C3468%E2%80%9D%E5%B7%A5%E7%A8%8B%E4%B8%93%E6%A0%8F",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-7",
+        "name": "高等理科教育研讨会",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/gdlkjyyth/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E9%AB%98%E7%AD%89%E7%90%86%E7%A7%91%E6%95%99%E8%82%B2%E7%A0%94%E8%AE%A8%E4%BC%9A",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "zhuantilanmu-8",
+        "name": "教育教学工作会议",
+        "parentId": "zhuantilanmu",
+        "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/jyjxgzhy/index.html",
+        "targetType": "official",
+        "localRoute": "/category/zhuantilanmu?sub=%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "wenjianhuibian",
+    "name": "文件汇编",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/wenjianhuibian/index.html",
+    "targetType": "local",
+    "localRoute": "/category/wenjianhuibian",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "wenjianhuibian-1",
+        "name": "省部级文件",
+        "parentId": "wenjianhuibian",
+        "sourceUrl": "https://jwc.lzu.edu.cn/wenjianhuibian/shengbujiwenjian/index.html",
+        "targetType": "official",
+        "localRoute": "/category/wenjianhuibian?sub=%E7%9C%81%E9%83%A8%E7%BA%A7%E6%96%87%E4%BB%B6",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "wenjianhuibian-2",
+        "name": "校内文件",
+        "parentId": "wenjianhuibian",
+        "sourceUrl": "https://jwc.lzu.edu.cn/wenjianhuibian/xiaoneiwenjian/index.html",
+        "targetType": "official",
+        "localRoute": "/category/wenjianhuibian?sub=%E6%A0%A1%E5%86%85%E6%96%87%E4%BB%B6",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "tesepeiyang",
+    "name": "特色培养",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/index.html",
+    "targetType": "local",
+    "localRoute": "/category/tesepeiyang",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "tesepeiyang-1",
+        "name": "拔尖人才培养试验计划",
+        "parentId": "tesepeiyang",
+        "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/bjrcpysyjh/index.html",
+        "targetType": "official",
+        "localRoute": "/category/tesepeiyang?sub=%E6%8B%94%E5%B0%96%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%AF%95%E9%AA%8C%E8%AE%A1%E5%88%92",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "tesepeiyang-2",
+        "name": "国家基础学科人才培养基地",
+        "parentId": "tesepeiyang",
+        "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/gjjcxkrcpyjd/index.html",
+        "targetType": "official",
+        "localRoute": "/category/tesepeiyang?sub=%E5%9B%BD%E5%AE%B6%E5%9F%BA%E7%A1%80%E5%AD%A6%E7%A7%91%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E5%9F%BA%E5%9C%B0",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "tesepeiyang-3",
+        "name": "本研贯通人才培养计划",
+        "parentId": "tesepeiyang",
+        "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/bygtrcpyjh/index.html",
+        "targetType": "official",
+        "localRoute": "/category/tesepeiyang?sub=%E6%9C%AC%E7%A0%94%E8%B4%AF%E9%80%9A%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%AE%A1%E5%88%92",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "jiaoxuefengcai",
+    "name": "教学风采",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/index.html",
+    "targetType": "local",
+    "localRoute": "/category/jiaoxuefengcai",
+    "verificationStatus": "VERIFIED",
+    "children": [
+      {
+        "id": "jiaoxuefengcai-1",
+        "name": "治学大家谈",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://news.lzu.edu.cn/zt/xxfyfk/zhixuedajiatan/182,1.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E6%B2%BB%E5%AD%A6%E5%A4%A7%E5%AE%B6%E8%B0%88",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-2",
+        "name": "名师风采",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/mingshifengcai/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E5%90%8D%E5%B8%88%E9%A3%8E%E9%87%87",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-3",
+        "name": "线上教学",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/xianshangjiaoxue/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E7%BA%BF%E4%B8%8A%E6%95%99%E5%AD%A6",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-4",
+        "name": "疫情下的“教”与“学”",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yqxdjyx/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E7%96%AB%E6%83%85%E4%B8%8B%E7%9A%84%E2%80%9C%E6%95%99%E2%80%9D%E4%B8%8E%E2%80%9C%E5%AD%A6%E2%80%9D",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-5",
+        "name": "云上会客厅",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yunshanghuiketing/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E4%BA%91%E4%B8%8A%E4%BC%9A%E5%AE%A2%E5%8E%85",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-6",
+        "name": "隆基教育教学奖",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/ljjyjxj/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E9%9A%86%E5%9F%BA%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E5%A5%96",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-7",
+        "name": "本科教育教学组织管理奖",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/bkjyjxzzglj/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E6%9C%AC%E7%A7%91%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E7%BB%84%E7%BB%87%E7%AE%A1%E7%90%86%E5%A5%96",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      },
+      {
+        "id": "jiaoxuefengcai-8",
+        "name": "“有治”教学奖",
+        "parentId": "jiaoxuefengcai",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yzjxj/index.html",
+        "targetType": "official",
+        "localRoute": "/category/jiaoxuefengcai?sub=%E2%80%9C%E6%9C%89%E6%B2%BB%E2%80%9D%E6%95%99%E5%AD%A6%E5%A5%96",
+        "verificationStatus": "VERIFIED",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "zhibujianshe",
+    "name": "支部建设",
+    "parentId": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhibujianshe/index.html",
+    "targetType": "local",
+    "localRoute": "/category/zhibujianshe",
+    "verificationStatus": "VERIFIED",
+    "children": []
+  }
+]
