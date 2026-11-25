@@ -1,0 +1,34 @@
+@media (max-width: 1024px) {
+  .portal-section-title {
+    justify-content: flex-start;
+    padding-right: 96px;
+  }
+
+  .portal-section-title__inner {
+    text-align: left;
+  }
+
+  .portal-section-title__heading {
+    font-size: 26px;
+  }
+
+  .portal-section-title__en {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .portal-section-title__more {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-section-title__heading {
+    font-size: 22px;
+  }
+
+  .portal-section-title__en {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "student",
+    "slug": "xueshengfuwu",
+    "name": "学生服务",
+    "englishName": "Student Services",
+    "iconKey": "student",
+    "colorToken": "var(--service-student)",
+    "solidColor": "var(--service-student-solid)",
+    "categoryRoute": "/category/xueshengfuwu",
+    "items": [
+      {
+        "id": "student-1",
+        "title": "课程介绍",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/kechengjieshao/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-2",
+        "title": "学生选课",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengxuanke/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-3",
+        "title": "学生注册",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengzhuce/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-4",
+        "title": "转专业",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/zhuanzhuanye/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-5",
+        "title": "自助打印（在读证明、成绩单）",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/zzdyzdzmcjd/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-6",
+        "title": "网上学习资源",
+        "sourceUrl": "http://202.201.13.240/moocresource/index/index.jsp",
+        "targetType": "external",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-7",
+        "title": "学业发展及学委联合会",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xyfzjxwlhh/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-8",
+        "title": "学生办事流程",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengbanshiliucheng/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-9",
+        "title": "学生常用资源下载",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xscyzyxz/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "student-10",
+        "title": "学科专业竞赛",
+        "sourceUrl": "https://jwc.lzu.edu.cn/xueshengfuwu/xuekezhuanyejingsai/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      }
+    ]
+  },
+  {
+    "id": "teacher",
+    "slug": "jiaoshifuwu",
+    "name": "教师服务",
+    "englishName": "Faculty Services",
+    "iconKey": "teacher",
+    "colorToken": "var(--service-teacher)",
+    "solidColor": "var(--service-teacher-solid)",
+    "categoryRoute": "/category/jiaoshifuwu",
+    "items": [
+      {
+        "id": "teacher-1",
+        "title": "教学成果奖",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuechengguojiang/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-2",
+        "title": "教学规范",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxueguifan/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-3",
+        "title": "教学项目及奖项申报",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jxxmjjxsb/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-4",
+        "title": "教师发展",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshifazhan/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-5",
+        "title": "教学任务查询",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuerenwuchaxun/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-6",
+        "title": "教师办事流程",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshibanshiliucheng/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-7",
+        "title": "教师常用资源",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshichangyongziyuan/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-8",
+        "title": "课程思政教学设计展示",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/kcszjxsjzs/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "teacher-9",
+        "title": "教材建设",
+        "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaocaijianshe/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      }
+    ]
+  },
+  {
+    "id": "academic",
+    "slug": "jiaowufuwu",
+    "name": "教务服务",
+    "englishName": "Academic Services",
+    "iconKey": "academic",
+    "colorToken": "var(--service-academic)",
+    "solidColor": "var(--service-academic-solid)",
+    "categoryRoute": "/category/jiaowufuwu",
+    "items": [
+      {
+        "id": "academic-1",
+        "title": "校历安排",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/xiaolianpai/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-2",
+        "title": "服务时间",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/xiaochefuwu/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-3",
+        "title": "教学安排查询",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/jiaoxueanpaichaxun/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-4",
+        "title": "办事流程查询",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/banshiliuchengchaxun/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-5",
+        "title": "常用资源下载",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/changyongziyuanxiazai/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-6",
+        "title": "教授开放日",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/jiaoshoukaifangri/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-7",
+        "title": "流动的跨学科课堂",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/lddkxkkt/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-8",
+        "title": "榆中校区办公时间",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaowufuwu/yzxqbgsj/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "academic-9",
+        "title": "本科教学动态",
+        "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/benkejiaoxuedongtai/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      }
+    ]
+  },
+  {
+    "id": "social",
+    "slug": "shehuifuwu",
+    "name": "社会服务",
+    "englishName": "Public & Alumni Services",
+    "iconKey": "social",
+    "colorToken": "var(--service-social)",
+    "solidColor": "var(--service-social-solid)",
+    "categoryRoute": "/category/shehuifuwu",
+    "items": [
+      {
+        "id": "social-1",
+        "title": "毕业生成绩单事务办理",
+        "sourceUrl": "https://dag.lzu.edu.cn/chadangzhinan/changjianwenti/index.html",
+        "targetType": "external",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "social-2",
+        "title": "学历事务办理",
+        "sourceUrl": "https://jwc.lzu.edu.cn/shehuifuwu/xuelishiwubanli/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "social-3",
+        "title": "毕业生档案查询",
+        "sourceUrl": "https://jwc.lzu.edu.cn/shehuifuwu/bysdacx/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      },
+      {
+        "id": "social-4",
+        "title": "考试中心",
+        "sourceUrl": "https://jwc.lzu.edu.cn/tongzhigonggao/kaoshizhongxin/index.html",
+        "targetType": "official",
+        "verificationStatus": "VERIFIED"
+      }
+    ]
+  }
+]

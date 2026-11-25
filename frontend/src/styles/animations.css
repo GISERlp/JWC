@@ -1,0 +1,83 @@
+/* Scroll reveal (progressive enhancement — never traps elements invisible) */
+.reveal-block {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal-block.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-right'] {
+  transform: translateX(-28px);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-left'] {
+  transform: translateX(28px);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-down'] {
+  transform: translateY(-20px);
+}
+
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* SDU-referenced keyframes */
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(0.92, 1.08);
+  }
+  50% {
+    transform: scale(1.08, 0.92);
+  }
+  75% {
+    transform: scale(0.96, 1.04);
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Reduced motion support (R6 mandatory requirement) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-block,
+  .reveal-block.reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

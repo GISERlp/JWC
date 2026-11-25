@@ -1,0 +1,98 @@
+[
+  {
+    "id": "style-1",
+    "title": "治学大家谈",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 01",
+    "description": "聆听兰大名师大家的治学心得与育人思考，传承严谨求实的学术品格。",
+    "accentColor": "#00356b",
+    "sourceUrl": "https://news.lzu.edu.cn/zt/xxfyfk/zhixuedajiatan/182,1.html",
+    "targetType": "external",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-2",
+    "title": "名师风采",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 02",
+    "description": "集中展现兰州大学教学名师潜心育人、深耕课堂的榜样力量。",
+    "accentColor": "#1b4d89",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/mingshifengcai/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-3",
+    "title": "线上教学",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 03",
+    "description": "汇总在线课程建设、混合式教学改革与智慧课堂示范实践。",
+    "accentColor": "#0f6974",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/xianshangjiaoxue/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-4",
+    "title": "疫情下的“教”与“学”",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 04",
+    "description": "记录特殊时期停课不停教、停课不停学的教学探索与实践经验。",
+    "accentColor": "#8b5e34",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yqxdjyx/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-5",
+    "title": "云上会客厅",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 05",
+    "description": "搭建跨学科教学对话平台，交流本科人才培养与课堂创新体会。",
+    "accentColor": "#245b9e",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yunshanghuiketing/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-6",
+    "title": "隆基教育教学奖",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 06",
+    "description": "表彰长期坚守教学一线、教学业绩突出的优秀教师与团队。",
+    "accentColor": "#9c6a24",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/ljjyjxj/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-7",
+    "title": "本科教育教学组织管理奖",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 07",
+    "description": "激励在基层教学组织建设与教学质量保障中表现突出的管理集体。",
+    "accentColor": "#2c5e4f",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/bkjyjxzzglj/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  },
+  {
+    "id": "style-8",
+    "title": "“有治”教学奖",
+    "subtitle": "教学风采栏目",
+    "tag": "风采 08",
+    "description": "弘扬重教兴学传统，展示兰州大学青年教师课堂教学改革风采。",
+    "accentColor": "#3d4c73",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yzjxj/index.html",
+    "targetType": "official",
+    "localRoute": "/category/jiaoxuefengcai",
+    "evidenceStatus": "INFERRED"
+  }
+]

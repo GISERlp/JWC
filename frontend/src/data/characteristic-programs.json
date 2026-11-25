@@ -1,0 +1,73 @@
+[
+  {
+    "id": "cp-1",
+    "title": "拔尖人才培养试验计划",
+    "shortTag": "特色培养",
+    "iconKey": "top-talent",
+    "bgColor": "rgba(0, 53, 107, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/bjrcpysyjh/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-2",
+    "title": "国家基础学科人才培养基地",
+    "shortTag": "基础基地",
+    "iconKey": "base",
+    "bgColor": "rgba(184, 93, 66, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/gjjcxkrcpyjd/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-3",
+    "title": "本研贯通人才培养计划",
+    "shortTag": "本研贯通",
+    "iconKey": "pathway",
+    "bgColor": "rgba(24, 78, 104, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/bygtrcpyjh/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-4",
+    "title": "微专业建设",
+    "shortTag": "专业设置",
+    "iconKey": "micro",
+    "bgColor": "rgba(255, 255, 255, 0.95)",
+    "isLightTile": true,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/weizhuanye/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-5",
+    "title": "辅修专业与辅修学位",
+    "shortTag": "复合培养",
+    "iconKey": "minor",
+    "bgColor": "rgba(197, 140, 44, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/fxzyhfxxsxw/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-6",
+    "title": "名师风采",
+    "shortTag": "教学风采",
+    "iconKey": "mentor",
+    "bgColor": "rgba(66, 108, 72, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/mingshifengcai/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  },
+  {
+    "id": "cp-7",
+    "title": "教学成果奖",
+    "shortTag": "教师服务",
+    "iconKey": "award",
+    "bgColor": "rgba(36, 91, 158, 0.92)",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuechengguojiang/index.html",
+    "targetType": "official",
+    "evidenceStatus": "VERIFIED"
+  }
+]

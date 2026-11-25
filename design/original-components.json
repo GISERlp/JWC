@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-11-25",
+  "source_analysis": "design/original-stack-analysis.md",
+  "components": [
+    {
+      "id": "PortalHeader",
+      "sdu_selector": ".top_bg#fixedNav",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "behaviors": ["sticky scroll state (.fixedNav when scrollY > 0)", "hover/focus level-2 dropdown (300ms scaleY + opacity)", "search modal trigger"]
+    },
+    {
+      "id": "SearchDialog",
+      "sdu_selector": ".search-dialog-box",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["full-screen backdrop height transition", "local instant search across LZU news/notices/services/nav", "Esc & close button rotation (180deg)"]
+    },
+    {
+      "id": "MobileNavDrawer",
+      "sdu_selector": ".phone_header",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "OFFLINE"],
+      "behaviors": ["visible <=1024px", "full-screen slide/fade drawer", "accordion level-2 menus with rotating chevron", "inline mobile search"]
+    },
+    {
+      "id": "HeroBanner",
+      "sdu_selector": ".banner",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "behaviors": ["Swiper loop 6000ms/500ms", "Ken Burns active slide scale(1->1.05) 6s linear", "hover edge arrows", "custom pagination above service bar", "accessible pause/resume control"]
+    },
+    {
+      "id": "ServiceAccordionBar",
+      "sdu_selector": ".fw",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "behaviors": ["4-group accordion (12.5% -> 62.5%, 500ms ease-out)", "mouseenter/click/focus switch", "raised architectural crown silhouette", "3-column warm paper service link grid", "mobile tab-drawer enhancement (INFERRED)"]
+    },
+    {
+      "id": "SectionTitle",
+      "sdu_selector": ".titlecon",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["two-tone serif Chinese heading (40px)", "English em-dash subtitle (16px)", "right '查看更多' link with hover translateX(5px)"]
+    },
+    {
+      "id": "NoticeGridSection",
+      "sdu_selector": ".notice",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["3x2 desktop grid, 1-col mobile", "vertical pill tag", "honest meta/index block (no fabricated dates)", "left-to-right white hover fill sweep 500ms"]
+    },
+    {
+      "id": "TeachingNewsSection",
+      "sdu_selector": ".news",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["left Swiper photo carousel (4500ms, 1 slide, hover zoom 1.1)", "right 5-item timeline list with vertical track & dot hover highlight"]
+    },
+    {
+      "id": "SpecialColumnsCarousel",
+      "sdu_selector": ".fc",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["4-col Swiper desktop (autoplay=false), 1-col mobile (4500ms)", "even-card 0.45rem downward stagger", "hover image scale(1.1)"]
+    },
+    {
+      "id": "CharacteristicMatrixSection",
+      "sdu_selector": ".tebg > .te",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["7 staggered colored tiles (5-col checkerboard desktop, 3-col tablet/mobile)", "inline SVG drawLine 2s hover animation", "3D perspective tile interaction"]
+    },
+    {
+      "id": "TeachingStyleCarousel",
+      "sdu_selector": ".Student",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["5-col Swiper desktop (autoplay=false), 2-col tablet (4500ms), 1-col mobile", "portrait 129% card + left vertical rule with brand accent + terminal dot"]
+    },
+    {
+      "id": "CampusImpressionsSection",
+      "sdu_selector": ".reflectionbg > .reflection",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["6-tile curated asymmetric collage desktop, responsive 2-col stack mobile", "bottom gradient caption + hover image zoom 1.1"]
+    },
+    {
+      "id": "QuickSystemsSection",
+      "sdu_selector": ".media (adapted for LZU 8 systems)",
+      "evidence_status": "INFERRED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["Preserves SDU editorial mosaic visual language while exposing all 8 verified LZU quick-entry systems cleanly without dropping any business entry"]
+    },
+    {
+      "id": "PortalFooter",
+      "sdu_selector": ".footerbg + .g-top",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "behaviors": ["skyline silhouette top", "centered white logo", "upward dropdown link groups (hover desktop / click all devices)", "contact items with icons", "prototype disclaimer", "floating back-to-top button (>200px, 500ms)"]
+    },
+    {
+      "id": "CategoryListTemplate",
+      "sdu_selector": ".nybanner + .nyMain (.nyLeft + .nyRight + .nynotice/.nynews + .pb_sys_common)",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["overlapping left sidebar (-1.6rem)", "active white floating nav row", "breadcrumb", "alternating notice list with hover solid-brand badge", "interactive pagination"]
+    },
+    {
+      "id": "ArticleDetailTemplate",
+      "sdu_selector": ".nynewsxqbg > .nynewsxq (.arc-tit + .nytxtcont + .arc-sib_cont)",
+      "evidence_status": "INFERRED",
+      "evidence_type": ["SOURCE_CODE"],
+      "behaviors": ["centered white card reading layout inferred from nycss.css", "honest uncaptured-body fallback notice with direct official LZU source button", "prev/next + circular back button"]
+    }
+  ]
+}

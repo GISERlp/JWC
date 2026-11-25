@@ -1,0 +1,57 @@
+{
+  "source": "https://jwc.lzu.edu.cn/",
+  "observed": "2026-11-25",
+  "status": "PARTIAL",
+  "note": "仅收录首页无障碍树可见的未截断标题；日期未验证，不从 URL 推断。未访问原文。",
+  "items": [
+    {
+      "title": "学校召开2026年秋季学期第2次本科教学工作例会",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1105/339830.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "教务处组织开展2026级本科新生学习委员培训",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1023/339025.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "学校召开2026年秋季学期第1次本科教学工作例会",
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/2026/0930/337936.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "兰州大学召开2026年秋季学期教育教学发展顾问工作会议",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0918/337402.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "庆祝第42个教师节",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0910/336887.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "教务处党支部与网信办党支部联合开展主题党日活动",
+      "url": "https://jwc.lzu.edu.cn/zhibujianshe/2026/0615/333181.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    },
+    {
+      "title": "学校召开2026年春季学期第2次本科教学工作例会",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0529/332331.html",
+      "published_at": null,
+      "link_status": "NOT_RUN",
+      "source": "https://jwc.lzu.edu.cn/"
+    }
+  ]
+}
