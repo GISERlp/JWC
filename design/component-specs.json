@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-11-25",
+  "specs": [
+    {
+      "component": "PortalHeader",
+      "geometry_1920": { "height_px": 125, "container_max_px": 1600, "logo_max_width_px": 360, "nav_height_px": 68 },
+      "states": ["top-transparent-scrim", "scrolled-solid-glass-brand", "dropdown-open", "keyboard-focus"],
+      "a11y": ["<header> & <nav aria-label>", "aria-expanded & aria-haspopup on dropdown triggers", "Escape closes open dropdown"]
+    },
+    {
+      "component": "HeroBanner",
+      "geometry_1920": { "height": "clamp(640px, 88vh, 960px)", "pagination_bottom_px": 225, "arrow_size_px": 56 },
+      "states": ["autoplaying", "paused-by-user", "hover-arrows-visible"],
+      "a11y": ["role=region aria-roledescription=carousel", "explicit Pause/Play toggle button", "aria-label on prev/next/bullets"]
+    },
+    {
+      "component": "ServiceAccordionBar",
+      "geometry_1920": { "height_px": 215, "margin_top_px": -215, "collapsed_width_pct": 12.5, "active_width_pct": 62.5, "tab_header_width_px": 161, "crown_height_px": 337 },
+      "states": ["tab-0-active (default)", "tab-1..3-active", "mobile-tab-drawer"],
+      "a11y": ["role=tablist / role=tab / role=tabpanel", "keyboard focus + click + mouseenter activation"]
+    },
+    {
+      "component": "NoticeGridSection",
+      "geometry_1920": { "columns": 3, "items": 6, "tag_width_px": 45, "tag_height_px": 125 },
+      "honesty_rule": "No fabricated publish dates; display real sub-category vertical pill + structured index/unverified-date badge"
+    },
+    {
+      "component": "TeachingNewsSection",
+      "geometry_1920": { "left_width_px": 775, "left_height_px": 470, "right_items": 5, "right_row_height_px": 96 },
+      "states": ["carousel-autoplaying-4500ms", "timeline-item-hover"]
+    },
+    {
+      "component": "SpecialColumnsCarousel",
+      "geometry_1920": { "slides_per_view_desktop": 4, "gap_px": 25, "media_height_px": 284, "even_stagger_px": 45 },
+      "states": ["desktop-static-or-manual-slide", "mobile-1-col-autoplay-4500ms"]
+    },
+    {
+      "component": "CharacteristicMatrixSection",
+      "geometry_1920": { "tile_width_pct": 20, "tile_height_px": 238, "tile_count": 7 },
+      "states": ["default-filled-svg", "hover-stroke-drawline-2s-and-3d-tilt"]
+    },
+    {
+      "component": "TeachingStyleCarousel",
+      "geometry_1920": { "slides_per_view_desktop": 5, "gap_px": 25, "portrait_padding_top_pct": 129 },
+      "states": ["desktop-5-col", "tablet-2-col-4500ms", "mobile-1-col"]
+    },
+    {
+      "component": "CampusImpressionsSection",
+      "geometry_1920": { "container_height_px": 805, "tile_count": 6 },
+      "states": ["desktop-asymmetric-collage", "mobile-2-col-flow"]
+    },
+    {
+      "component": "QuickSystemsSection",
+      "geometry_1920": { "systems_count": 8, "layout": "dual-column asymmetric mosaic + structured action cards" },
+      "states": ["external-official-jump-badge", "hover-elevate"]
+    },
+    {
+      "component": "CategoryView",
+      "geometry_1920": { "container_max_px": 1500, "left_width_pct": 20, "left_margin_top_px": -160, "right_width_pct": 74 },
+      "modes": ["notice-list (.nynotice)", "news-media-list (.nynews)", "directory-links-grid"]
+    },
+    {
+      "component": "ArticleView",
+      "geometry_1920": { "card_padding_x_px": 100, "title_size_px": 36 },
+      "evidence_status": "INFERRED",
+      "honesty_rule": "Never invent fake body paragraphs; explicitly display captured observation summary + direct official LZU article link"
+    }
+  ]
+}

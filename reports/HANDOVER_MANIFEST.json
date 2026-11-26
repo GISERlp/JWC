@@ -1,0 +1,256 @@
+{
+  "generated_at": "2026-11-25T08:48:12.290Z",
+  "source_workspace": "E:\\frontend_rebuild_workflow",
+  "target_project_root": "E:\\frontend_rebuild_workflow\\projects\\lzu_jwc_redesign",
+  "frontend_root": "E:\\frontend_rebuild_workflow\\projects\\lzu_jwc_redesign\\frontend",
+  "same_workspace_in_place_takeover": true,
+  "git_baseline": {
+    "root_repo_commits": 0,
+    "root_gitignore_ignores_projects": true,
+    "project_isolated_repo": "E:\\frontend_rebuild_workflow\\projects\\lzu_jwc_redesign\\.git",
+    "project_baseline_commit": "28f33c6d4c5e0993141a638a9d7da9952e3af476"
+  },
+  "runtime_environment": {
+    "node_executable": "E:\\frontend_rebuild_workflow\\.runtime\\tools\\node-v24.22.3-win-x64\\node.exe",
+    "node_version": "v24.22.3",
+    "playwright_browsers_path": "E:\\frontend_rebuild_workflow\\.runtime\\ms-playwright",
+    "npm_cache_path": "E:\\frontend_rebuild_workflow\\.runtime\\cache\\npm",
+    "ffmpeg_available": true
+  },
+  "directory_file_counts": {
+    "capture/lzu_content_source": 38,
+    "capture/sdu_design_reference": 193,
+    "content/lzu": 4,
+    "reports (pre-rebuild)": 3,
+    "logs (pre-rebuild)": 8
+  },
+  "key_files": [
+    {
+      "path": "ANTIGRAVITY_HANDOVER_LZU_PORTAL_CN.md",
+      "exists": true,
+      "bytes": 35704,
+      "sha256": "e4ca88dfada5bbd24c02486397ad9cfaa23dbf916d1348437c3dbf1f644e7abc"
+    },
+    {
+      "path": "AGENTS.md",
+      "exists": true,
+      "bytes": 1820,
+      "sha256": "761a2b060cfd3ddb26edbe27346dce4bc534247209e6d5017ed28b040a58917b"
+    },
+    {
+      "path": "package.json",
+      "exists": true,
+      "bytes": 1018,
+      "sha256": "d723a3751113d8f4f52e51db1e4910058b4dc12d217a4a24040ba636fd3077d4"
+    },
+    {
+      "path": "reports/P0_FINAL_REPORT_CN.md",
+      "exists": true,
+      "bytes": 5623,
+      "sha256": "e3c196ff2ebb673d2552b41f004d3b0a9637aa20a48f24fa1a83a34fb6749506"
+    },
+    {
+      "path": "reports/P0_S_WEBSITE_VALIDATION/P0_S_FINAL_REPORT_CN.md",
+      "exists": true,
+      "bytes": 7140,
+      "sha256": "5c6fc45e28ede2c2784b1f0c7203ba2343a87217906eabca3b29a57cabadc207"
+    },
+    {
+      "path": "reports/P1_R0_CAPTURE_AUDIT_CN.md",
+      "exists": true,
+      "bytes": 14974,
+      "sha256": "d1828375eb0f6a51f2a3a81879edda190d95b525a827bd74518108253e988ea6"
+    },
+    {
+      "path": "reports/P1_R0_TOOL_AUDIT_CN.md",
+      "exists": true,
+      "bytes": 7728,
+      "sha256": "f9071c3c0f991daafcd39535119264d30f6ef1e98a4aae3b3809d2521dae2cfd"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/lzu_content_source/lzu-home-20261125.html",
+      "exists": true,
+      "bytes": 27177,
+      "sha256": "e54e4851568620357b235a6a2d9771c9555e41cfdfe0c91a567533f87c49f986"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/lzu_content_source/lzu-home-20261125_files/style.css",
+      "exists": true,
+      "bytes": 17241,
+      "sha256": "7906fb33521451a48846bc04b2b3b7c0db95e40911a10ff97a74a17d01192b2d"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/lzu_content_source/lzu-home-20261125_files/logo.png",
+      "exists": true,
+      "bytes": 13851,
+      "sha256": "af78aaa524dd3e5cf104793045c5d691d0e5744ca75d264da15f3a22b5546327"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125.html",
+      "exists": true,
+      "bytes": 136453,
+      "sha256": "4c41a6f13c064e7f699ce8368ce65ab8f1e6c3acc7a77131f8f54639d1bf62ac"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-notices-20261125.html",
+      "exists": true,
+      "bytes": 46568,
+      "sha256": "3d60ff0707dc7482a0a068e2ff9268202ba16407af4479493050277c593de4fd"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125_files/css.css",
+      "exists": true,
+      "bytes": 22384,
+      "sha256": "020e82adc483ea1621f73fcbabfab0a2d22f1026bd81e6dccab1095541539c6f"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125_files/in.css",
+      "exists": true,
+      "bytes": 41889,
+      "sha256": "411c10058935492fc710bd79cc2b53deb4657d845002e4d93b8633e7dc8e3b8a"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-notices-20261125_files/nycss.css",
+      "exists": true,
+      "bytes": 34560,
+      "sha256": "d90b7374108b9528d034d03b93c6cefaa6f5936da0fca539d5ff95dac51fe9e7"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125_files/home.js.下载",
+      "exists": true,
+      "bytes": 11902,
+      "sha256": "97b48f4aa100821f2ace655699169010dadda354a8845733a366aa297a92efef"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125_files/index.js.下载",
+      "exists": true,
+      "bytes": 6674,
+      "sha256": "8ba35b169ba0912218f7bd259eb3e296fb73679270d19a01ca43a9a6f107d25f"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/sdu-home-20261125_files/script.js.下载",
+      "exists": true,
+      "bytes": 57635,
+      "sha256": "5feba6af54390e84f1532e122fc4933dd26098e4ec62955b42cc64cffdf09530"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/P1_R0_INTERACTION_ANALYSIS_CN.md",
+      "exists": true,
+      "bytes": 6754,
+      "sha256": "3ce55b19b7033a262d8b7a037055de608e256d56100b3823c8f121c433d654e5"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/p1r0/resource-audit-cn.md",
+      "exists": true,
+      "bytes": 9381,
+      "sha256": "2e5bfa0da16160a450fb4b30950056ad71d989064c5a0708cde0d2231f121fca"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/capture/sdu_design_reference/p1r0/resource-audit.json",
+      "exists": true,
+      "bytes": 32056,
+      "sha256": "fa4931d82dd170356f14b33f176d4cbebfd824e1a44219c11a7cc3d0dee2168b"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/content/lzu/home-observed-20261125.json",
+      "exists": true,
+      "bytes": 27643,
+      "sha256": "ed7175edf0596b847e78d8df6765d5d6e87b258f27e9eba6515911f7baa191fd"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/content/lzu/site-map.json",
+      "exists": true,
+      "bytes": 25415,
+      "sha256": "3b46e9ba95b8123ee0d9801e92f870594787dc9e481da8ee2ba27342c6ec4296"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/content/lzu/news.json",
+      "exists": true,
+      "bytes": 2140,
+      "sha256": "42c464ed203996dc1acc54898689403b924bce9b965294b3501b62725a9b0948"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/content/lzu/notices.json",
+      "exists": true,
+      "bytes": 1340,
+      "sha256": "07d36c4b0ca0c5c313e48b06ca17425f4822d951d451c480b59e502ea004e2fb"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/reports/P1_CHROME_SAVE_20261125_CN.md",
+      "exists": true,
+      "bytes": 2513,
+      "sha256": "877c9b36bc57a3741904333b00bf8e7e98b5bd5a0092690e57368e1ab9f9de66"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/reports/P1_CONTINUATION_20261125_CN.md",
+      "exists": true,
+      "bytes": 3755,
+      "sha256": "9c648f79e85d0c32089541c2666a229e6e626e622176b89d5cca9a8714cd4ea0"
+    },
+    {
+      "path": "projects/lzu_jwc_redesign/reports/P1_STATUS_CN.md",
+      "exists": true,
+      "bytes": 3718,
+      "sha256": "4d3720d6272d053db97de33c8edcdd78111e938908c68b17fb9679d27fb8cb34"
+    },
+    {
+      "path": "templates/frontend-vue/package.json",
+      "exists": true,
+      "bytes": 373,
+      "sha256": "06ec9fa4ae9255ee707efcc499a118df5836baa6f1590660a6ca472996a12926"
+    }
+  ],
+  "known_missing_or_blocked": [
+    {
+      "item": "SDU 26 CSS relative assets (4 fonts + 22 decorative images/icons)",
+      "status": "MISSING",
+      "handling": "Local CSS/SVG fallback registry in design/resource-fallback-registry.json"
+    },
+    {
+      "item": "SDU representative article page",
+      "status": "BLOCKED",
+      "handling": "Permission denied on original site; build generic ArticleView from nycss.css rules and mark INFERRED"
+    },
+    {
+      "item": "LZU verified publish dates & full article bodies",
+      "status": "MISSING",
+      "handling": "Never fabricate dates or body text; preserve truncated titles honestly and link to official LZU URLs"
+    },
+    {
+      "item": "LZU 12 captured images reuse permission",
+      "status": "UNKNOWN",
+      "handling": "Used strictly inside local non-public prototype with explicit rights_status=UNKNOWN audit"
+    },
+    {
+      "item": "manual_capture/",
+      "status": "MISSING",
+      "handling": "Not provided by user yet; not a blocker for V1"
+    }
+  ],
+  "allowed_write_scope": [
+    "projects/lzu_jwc_redesign/frontend/**",
+    "projects/lzu_jwc_redesign/design/**",
+    "projects/lzu_jwc_redesign/qa/**",
+    "projects/lzu_jwc_redesign/content/lzu/asset-rights-manifest.json",
+    "projects/lzu_jwc_redesign/reports/HANDOVER_*",
+    "projects/lzu_jwc_redesign/reports/REBUILD_*",
+    "projects/lzu_jwc_redesign/reports/VISUAL_ITERATION_CN.md",
+    "projects/lzu_jwc_redesign/reports/CODEX_REVIEW_HANDOFF_CN.md"
+  ],
+  "frozen_read_only_scope": [
+    "AGENTS.md",
+    "README.md",
+    "ANTIGRAVITY_HANDOVER_LZU_PORTAL_CN.md",
+    ".gitignore",
+    ".runtime/**",
+    ".codex/**",
+    "scripts/**",
+    "templates/**",
+    "workflow/**",
+    "reports/** (root P0/P0-S/P1-R0)",
+    "projects/lzu_jwc_redesign/capture/**",
+    "projects/lzu_jwc_redesign/content/lzu/{home-observed-20261125,site-map,news,notices}.json",
+    "projects/lzu_jwc_redesign/reports/P1_*.md",
+    "projects/lzu_jwc_redesign/logs/*.mjs"
+  ]
+}

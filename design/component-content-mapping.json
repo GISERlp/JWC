@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-11-25T08:57:13.528Z",
+  "principle": "SDU provides structural, visual & motion design reference; LZU provides 100% of branding, navigation, business entries, notices, news, and contact facts.",
+  "mappings": [
+    {
+      "sdu_section": ".top_bg + .phone_header + .search-dialog-box",
+      "target_component": "PortalHeader + SearchDialog + MobileNavDrawer",
+      "lzu_data": "site.json + navigation.json",
+      "lzu_item_count": "1 home + 8 top nav + 29 sub-items + 4 utility links",
+      "evidence_status": "VERIFIED",
+      "gaps": "Deep level-3 links not captured"
+    },
+    {
+      "sdu_section": ".banner (Hero Swiper)",
+      "target_component": "HeroBanner.vue",
+      "lzu_data": "banners.json",
+      "lzu_item_count": "3 real LZU images",
+      "evidence_status": "VERIFIED",
+      "gaps": "Banner images reuse permission UNKNOWN; 3.69:1 panoramic aspect adapted via focal crop"
+    },
+    {
+      "sdu_section": ".fw (4-Group Accordion Bar)",
+      "target_component": "ServiceAccordionBar.vue",
+      "lzu_data": "services.json",
+      "lzu_item_count": "4 groups / 32 real official links",
+      "evidence_status": "VERIFIED",
+      "gaps": "SDU spire PNGs replaced by original LZU Zhigong Hall crown SVG; mobile panel enhanced for full accessibility (INFERRED)"
+    },
+    {
+      "sdu_section": ".notice (6-Card Notice Grid)",
+      "target_component": "NoticeGridSection.vue",
+      "lzu_data": "notices.json (top 6 of 10)",
+      "lzu_item_count": "10 real LZU notices",
+      "evidence_status": "VERIFIED",
+      "gaps": "Publish dates unverified (null) -> shown honestly as index + unverified label, never fabricated; truncated titles kept as-is"
+    },
+    {
+      "sdu_section": ".news (Left Photo Swiper + Right 5 Timeline)",
+      "target_component": "TeachingNewsSection.vue",
+      "lzu_data": "news.json",
+      "lzu_item_count": "6 real photos + 10 real news items",
+      "evidence_status": "VERIFIED",
+      "gaps": "Publish dates unverified (null)"
+    },
+    {
+      "sdu_section": ".fc (4-Card Staggered Carousel)",
+      "target_component": "SpecialColumnsCarousel.vue",
+      "lzu_data": "special-columns.json",
+      "lzu_item_count": "8 real 专题栏目 items",
+      "evidence_status": "VERIFIED",
+      "gaps": "Dedicated column cover photos unavailable -> mapped to captured campus/conference photos and marked"
+    },
+    {
+      "sdu_section": ".tebg / .te (7-Tile Matrix)",
+      "target_component": "CharacteristicMatrixSection.vue",
+      "lzu_data": "characteristic-programs.json",
+      "lzu_item_count": "7 real 特色培养/专业设置/荣誉 items",
+      "evidence_status": "VERIFIED",
+      "gaps": "Original inline stroke-animated SVGs created for LZU programs"
+    },
+    {
+      "sdu_section": ".Student (5-Card Vertical Carousel)",
+      "target_component": "TeachingStyleCarousel.vue",
+      "lzu_data": "teaching-style.json",
+      "lzu_item_count": "8 real 教学风采 sub-columns",
+      "evidence_status": "INFERRED",
+      "gaps": "No individual portraits captured for LZU -> designed cohesive editorial academic cover cards marked INFERRED"
+    },
+    {
+      "sdu_section": ".reflection (6-Tile Collage)",
+      "target_component": "CampusImpressionsSection.vue",
+      "lzu_data": "impressions.json",
+      "lzu_item_count": "6 real LZU captured photos",
+      "evidence_status": "VERIFIED",
+      "gaps": "Reuse permission UNKNOWN for public launch"
+    },
+    {
+      "sdu_section": ".media (Mosaic Matrix)",
+      "target_component": "QuickSystemsSection.vue",
+      "lzu_data": "quick-links.json",
+      "lzu_item_count": "8 real LZU business systems",
+      "evidence_status": "INFERRED",
+      "gaps": "Adapted SDU 6-item media mosaic cleanly into 8-system portal matrix so zero LZU quick entries are dropped"
+    },
+    {
+      "sdu_section": ".footerbg + .g-top",
+      "target_component": "PortalFooter.vue + BackToTopButton.vue",
+      "lzu_data": "footer.json",
+      "lzu_item_count": "4 link groups + verified LZU address/phone/email/fax/supervision",
+      "evidence_status": "VERIFIED",
+      "gaps": "Original LZU skyline SVG replaces missing footerbg.png"
+    },
+    {
+      "sdu_section": "sdu-notices-20261125.html (.nyMain)",
+      "target_component": "CategoryView.vue",
+      "lzu_data": "categories.json + notices/news/navigation/services",
+      "lzu_item_count": "14 local browsable categories",
+      "evidence_status": "VERIFIED",
+      "gaps": "Multi-page archive capped to observed homepage items; provides direct official column link"
+    },
+    {
+      "sdu_section": "nycss.css (.nynewsxq)",
+      "target_component": "ArticleView.vue",
+      "lzu_data": "notices.json + news.json",
+      "lzu_item_count": "20 local article preview pages",
+      "evidence_status": "INFERRED",
+      "gaps": "SDU article page BLOCKED; LZU full article body uncaptured -> honest observation summary + direct official URL button"
+    }
+  ]
+}

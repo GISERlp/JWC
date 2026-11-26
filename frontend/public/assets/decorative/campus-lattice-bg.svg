@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="teBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9eef5" />
+      <stop offset="50%" stop-color="#f2efe9" />
+      <stop offset="100%" stop-color="#e5ebf2" />
+    </linearGradient>
+    <pattern id="lattice" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0V96" stroke="#493c2d" stroke-opacity="0.045" stroke-width="1" />
+      <path d="M48 0V96M0 48H96" stroke="#d0a560" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1920" height="900" fill="url(#teBase)" />
+  <rect width="1920" height="900" fill="url(#lattice)" />
+  <path d="M0 780 Q480 680 960 740 T1920 700 L1920 900 L0 900 Z" fill="#493c2d" fill-opacity="0.045" />
+</svg>

@@ -1,0 +1,33 @@
+# Dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Logs & temporary artifacts
+*.log
+npm-debug.log*
+
+# Script outputs (regenerable: screenshots, scraped reference CSS)
+frontend/scripts/out/shots/
+frontend/scripts/out/sdu/
+frontend/scripts/out/*.png
+frontend/scripts/out/*.jpg
+
+# Heavy local-only capture & media QA artifacts (excluded from remote repo)
+capture/
+logs/
+qa/screenshots/
+qa/videos/
+qa/comparisons/*.png
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db

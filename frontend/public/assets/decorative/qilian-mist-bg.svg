@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMin slice" fill="none">
+  <defs>
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9f7f3" />
+      <stop offset="55%" stop-color="#f5f1ea" />
+      <stop offset="100%" stop-color="#faf8f5" />
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3dcd0" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#f5f1ea" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7deea" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#f6f3ed" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e0d2" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#faf8f5" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#skyWash)" />
+  <path d="M0 360 Q280 265 560 330 T1120 295 T1640 340 L1920 290 L1920 820 L0 820 Z" fill="url(#ridgeFar)" />
+  <path d="M0 540 Q340 435 690 515 T1360 465 T1920 520 L1920 1020 L0 1020 Z" fill="url(#ridgeMid)" />
+  <path d="M0 780 Q420 690 880 760 T1580 710 L1920 755 L1920 1200 L0 1200 Z" fill="url(#ridgeNear)" />
+</svg>

@@ -1,0 +1,27 @@
+{
+  "name": "lzu-jwc-portal-v1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Vue 3 frontend prototype for Lanzhou University Academic Affairs Office portal (design reference: SDU Undergraduate School)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "vue-tsc -b",
+    "build": "vue-tsc -b && vite build",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^1.0.0",
+    "swiper": "^14.4.0",
+    "vue": "3.5.46",
+    "vue-router": "5.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@vitejs/plugin-vue": "6.0.11",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vue-tsc": "3.3.14"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-11-25T09:24:50.590Z",
+  "comparisons": [
+    "qa\\comparisons\\compare-home-1920x1080-sdu-vs-lzu.png",
+    "qa\\comparisons\\compare-dropdown-1920-sdu-vs-lzu.png"
+  ],
+  "pixelmatchChecks": {
+    "deterministicReloadSelfCheck": {
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "mismatchedPixels": 0,
+      "diffRatioPercent": 0
+    },
+    "serviceBarTab1VsTab2": {
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "mismatchedPixels": 98373,
+      "diffRatioPercent": 4.7441
+    }
+  },
+  "video": {
+    "webm": "qa\\videos\\lzu-portal-v1-walkthrough.webm",
+    "mp4": "qa\\videos\\lzu-portal-v1-walkthrough.mp4",
+    "keyframes": [
+      "qa\\videos\\keyframes\\kf-01.png",
+      "qa\\videos\\keyframes\\kf-02.png",
+      "qa\\videos\\keyframes\\kf-03.png",
+      "qa\\videos\\keyframes\\kf-04.png",
+      "qa\\videos\\keyframes\\kf-05.png",
+      "qa\\videos\\keyframes\\kf-06.png",
+      "qa\\videos\\keyframes\\kf-07.png"
+    ]
+  }
+}

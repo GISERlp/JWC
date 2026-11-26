@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-11-25",
+  "note": "Distinguishes static SOURCE_CODE config values, OFFLINE measured transitions, ONLINE verified behaviors, and INFERRED adaptations.",
+  "animations": [
+    {
+      "id": "hero-carousel-autoplay",
+      "selector": ".banner .swiper-container",
+      "source_ref": "index.js:4-19",
+      "duration_ms": 500,
+      "interval_ms": 6000,
+      "loop": true,
+      "disable_on_interaction": false,
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "live_timing_verified": false
+    },
+    {
+      "id": "hero-active-ken-burns",
+      "selector": ".banner .swiper-slide-active img",
+      "source_ref": "in.css:41-61",
+      "transform_from": "scale(1, 1)",
+      "transform_to": "scale(1.05, 1.05)",
+      "duration_ms": 6000,
+      "easing": "linear",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "hero-arrows-reveal",
+      "selector": ".banner:hover .swiper-banner-prev / .swiper-banner-next",
+      "source_ref": "in.css:101-133, 203-211",
+      "duration_ms": 500,
+      "easing": "ease-out",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "desktop-nav-dropdown",
+      "selector": ".nav_bg .t_nav ul li .sub-nav",
+      "source_ref": "css.css:698-710, 758-767",
+      "duration_ms": 300,
+      "easing": "ease",
+      "properties": ["opacity: 0->1", "visibility: hidden->visible", "transform: scaleY(0)->scaleY(1)"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"]
+    },
+    {
+      "id": "search-dialog-open",
+      "selector": ".search-dialog-box.on",
+      "source_ref": "css.css:288-340, 493-550",
+      "duration_ms": 600,
+      "backdrop_duration_ms": 800,
+      "backdrop_easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "close_hover_transform": "rotate(180deg) 600ms ease",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "service-bar-accordion",
+      "selector": ".fw > ul > li (.on)",
+      "source_ref": "in.css:308-318, 440-465; index.js:259-262",
+      "trigger": "mouseenter (plus click & keyboard focus in Vue rebuild)",
+      "duration_ms": 500,
+      "easing": "ease-out",
+      "width_transition": "12.5% <-> 62.5%",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "notice-card-hover-sweep",
+      "selector": ".notice .noticebox ul li::after",
+      "source_ref": "in.css:604-616, 1636-1651",
+      "duration_ms": 500,
+      "easing": "ease-out",
+      "properties": ["width: 0->100%", "background: #fff", "box-shadow", "title color accent"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "news-photo-carousel",
+      "selector": ".news_l .swiper-container",
+      "source_ref": "index.js:67-82",
+      "interval_ms": 4500,
+      "loop": true,
+      "hover_zoom": "scale(1.1) 500ms ease-out",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "feature-carousel-fcbox",
+      "selector": ".fcbox .swiper-container",
+      "source_ref": "index.js:106-153",
+      "desktop_slides_per_view": 4,
+      "space_between_px": 25,
+      "desktop_autoplay": false,
+      "mobile_interval_ms": 4500,
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "characteristic-svg-draw-and-3d",
+      "selector": ".tebox .box span:hover svg path & .tebox ul li .box",
+      "source_ref": "in.css:1083-1183, 1702-1719",
+      "svg_draw_duration_ms": 2000,
+      "svg_draw_easing": "ease-in-out",
+      "tile_3d_duration_ms": 300,
+      "tile_3d_easing": "ease-in-out",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "student-style-carousel",
+      "selector": ".Studentbox .swiper-container",
+      "source_ref": "index.js:157-205",
+      "desktop_slides_per_view": 5,
+      "space_between_px": 25,
+      "desktop_autoplay": false,
+      "tablet_slides_per_view": 2,
+      "tablet_interval_ms": 4500,
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "scroll-reveal-entrance",
+      "selector": "[data-aos] -> rebuilt via useScrollReveal IntersectionObserver",
+      "source_ref": "sdu-home-20261125.html:36,418-1265; home.js:2-9",
+      "original_duration_ms": 1500,
+      "rebuilt_duration_ms": 750,
+      "rebuilt_easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "note": "Original AOS 1500-2500ms caused invisible blank sections when not scrolled; Vue rebuild uses IntersectionObserver with guaranteed visibility and prefers-reduced-motion bypass.",
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    },
+    {
+      "id": "back-to-top-and-sticky-header",
+      "selector": ".g-top & .top_bg.fixedNav",
+      "source_ref": "home.js:387-420",
+      "back_top_threshold_px": 200,
+      "back_top_duration_ms": 500,
+      "sticky_threshold_px": 0,
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"]
+    }
+  ]
+}

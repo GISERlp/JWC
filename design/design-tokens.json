@@ -1,0 +1,81 @@
+{
+  "theme": "lzu-blue",
+  "scale_unit": {
+    "desktop_formula": "clamp(68px, calc(100vw / 19.2), 100px)",
+    "reference_1920px": "100px",
+    "reference_1440px": "75px",
+    "reference_1366px": "71.14px"
+  },
+  "layout": {
+    "home_container_max_width": "calc(16 * var(--u))",
+    "inner_container_max_width": "calc(15 * var(--u))",
+    "container_width_desktop": "94%",
+    "container_width_mobile": "92%",
+    "header_height_desktop": "calc(1.25 * var(--u))",
+    "header_nav_height": "calc(0.68 * var(--u))",
+    "service_bar_height": "calc(2.15 * var(--u))",
+    "service_bar_overlap_top": "calc(-2.15 * var(--u))",
+    "service_crown_height": "calc(3.37 * var(--u))",
+    "inner_sidebar_width": "20%",
+    "inner_sidebar_overlap_top": "calc(-1.6 * var(--u))",
+    "inner_main_width": "74%"
+  },
+  "colors": {
+    "brand_primary": "#00356b",
+    "brand_primary_deep": "#09284c",
+    "brand_primary_mid": "#0e3a69",
+    "brand_accent": "#1e50a2",
+    "brand_gold": "#c59a45",
+    "brand_gold_soft": "#eecca2",
+    "service_groups": {
+      "student": "rgba(0, 53, 107, 0.90)",
+      "teacher": "rgba(197, 154, 69, 0.90)",
+      "academic": "rgba(36, 91, 158, 0.90)",
+      "social": "rgba(184, 93, 66, 0.90)"
+    },
+    "characteristic_tiles": [
+      "rgba(0, 53, 107, 0.92)",
+      "rgba(184, 93, 66, 0.92)",
+      "rgba(24, 78, 104, 0.92)",
+      "rgba(255, 255, 255, 0.94)",
+      "rgba(197, 140, 44, 0.92)",
+      "rgba(66, 108, 72, 0.92)",
+      "rgba(36, 91, 158, 0.92)"
+    ],
+    "surface_white": "#ffffff",
+    "surface_paper": "#f7f4f0",
+    "surface_service_panel": "rgba(245, 241, 235, 0.94)",
+    "border_subtle": "#e7e0d6",
+    "border_line": "#e0e0e0",
+    "text_primary": "#2b2e34",
+    "text_secondary": "#59606b",
+    "text_muted": "#8b929c",
+    "text_inverse": "#ffffff"
+  },
+  "typography": {
+    "font_serif": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", \"STSong\", \"SimSun\", Georgia, serif",
+    "font_numeric": "\"Bahnschrift\", \"DIN Alternate\", \"Segoe UI\", system-ui, sans-serif",
+    "font_sans": "\"Microsoft YaHei\", \"PingFang SC\", \"Hiragino Sans GB\", \"Segoe UI\", sans-serif",
+    "section_title_size": "calc(0.40 * var(--u))",
+    "section_subtitle_size": "calc(0.16 * var(--u))",
+    "nav_link_size": "max(15px, calc(0.19 * var(--u)))",
+    "body_size": "max(14px, calc(0.16 * var(--u)))"
+  },
+  "breakpoints": {
+    "desktop_xl": 1600,
+    "desktop_md": 1280,
+    "tablet_switch": 1024,
+    "narrow_mobile": 640
+  },
+  "motion": {
+    "nav_dropdown_ms": 300,
+    "service_expand_ms": 500,
+    "hover_sweep_ms": 500,
+    "hero_slide_ms": 500,
+    "hero_autoplay_ms": 6000,
+    "secondary_carousel_autoplay_ms": 4500,
+    "svg_draw_ms": 2000,
+    "scroll_reveal_ms": 750,
+    "back_to_top_ms": 500
+  }
+}

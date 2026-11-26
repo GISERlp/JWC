@@ -1,0 +1,106 @@
+:root,
+[data-theme='lzu-blue'] {
+  /* Fluid proportional unit matching SDU 1920px = 100px cadence without breaking root rem a11y */
+  --u: clamp(68px, calc(100vw / 19.2), 100px);
+
+  /* Brand palette — 敦煌「栗子奶糕」配色
+     #f6e9d6 米奶底 / #b97252 陶土 / #5e8669 青玉 / #d0a560 金 / #493c2d 深褐 */
+  --brand-primary: #493c2d;
+  --brand-primary-rgb: 73, 60, 45;
+  --brand-primary-deep: #33291e;
+  --brand-primary-mid: #5b4a36;
+  --brand-accent: #b97252;
+  --brand-accent-light: #c98a6a;
+  --brand-gold: #d0a560;
+  --brand-gold-soft: #edd7b0;
+  --brand-gold-tint: #f6e9d6;
+
+  /* 4-column Service Accordion heritage tones (re-keyed to the Dunhuang palette) */
+  --service-student: rgba(73, 60, 45, 0.9);
+  --service-student-solid: #493c2d;
+  --service-teacher: rgba(208, 165, 96, 0.9);
+  --service-teacher-solid: #d0a560;
+  --service-academic: rgba(94, 134, 105, 0.9);
+  --service-academic-solid: #5e8669;
+  --service-social: rgba(185, 114, 82, 0.9);
+  --service-social-solid: #b97252;
+
+  /* Surfaces & neutral hierarchy */
+  --surface-white: #fffaf1;
+  --surface-paper: #f6e9d6;
+  --surface-paper-deep: #eadbc4;
+  --surface-service-panel: rgba(246, 233, 214, 0.95);
+  --surface-scrim-top: linear-gradient(
+    to bottom,
+    rgba(58, 44, 30, 0.78) 0%,
+    rgba(58, 44, 30, 0.42) 55%,
+    rgba(58, 44, 30, 0) 100%
+  );
+  --surface-scrim-bottom: linear-gradient(
+    to top,
+    rgba(52, 38, 24, 0.72) 0%,
+    rgba(52, 38, 24, 0.25) 38%,
+    rgba(52, 38, 24, 0) 70%
+  );
+
+  /* Text tokens */
+  --text-primary: #493c2d;
+  --text-secondary: #6b5b47;
+  --text-muted: #9a8a75;
+  --text-inverse: #fffaf1;
+  --text-inverse-soft: rgba(255, 250, 241, 0.8);
+
+  /* Borders & shadows */
+  --border-subtle: #e3d3b8;
+  --border-line: #dccbb0;
+  --border-accent-soft: rgba(73, 60, 45, 0.2);
+  --shadow-card: 0 8px 24px rgba(73, 60, 45, 0.08);
+  --shadow-dropdown: 0 10px 28px rgba(49, 36, 22, 0.24);
+  --shadow-service: 0 12px 24px rgba(58, 44, 30, 0.16);
+
+  /* Typography stacks */
+  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-numeric: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif;
+
+  /* Geometry */
+  --container-home: min(94%, calc(16 * var(--u)));
+  --container-inner: min(94%, calc(15 * var(--u)));
+  --header-height: calc(1.25 * var(--u));
+  --nav-height: calc(0.68 * var(--u));
+  --service-height: calc(2.15 * var(--u));
+
+  /* Motion timings grounded in SDU source analysis */
+  --dur-fast: 300ms;
+  --dur-base: 500ms;
+  --dur-reveal: 1500ms;
+  --dur-draw: 2000ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-header: 200;
+  --z-dropdown: 260;
+  --z-overlay: 900;
+  --z-modal: 1000;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --u: clamp(46px, calc(100vw / 10.5), 72px);
+    --container-home: 92%;
+    --container-inner: 92%;
+    --header-height: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --u: 52px;
+    --container-home: 92%;
+    --container-inner: 92%;
+    --header-height: 60px;
+  }
+}

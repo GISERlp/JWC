@@ -1,0 +1,38 @@
+[
+  {
+    "id": "banner-zhigongtang",
+    "title": "至公堂 · 自强不息 独树一帜",
+    "subtitle": "兰州大学本科教育教学门户 · 以本为本 固本跃升",
+    "image": "/assets/banners/banner-zhigongtang.jpg",
+    "objectPosition": "center 42%",
+    "sourceAsset": "capture/lzu_content_source/lzu-home-20261125_files/20231206162915.jpg",
+    "rightsStatus": "UNKNOWN",
+    "targetType": "local",
+    "localRoute": "/category/tesepeiyang",
+    "sourceUrl": "https://jwc.lzu.edu.cn/"
+  },
+  {
+    "id": "banner-courtyard",
+    "title": "勤奋 求实 进取 · 建设一流本科教育",
+    "subtitle": "兰州大学教务处服务大厅 · 面向师生与社会的教务信息中心",
+    "image": "/assets/banners/banner-campus-courtyard.jpg",
+    "objectPosition": "center 48%",
+    "sourceAsset": "capture/lzu_content_source/lzu-home-20261125_files/20231206162934.jpg",
+    "rightsStatus": "UNKNOWN",
+    "targetType": "local",
+    "localRoute": "/category/tongzhigonggao",
+    "sourceUrl": "https://jwc.lzu.edu.cn/"
+  },
+  {
+    "id": "banner-teachers-day",
+    "title": "庆祝第42个教师节 · 致敬师道 立德树人",
+    "subtitle": "弘扬教育家精神，厚植兰州大学本科人才培养沃土",
+    "image": "/assets/news/news-20260910-teachers-day.jpg",
+    "objectPosition": "center 46%",
+    "sourceAsset": "capture/lzu_content_source/lzu-home-20261125_files/20260910095230.jpg",
+    "rightsStatus": "UNKNOWN",
+    "targetType": "local",
+    "localRoute": "/article/news-5",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0910/336887.html"
+  }
+]

@@ -1,0 +1,208 @@
+/* SDU-inspired bilingual editorial section title system */
+.portal-section-title {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.portal-section-title.is-left {
+  justify-content: flex-start;
+}
+
+.portal-section-title__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(0.17 * var(--u)) calc(0.95 * var(--u));
+  min-width: calc(5.1 * var(--u));
+  aspect-ratio: 4.04;
+  background: url('/assets/decorative/dunhuang/frame-ribbon.webp') no-repeat center / 100% 100%;
+}
+
+/* 卷轴金框里的标题改用更暖的墨色，和边框呼应 */
+.portal-section-title__inner .portal-section-title__heading {
+  color: #4a3a22;
+}
+
+.portal-section-title.is-left .portal-section-title__inner {
+  text-align: left;
+}
+
+.portal-section-title__heading {
+  font-family: var(--font-serif);
+  font-size: max(26px, calc(0.4 * var(--u)));
+  font-weight: 700;
+  line-height: 1;
+  color: #333333;
+  letter-spacing: 0;
+}
+
+.portal-section-title__accent {
+  color: var(--brand-primary);
+}
+
+.portal-section-title__en {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.1 * var(--u));
+  margin-top: calc(0.08 * var(--u));
+  font-family: var(--font-serif);
+  font-size: max(13px, calc(0.16 * var(--u)));
+  color: #a0a0a0;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.portal-section-title.is-left .portal-section-title__en {
+  justify-content: flex-start;
+}
+
+/* 左对齐标题时空间窄，不套卷轴金框，也不用云气 */
+.portal-section-title.is-left .portal-section-title__inner {
+  background: none;
+  padding: 0;
+  min-width: 0;
+  aspect-ratio: auto;
+  display: block;
+}
+
+.portal-section-title.is-left .portal-section-title__cloud {
+  display: none;
+}
+
+/* 窄屏放不下卷轴金框与云气，回到干净的居中标题 */
+@media (max-width: 640px) {
+  .portal-section-title__inner {
+    background: none;
+    padding: 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    display: block;
+  }
+
+  .portal-section-title__cloud {
+    display: none;
+  }
+}
+
+.portal-section-title__en-text {
+  white-space: nowrap;
+}
+
+/* 敦煌祥云：替换原来的「——」装饰线 */
+/* 敦煌祥云：卷轴两侧伸出来的金色云气 */
+.portal-section-title__cloud {
+  position: absolute;
+  top: 50%;
+  width: max(70px, calc(0.86 * var(--u)));
+  height: auto;
+  opacity: 0.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.portal-section-title__cloud:not(.is-flip) {
+  left: calc(-0.55 * var(--u));
+}
+
+.portal-section-title__cloud.is-flip {
+  right: calc(-0.55 * var(--u));
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.portal-section-title:hover .portal-section-title__cloud {
+  opacity: 1;
+}
+
+.portal-section-title.is-light .portal-section-title__heading {
+  color: var(--text-inverse);
+}
+
+.portal-section-title.is-light .portal-section-title__accent {
+  color: var(--brand-gold-soft);
+}
+
+.portal-section-title.is-light .portal-section-title__en {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.portal-section-title__more {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  font-size: max(13px, calc(0.14 * var(--u)));
+  color: var(--text-primary);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.portal-section-title__more-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-primary);
+  border-radius: 2px;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.portal-section-title__more:hover {
+  color: var(--brand-primary);
+  transform: translateY(-50%) translateX(5px);
+}
+
+/* 「查看更多」前的花形图标（水彩蓝玫瑰，参照山大版式） */
+.portal-section-title__more-flower {
+  width: max(22px, calc(0.26 * var(--u)));
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transform-origin: 50% 70%;
+  transition: transform 600ms var(--ease-out);
+}
+
+.portal-section-title__more:hover .portal-section-title__more-flower {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .portal-section-title__more-flower {
+    width: 18px;
+  }
+}
+
+.portal-section-title__more:hover .portal-section-title__more-icon {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.portal-section-title.is-light .portal-section-title__more {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.portal-section-title.is-light .portal-section-title__more-icon {
+  border-color: var(--brand-gold-soft);
+  color: var(--brand-gold-soft);
+}
+
+.portal-section-title.is-light .portal-section-title__more:hover {
+  color: var(--brand-gold-soft);
+}
+
+.portal-section-title.is-light .portal-section-title__more:hover .portal-section-title__more-icon {
+  background-color: var(--brand-gold-soft);
+  color: var(--brand-primary-deep);
+}

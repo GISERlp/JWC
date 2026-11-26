@@ -1,0 +1,98 @@
+[
+  {
+    "id": "sys-1",
+    "title": "本科教育教学审核评估网",
+    "englishLabel": "UNDERGRADUATE EVALUATION",
+    "description": "审核评估政策、自评报告与专题进展查询",
+    "categoryTag": "评估专题",
+    "iconKey": "shield-check",
+    "sourceUrl": "https://shpg.lzu.edu.cn/",
+    "requiresLoginNotice": false,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-2",
+    "title": "教务管理信息系统",
+    "englishLabel": "ACADEMIC MANAGEMENT",
+    "description": "选课、课表、成绩与教学任务办理（跳转官方系统）",
+    "categoryTag": "核心系统",
+    "iconKey": "graduation-cap",
+    "sourceUrl": "http://jwk.lzu.edu.cn/academic/login/lzu/loginIds6Valid.jsp",
+    "requiresLoginNotice": true,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-3",
+    "title": "注册管理信息系统",
+    "englishLabel": "STUDENT REGISTRATION",
+    "description": "本科生学期报到与学籍注册办理（跳转官方系统）",
+    "categoryTag": "学籍服务",
+    "iconKey": "clipboard-check",
+    "sourceUrl": "https://zczx.lzu.edu.cn/register/lzindex/login/loginIds6Valid.jsp",
+    "requiresLoginNotice": true,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-4",
+    "title": "网络教学综合平台",
+    "englishLabel": "ONLINE LEARNING PLATFORM",
+    "description": "在线课程空间、课件资源与混合式教学互动",
+    "categoryTag": "教学平台",
+    "iconKey": "laptop",
+    "sourceUrl": "https://jwc.lzu.edu.cn/wljxzhpt/index.html",
+    "requiresLoginNotice": false,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-5",
+    "title": "教师教学发展中心",
+    "englishLabel": "FACULTY DEVELOPMENT",
+    "description": "教学培训、示范观摩、工作坊与教学竞赛服务",
+    "categoryTag": "教师发展",
+    "iconKey": "users",
+    "sourceUrl": "http://lzu.ctld.chaoxing.com/portal",
+    "requiresLoginNotice": false,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-6",
+    "title": "本科招生网",
+    "englishLabel": "UNDERGRADUATE ADMISSIONS",
+    "description": "兰州大学本科招生政策、专业介绍与录取动态",
+    "categoryTag": "招生信息",
+    "iconKey": "compass",
+    "sourceUrl": "http://zsb.lzu.edu.cn/",
+    "requiresLoginNotice": false,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-7",
+    "title": "教学质量与改革工程平台",
+    "englishLabel": "QUALITY & REFORM",
+    "description": "一流课程、教改项目与质量工程建设管理入口",
+    "categoryTag": "质量工程",
+    "iconKey": "award",
+    "sourceUrl": "https://jwc.lzu.edu.cn/jxzlygggcpt/index.html",
+    "requiresLoginNotice": false,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "sys-8",
+    "title": "毕业设计（论文）管理系统",
+    "englishLabel": "THESIS MANAGEMENT",
+    "description": "本科生毕业论文选题、过程指导与归档（跳转官方系统）",
+    "categoryTag": "毕业管理",
+    "iconKey": "book-open",
+    "sourceUrl": "https://co2.cnki.net/Login.html?dp=lzu&r=1644891318929",
+    "requiresLoginNotice": true,
+    "targetType": "external",
+    "verificationStatus": "VERIFIED"
+  }
+]

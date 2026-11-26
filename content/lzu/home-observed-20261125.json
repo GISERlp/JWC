@@ -1,0 +1,716 @@
+{
+  "status": "PARTIAL",
+  "source_url": "https://jwc.lzu.edu.cn/",
+  "source_file": "capture/lzu_content_source/lzu-home-20261125.html",
+  "observed_date": "2026-11-25",
+  "method": "从用户通过 Chrome 正常保存的公开首页，只解析导航、列表和图片元素；不提取表单、脚本或认证信息",
+  "notes": [
+    "链接有效性和登录要求尚未核验",
+    "首页列表未提供可核验日期；截断标题按原样保留",
+    "原始图片 URL 使用此前当前页面的 currentSrc 观察映射；未确认素材复用许可",
+    "已过滤非网页链接及敏感查询参数"
+  ],
+  "navigation": [
+    {
+      "title": "机构设置",
+      "url": "https://jwc.lzu.edu.cn/jigoushezhi/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "教务处简介",
+          "url": "https://jwc.lzu.edu.cn/jigoushezhi/jiaowuchujianjie/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "科室职责",
+          "url": "https://jwc.lzu.edu.cn/jigoushezhi/keshizhize/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "内部规程",
+          "url": "https://jwc.lzu.edu.cn/jigoushezhi/neibuguicheng/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "联系方式",
+          "url": "https://jwc.lzu.edu.cn/jigoushezhi/lianxifangshi/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "规章制度",
+      "url": "https://jwc.lzu.edu.cn/guizhangzhidu/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "教学管理",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaoxueguanli/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "课程建设",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/kechengjianshe/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学研究与教学改革",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/jxyjyjxgg/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "实践教学",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/shijianjiaoxue/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学籍注册",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/xuejizhuce/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学质量管理",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaoxuezhiliangguanli/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "毕业与学位",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/biyeyuxuewei/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "专业设置",
+      "url": "https://jwc.lzu.edu.cn/zhuanyeshezhi/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "微专业",
+          "url": "https://jwc.lzu.edu.cn/zhuanyeshezhi/weizhuanye/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "辅修专业和辅修学士学位",
+          "url": "https://jwc.lzu.edu.cn/zhuanyeshezhi/fxzyhfxxsxw/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "专题栏目",
+      "url": "https://jwc.lzu.edu.cn/zhuantilanmu/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "本科教育教学审核评估网",
+          "url": "https://shpg.lzu.edu.cn/",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "2023年暑期工作会议材料",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/2023nsqgzhycl/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "暑期学校",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/shuqixuexiao/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "一流本科建设",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/yiliubenkejianshe/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学节专题",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/jiaoxuejiezhuanti/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "“3468”工程专栏",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/3468gczl/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "高等理科教育研讨会",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/gdlkjyyth/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教育教学工作会议",
+          "url": "https://jwc.lzu.edu.cn/zhuantilanmu/jyjxgzhy/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "文件汇编",
+      "url": "https://jwc.lzu.edu.cn/wenjianhuibian/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "省部级文件",
+          "url": "https://jwc.lzu.edu.cn/wenjianhuibian/shengbujiwenjian/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "校内文件",
+          "url": "https://jwc.lzu.edu.cn/wenjianhuibian/xiaoneiwenjian/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "特色培养",
+      "url": "https://jwc.lzu.edu.cn/tesepeiyang/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "拔尖人才培养试验计划",
+          "url": "https://jwc.lzu.edu.cn/tesepeiyang/bjrcpysyjh/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "国家基础学科人才培养基地",
+          "url": "https://jwc.lzu.edu.cn/tesepeiyang/gjjcxkrcpyjd/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "本研贯通人才培养计划",
+          "url": "https://jwc.lzu.edu.cn/tesepeiyang/bygtrcpyjh/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "教学风采",
+      "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/index.html",
+      "link_status": "NOT_RUN",
+      "children": [
+        {
+          "title": "治学大家谈",
+          "url": "https://news.lzu.edu.cn/zt/xxfyfk/zhixuedajiatan/182,1.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "名师风采",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/mingshifengcai/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "线上教学",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/xianshangjiaoxue/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "疫情下的“教”与“学”",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yqxdjyx/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "云上会客厅",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yunshanghuiketing/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "隆基教育教学奖",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/ljjyjxj/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "本科教育教学组织管理奖",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/bkjyjxzzglj/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "“有治”教学奖",
+          "url": "https://jwc.lzu.edu.cn/jiaoxuefengcai/yzjxj/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "title": "支部建设",
+      "url": "https://jwc.lzu.edu.cn/zhibujianshe/index.html",
+      "link_status": "NOT_RUN",
+      "children": []
+    }
+  ],
+  "services": [
+    {
+      "group": "教师服务",
+      "items": [
+        {
+          "title": "教学成果奖",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuechengguojiang/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学规范",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxueguifan/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学项目及奖项申报",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jxxmjjxsb/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教师发展",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshifazhan/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学任务查询",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoxuerenwuchaxun/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教师办事流程",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshibanshiliucheng/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教师常用资源",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/jiaoshichangyongziyuan/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "课程思政教学设计展示",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/kcszjxsjzs/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教材建设",
+          "url": "https://jwc.lzu.edu.cn/guizhangzhidu/jiaocaijianshe/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "group": "学生服务",
+      "items": [
+        {
+          "title": "课程介绍",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/kechengjieshao/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学生选课",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengxuanke/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学生注册",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengzhuce/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "转专业",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/zhuanzhuanye/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "自助打印（在读证明、成绩单）",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/zzdyzdzmcjd/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "网上学习资源",
+          "url": "http://202.201.13.240/moocresource/index/index.jsp",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学业发展及学委联合会",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xyfzjxwlhh/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学生办事流程",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xueshengbanshiliucheng/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学生常用资源下载",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xscyzyxz/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学科专业竞赛",
+          "url": "https://jwc.lzu.edu.cn/xueshengfuwu/xuekezhuanyejingsai/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "group": "教务服务",
+      "items": [
+        {
+          "title": "校历安排",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/xiaolianpai/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "服务时间",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/xiaochefuwu/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教学安排查询",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/jiaoxueanpaichaxun/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "办事流程查询",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/banshiliuchengchaxun/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "常用资源下载",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/changyongziyuanxiazai/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "教授开放日",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/jiaoshoukaifangri/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "流动的跨学科课堂",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/lddkxkkt/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "榆中校区办公时间",
+          "url": "https://jwc.lzu.edu.cn/jiaowufuwu/yzxqbgsj/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "本科教学动态",
+          "url": "https://jwc.lzu.edu.cn/jiaoshifuwu/benkejiaoxuedongtai/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "group": "社会服务",
+      "items": [
+        {
+          "title": "毕业生成绩单事务办理",
+          "url": "https://dag.lzu.edu.cn/chadangzhinan/changjianwenti/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "学历事务办理",
+          "url": "https://jwc.lzu.edu.cn/shehuifuwu/xuelishiwubanli/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "毕业生档案查询",
+          "url": "https://jwc.lzu.edu.cn/shehuifuwu/bysdacx/index.html",
+          "link_status": "NOT_RUN"
+        },
+        {
+          "title": "考试中心",
+          "url": "https://jwc.lzu.edu.cn/tongzhigonggao/kaoshizhongxin/index.html",
+          "link_status": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "学校召开2026年秋季学期第2次本科教学工作例会",
+      "display_title": "学校召开2026年秋季学期第2次本科教学工作例会",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1105/339830.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "教务处组织开展2026级本科新生学习委员培训",
+      "display_title": "教务处组织开展2026级本科新生学习委员培训",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1023/339025.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "学校召开2026年秋季学期第1次本科教学工作例会",
+      "display_title": "学校召开2026年秋季学期第1次本科教学工作例会",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/2026/0930/337936.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "兰州大学召开2026年秋季学期教育教学发展顾问工作会议",
+      "display_title": "兰州大学召开2026年秋季学期教育教学发展顾问工作会议",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0918/337402.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "庆祝第42个教师节",
+      "display_title": "庆祝第42个教师节",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0910/336887.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最...",
+      "display_title": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最...",
+      "title_truncated": true,
+      "url": "https://news.lzu.edu.cn/info/1050/1148965.htm",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "教务处党支部与网信办党支部联合开展主题党日活动",
+      "display_title": "教务处党支部与网信办党支部联合开展主题党日活动",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/zhibujianshe/2026/0615/333181.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "学校召开2026年春季学期第2次本科教学工作例会",
+      "display_title": "学校召开2026年春季学期第2次本科教学工作例会",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0529/332331.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "AI赋能融合新闻教学 BOPPPS激发课堂活力 ——教师教学...",
+      "display_title": "AI赋能融合新闻教学 BOPPPS激发课堂活力 ——教师教学...",
+      "title_truncated": true,
+      "url": "https://lzujsfz.mh.chaoxing.com/engine2/d/74965469/973814/0/767943?t=3486997&p=133406",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "理实相融释抽象 多维评议促优长——教师教学发展中心举办第10...",
+      "display_title": "理实相融释抽象 多维评议促优长——教师教学发展中心举办第10...",
+      "title_truncated": true,
+      "url": "https://lzujsfz.mh.chaoxing.com/engine2/d/73604575/973814/0/767943?t=3486997&p=133406",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    }
+  ],
+  "notices": [
+    {
+      "title": "关于甘肃省教育厅2026年人才培养质量提升项目拟推荐情况的公...",
+      "display_title": "关于甘肃省教育厅2026年人才培养质量提升项目拟推荐情况的公...",
+      "title_truncated": true,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/jiaoxuejianshe/2026/1117/340360.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于同意贾辰宸等6名同学学籍变动的通知",
+      "display_title": "关于同意贾辰宸等6名同学学籍变动的通知",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/wenjianhuibian/xnwjpdf/2026/1117/340331.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于2025届、2026届结业生返校补考安排的通知",
+      "display_title": "关于2025届、2026届结业生返校补考安排的通知",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/jxyxygl/2026/1113/340178.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于2026年11月全国大学英语四、六级口语考试有关事项的通...",
+      "display_title": "关于2026年11月全国大学英语四、六级口语考试有关事项的通...",
+      "title_truncated": true,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/kaoshizhongxin/2026/1112/340117.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于2026年甘肃省教育厅人才培养质量提升项目校内遴选答辩的...",
+      "display_title": "关于2026年甘肃省教育厅人才培养质量提升项目校内遴选答辩的...",
+      "title_truncated": true,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/jiaoxuejianshe/2026/1111/340012.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于全面征集兰州大学2027版本科专业人才培养方案修订建议的...",
+      "display_title": "关于全面征集兰州大学2027版本科专业人才培养方案修订建议的...",
+      "title_truncated": true,
+      "url": "https://news.lzu.edu.cn/info/1056/1188315.htm",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于举办兰州大学第七届教师教学创新大赛的通知",
+      "display_title": "关于举办兰州大学第七届教师教学创新大赛的通知",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/2026/1110/340004.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于举办2026年度“课程思政”（含思政课程）建设成果比赛的...",
+      "display_title": "关于举办2026年度“课程思政”（含思政课程）建设成果比赛的...",
+      "title_truncated": true,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/2026/1110/340046.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于开展2026年在校生学情调查的通知",
+      "display_title": "关于开展2026年在校生学情调查的通知",
+      "title_truncated": false,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/jiaoxuezhiliangguanli/2026/1110/340032.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    },
+    {
+      "title": "关于开展2026-2027学年“思想政治理论课实践”课程考核...",
+      "display_title": "关于开展2026-2027学年“思想政治理论课实践”课程考核...",
+      "title_truncated": true,
+      "url": "https://jwc.lzu.edu.cn/tongzhigonggao/shijianjiaoxue/2026/1109/339979.html",
+      "published_at": null,
+      "date_status": "NOT_RUN",
+      "link_status": "NOT_RUN"
+    }
+  ],
+  "images": [
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/logo.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/logo.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 13851,
+      "sha256": "af78aaa524dd3e5cf104793045c5d691d0e5744ca75d264da15f3a22b5546327",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20231206162915.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/images/20231206162915.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 1864218,
+      "sha256": "c2cb8342a8d2be0cf3cf13441825b823a6f80ef3cb08ae2eed08eb9cbf29f466",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20231206162934.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/images/20231206162934.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 335210,
+      "sha256": "47fe8f5700648421cc52559c80f245c806df0cc227c9fda975ad8cf3becbbccb",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/banner.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/banner.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 24108,
+      "sha256": "3a21b2237cca82dba57cc86762f75f57b954e0a5c1c42ba43ce77db1beafa6a1",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20261105181856.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20261105181856.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 6423935,
+      "sha256": "dd758e3f1d7d0b5a8b3e7d127ccf74f8f4a2472597b8ca332cd8a08566ac4802",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20261008091126.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20261008091126.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 2774707,
+      "sha256": "d2752578b64f832ab492f663a2fefd10073aba9e191c42fee020b6f070f00c32",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260910095230.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260910095230.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 1614466,
+      "sha256": "0743b9343d62afeece76ac6390fca1f2f930511edbd83f5c39c7971edca9c799",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260615113138.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260615113138.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 1354312,
+      "sha256": "861e2ef4efc1e3f467901697021ee8027dd3cc711d0688b7070248d1d2162f11",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260529114624.jpg",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260529114624.jpg",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 4807761,
+      "sha256": "80a97fbea4070b18034b33031403cab3bbc81c0237d4397d929b2eb0591e7648",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/20260416204105.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/upload/files/20260416204105.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 1135776,
+      "sha256": "1fbd1750c8ea03dd2f5464745a757706da736399410f34bd22115cfab1de4708",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/foot.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/foot.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 6851,
+      "sha256": "6f9005b0fff8e3f5e58ad653f818016dd246288b6d13ddc3cd8fa308ee936269",
+      "reuse_permission": "NOT_RUN"
+    },
+    {
+      "alt": null,
+      "local_path": "capture/lzu_content_source/lzu-home-20261125_files/sy-logo.png",
+      "original_url": "https://jwc.lzu.edu.cn/jwc/Theme/default/sy-logo.png",
+      "original_url_evidence": "已打开页面的 currentSrc，见 reports/P1_CONTINUATION_20261125_CN.md",
+      "bytes": 6112,
+      "sha256": "cfa8b41cc5da009614ce4230c7cb9b1235b9d8f6c932ab7c250a534341bc8116",
+      "reuse_permission": "NOT_RUN"
+    }
+  ]
+}

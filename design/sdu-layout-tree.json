@@ -1,0 +1,170 @@
+{
+  "reference_site": "https://www.bkjx.sdu.edu.cn/",
+  "source_files": {
+    "home_html": "capture/sdu_design_reference/sdu-home-20261125.html",
+    "notices_html": "capture/sdu_design_reference/sdu-notices-20261125.html",
+    "styles": ["css.css", "in.css", "nycss.css", "swiper.min.css", "animate.css"],
+    "scripts": ["script.js.下载", "home.js.下载", "index.js.下载"]
+  },
+  "homepage_sections": [
+    {
+      "order": 1,
+      "id": "desktop-header",
+      "selector": ".top_bg#fixedNav",
+      "html_lines": "39-111",
+      "css_refs": ["css.css:578-785"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "screenshot_refs": ["p0s_reference/viewport-1920x1080.png", "p0s_reference/interaction-after.png"],
+      "structure": "Fixed 125px header with top dark gradient scrim (::after 200px), left logo (max-width 386px), right two-row block (top utility links + search trigger; bottom horizontal primary nav with 300ms hover dropdown .sub-nav)"
+    },
+    {
+      "order": 2,
+      "id": "search-dialog",
+      "selector": ".search-dialog-box",
+      "html_lines": "113-154",
+      "css_refs": ["css.css:288-550"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Full-screen overlay triggered by .search_btn toggling .on, dark height-expanding backdrop (800ms cubic-bezier), centered 800px search input + submit button + rotating close button"
+    },
+    {
+      "order": 3,
+      "id": "mobile-header",
+      "selector": ".phone_header",
+      "html_lines": "158-261",
+      "css_refs": ["css.css:788-1036", "css.css:1243-1258"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "OFFLINE"],
+      "screenshot_refs": ["offline-20261125/offline-390x844.png"],
+      "structure": "Displayed <=1024px: 1rem fixed top bar with logo + hamburger button opening full-screen .Nav drawer with close icon, utility links, search form, and accordion level-2 menus"
+    },
+    {
+      "order": 4,
+      "id": "hero-banner",
+      "selector": ".banner",
+      "html_lines": "264-295",
+      "css_refs": ["in.css:13-229"],
+      "js_refs": ["index.js:4-63"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "screenshot_refs": ["p0s_reference/viewport-1920x1080.png"],
+      "structure": "Full-bleed 100vh Swiper carousel (6000ms autoplay, 500ms transition, active image scale 1->1.05 over 6s), bottom gradient ::before, pagination bullets at bottom 2.25rem, edge hover arrows sliding to 6%"
+    },
+    {
+      "order": 5,
+      "id": "service-accordion-bar",
+      "selector": ".newsbg > .fw.pagecontainer",
+      "html_lines": "300-415",
+      "css_refs": ["in.css:294-465", "in.css:1755-1814"],
+      "js_refs": ["index.js:259-262"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "screenshot_refs": ["p0s_reference/viewport-1920x1080.png"],
+      "structure": "4-item horizontal accordion overlapping hero bottom (-2.15rem, height 2.15rem). Active item expands from 12.5% to 62.5% (500ms ease-out), raising 3.37rem spire crown above tab and revealing warm paper .fw_nr link grid"
+    },
+    {
+      "order": 6,
+      "id": "notices-section",
+      "selector": ".newsbg > .notice.pagecontainer",
+      "html_lines": "418-514",
+      "css_refs": ["in.css:233-287", "in.css:477-616", "in.css:1636-1651"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Centered bilingual .titlecon + right '查看更多' button; 3-column x 2-row grid of 6 cards; each card has vertical category pill (.notice_t), date/meta stack (.time), 2-line clamped title (.nr), and left-to-right white hover sweep ::after"
+    },
+    {
+      "order": 7,
+      "id": "teaching-news-section",
+      "selector": ".newsbg > .news.pagecontainer",
+      "html_lines": "516-634",
+      "css_refs": ["in.css:624-806", "in.css:1653-1673"],
+      "js_refs": ["index.js:67-82"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Centered bilingual title + 2-column split: left .news_l (7.75rem x 4.7rem Swiper photo carousel, 4500ms, bottom gradient caption + white dots); right .news_r (5 timeline rows, 0.96rem each, left dot + vertical line)"
+    },
+    {
+      "order": 8,
+      "id": "college-feature-carousel",
+      "selector": ".newsbg > .fc.pagecontainer",
+      "html_lines": "637-799",
+      "css_refs": ["in.css:812-923", "in.css:1675-1682"],
+      "js_refs": ["index.js:106-153"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "4-card horizontal Swiper (25px gap, desktop autoplay=false, mobile 1-slide 4500ms); even cards offset downward by 0.45rem for staggered editorial cadence; image 2.84rem tall with hover scale(1.1)"
+    },
+    {
+      "order": 9,
+      "id": "characteristic-education-matrix",
+      "selector": ".tebg > .te.pagecontainer",
+      "html_lines": "804-923",
+      "css_refs": ["in.css:930-1183", "in.css:1702-1719"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Full-bleed textured section; left-aligned bilingual title; 7 staggered square/rect colored tiles (20% width, 2.38rem height, checkerboard offsets) with inline SVG drawLine 2s hover animation and directional 3D hover transform"
+    },
+    {
+      "order": 10,
+      "id": "student-style-carousel",
+      "selector": ".Stylebg > .Student.pagecontainer",
+      "html_lines": "927-1111",
+      "css_refs": ["in.css:1190-1320", "in.css:1685-1691"],
+      "js_refs": ["index.js:157-205"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "5-column Swiper (25px gap, desktop autoplay=false, tablet 2-col 4500ms, mobile 1-col); tall portrait media (padding-top 129%) + left-bordered text panel with 3px brand accent and terminal diamond dot"
+    },
+    {
+      "order": 11,
+      "id": "impressions-collage",
+      "selector": ".Stylebg > .reflectionbg > .reflection.pagecontainer",
+      "html_lines": "1113-1169",
+      "css_refs": ["in.css:1326-1486", "in.css:1697-1699"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "6-tile asymmetric curated collage (desktop height 8.05rem, absolute grid proportions 23% / 23% / 31.2% / 21%) with centered overlapping title and dark bottom gradient titles; responsive 2-col + full-width stack on <=1024px"
+    },
+    {
+      "order": 12,
+      "id": "media-mosaic",
+      "selector": ".Stylebg > .media.pagecontainer",
+      "html_lines": "1171-1266",
+      "css_refs": ["in.css:1493-1614", "in.css:1693-1695"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Left-aligned title + dual-column asymmetric mosaic (left: 2 small top + 1 wide bottom; right: 1 wide top + 2 small bottom); adapted cleanly for LZU's 8 verified business systems in V1"
+    },
+    {
+      "order": 13,
+      "id": "footer-and-backtop",
+      "selector": ".footerbg (+ .g-top referenced in home.js)",
+      "html_lines": "1285-1502",
+      "css_refs": ["css.css:1044-1208", "css.css:1226-1366"],
+      "js_refs": ["home.js:120-136", "home.js:387-400"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE", "ONLINE", "OFFLINE"],
+      "screenshot_refs": ["p0s_reference/full-page.png"],
+      "structure": "Solid deep brand band with skyline ::before silhouette, centered white logo (.flogo), left upward-opening link dropdowns (.linksbox), right contact row (.f_r), centered bottom copyright bar (.end), and floating scroll-to-top button (>200px, 500ms)"
+    }
+  ],
+  "inner_pages": [
+    {
+      "id": "category-list-page",
+      "source_file": "capture/sdu_design_reference/sdu-notices-20261125.html",
+      "css_refs": ["nycss.css:75-668", "nycss.css:1200-1600"],
+      "evidence_status": "VERIFIED",
+      "evidence_type": ["SOURCE_CODE"],
+      "structure": "Shared header + full-width .nybanner + .nyMain(.page_container 15rem): .nyLeft (20% width, margin-top -1.6rem, .fenlei_t deep header + .subNavs warm #f7f4f0 sidebar with active white slide card) + .nyRight (74% width, .nyrtit with breadcrumb .posi and title, .nynotice alternating list with left date box + right title, or .nynews media list + .pb_sys_common pagination)"
+    },
+    {
+      "id": "article-detail-page",
+      "source_file": "capture/sdu_design_reference/sdu-notices-20261125_files/nycss.css",
+      "css_refs": ["nycss.css:729-898"],
+      "evidence_status": "INFERRED",
+      "evidence_type": ["SOURCE_CODE"],
+      "note": "Representative SDU article page returned permission-denied (BLOCKED); layout inferred directly from nycss.css .nynewsxq / .arc-tit / .nytxtcont / .arc-sib_cont rules."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "tongzhigonggao",
+    "slug": "tongzhigonggao",
+    "name": "通知公告",
+    "englishName": "Notice & Announcement",
+    "description": "兰州大学教务处最新教务管理、教学建设、考试安排与公示通知（依据 2026-11-25 公开首页观察基线）。",
+    "viewMode": "notice",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/tongzhigonggao/index.html",
+    "sidebarGroupId": "info"
+  },
+  {
+    "id": "jiaoxuexinwendongtai",
+    "slug": "jiaoxuexinwendongtai",
+    "name": "教学新闻动态",
+    "englishName": "Teaching News",
+    "description": "本科教学工作例会、教学改革研讨、师资培训与基层教学动态。",
+    "viewMode": "news",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/index.html",
+    "sidebarGroupId": "info"
+  },
+  {
+    "id": "jigoushezhi",
+    "slug": "jigoushezhi",
+    "name": "机构设置",
+    "englishName": "Organization",
+    "description": "兰州大学教务处「机构设置」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/jigoushezhi/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "guizhangzhidu",
+    "slug": "guizhangzhidu",
+    "name": "规章制度",
+    "englishName": "Regulations",
+    "description": "兰州大学教务处「规章制度」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/guizhangzhidu/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "zhuanyeshezhi",
+    "slug": "zhuanyeshezhi",
+    "name": "专业设置",
+    "englishName": "Majors & Programs",
+    "description": "兰州大学教务处「专业设置」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuanyeshezhi/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "zhuantilanmu",
+    "slug": "zhuantilanmu",
+    "name": "专题栏目",
+    "englishName": "Special Columns",
+    "description": "兰州大学教务处「专题栏目」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhuantilanmu/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "wenjianhuibian",
+    "slug": "wenjianhuibian",
+    "name": "文件汇编",
+    "englishName": "Policy Archives",
+    "description": "兰州大学教务处「文件汇编」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/wenjianhuibian/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "tesepeiyang",
+    "slug": "tesepeiyang",
+    "name": "特色培养",
+    "englishName": "Characteristic Education",
+    "description": "兰州大学教务处「特色培养」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/tesepeiyang/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "jiaoxuefengcai",
+    "slug": "jiaoxuefengcai",
+    "name": "教学风采",
+    "englishName": "Teaching Excellence",
+    "description": "兰州大学教务处「教学风采」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuefengcai/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "zhibujianshe",
+    "slug": "zhibujianshe",
+    "name": "支部建设",
+    "englishName": "Party Building",
+    "description": "兰州大学教务处「支部建设」栏目导航与已采集官方入口清单。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/zhibujianshe/index.html",
+    "sidebarGroupId": "nav"
+  },
+  {
+    "id": "xueshengfuwu",
+    "slug": "xueshengfuwu",
+    "name": "学生服务",
+    "englishName": "Student Services",
+    "description": "面向师生的「学生服务」官方办理指南与业务入口合集。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "sidebarGroupId": "services"
+  },
+  {
+    "id": "jiaoshifuwu",
+    "slug": "jiaoshifuwu",
+    "name": "教师服务",
+    "englishName": "Faculty Services",
+    "description": "面向师生的「教师服务」官方办理指南与业务入口合集。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "sidebarGroupId": "services"
+  },
+  {
+    "id": "jiaowufuwu",
+    "slug": "jiaowufuwu",
+    "name": "教务服务",
+    "englishName": "Academic Services",
+    "description": "面向师生的「教务服务」官方办理指南与业务入口合集。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "sidebarGroupId": "services"
+  },
+  {
+    "id": "shehuifuwu",
+    "slug": "shehuifuwu",
+    "name": "社会服务",
+    "englishName": "Public & Alumni Services",
+    "description": "面向师生的「社会服务」官方办理指南与业务入口合集。",
+    "viewMode": "directory",
+    "parentSlug": null,
+    "sourceUrl": "https://jwc.lzu.edu.cn/",
+    "sidebarGroupId": "services"
+  }
+]

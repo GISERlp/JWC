@@ -1,0 +1,86 @@
+/* 滚动淡入 / 淡出：参数取自山东大学本科生院 AOS.init({ duration: 1500, offset: 0 }) */
+.reveal-block {
+  /* AOS 默认 easing 即 CSS `ease` */
+  --ease-reveal: cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition:
+    opacity var(--dur-reveal) var(--ease-reveal),
+    transform var(--dur-reveal) var(--ease-reveal);
+  will-change: opacity, transform;
+}
+
+/* AOS fade-up 的起始位移是 100px */
+.reveal-block.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 100px, 0);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-right'] {
+  transform: translate3d(-100px, 0, 0);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-left'] {
+  transform: translate3d(100px, 0, 0);
+}
+
+.reveal-block.reveal-pending[data-reveal='fade-down'] {
+  transform: translate3d(0, -100px, 0);
+}
+
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* SDU-referenced keyframes */
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(0.92, 1.08);
+  }
+  50% {
+    transform: scale(1.08, 0.92);
+  }
+  75% {
+    transform: scale(0.96, 1.04);
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Reduced motion support (R6 mandatory requirement) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-block,
+  .reveal-block.reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
