@@ -14,12 +14,12 @@ import {
   ShieldCheck
 } from 'lucide-vue-next';
 import noticesData from '@/data/notices.json';
-import newsData from '@/data/news.json';
+import { newsItems } from '@/data/teaching-news';
+import TeachingNewsArticle from '@/components/news/TeachingNewsArticle.vue';
 import type { ArticleRecord } from '@/types/portal';
 
 const route = useRoute();
 const notices = noticesData as ArticleRecord[];
-const newsItems = (newsData as { items: ArticleRecord[] }).items;
 const allArticles = [...notices, ...newsItems];
 
 const articleId = computed(() => String(route.params.id || ''));
@@ -56,7 +56,13 @@ watch(
 </script>
 
 <template>
-  <div class="article-page">
+  <TeachingNewsArticle
+    v-if="article?.kind === 'news'"
+    :article="article"
+    :previous="prevArticle"
+    :next="nextArticle"
+  />
+  <div v-else class="article-page">
     <!-- Top inner banner -->
     <section class="article-banner" aria-label="详情页顶图">
       <img

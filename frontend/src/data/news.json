@@ -10,7 +10,7 @@
       "dateStatus": "UNVERIFIED",
       "categoryId": "jiaoxuexinwendongtai",
       "categoryLabel": "教学新闻动态",
-      "subCategoryTag": "教学动态",
+      "subCategoryTag": "教学例会",
       "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/1105/339830.html",
       "targetType": "local",
       "localRoute": "/article/news-1",
@@ -104,9 +104,9 @@
     {
       "id": "news-6",
       "kind": "news",
-      "title": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最...",
-      "displayTitle": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最...",
-      "titleTruncated": true,
+      "title": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最优匹配”",
+      "displayTitle": "兰州大学灵活实施多种专业选择政策 更好实现学生志趣与专业“最优匹配”",
+      "titleTruncated": false,
       "publishedAt": null,
       "dateStatus": "UNVERIFIED",
       "categoryId": "jiaoxuexinwendongtai",
@@ -115,7 +115,11 @@
       "sourceUrl": "https://news.lzu.edu.cn/info/1050/1148965.htm",
       "targetType": "local",
       "localRoute": "/article/news-6",
-      "summary": null,
+      "alternateSource": {
+        "label": "兰州大学发布于澎湃号的同篇报道",
+        "url": "https://m.thepaper.cn/newsDetail_forward_33439995"
+      },
+      "summary": "报道介绍兰州大学面向不同年级设置的专业调整通道，以及学院考核、学分认定与学业支持安排。",
       "bodyHtml": null,
       "capturedAt": "2026-11-25",
       "evidenceStatus": "VERIFIED"
@@ -151,7 +155,7 @@
       "dateStatus": "UNVERIFIED",
       "categoryId": "jiaoxuexinwendongtai",
       "categoryLabel": "教学新闻动态",
-      "subCategoryTag": "教学动态",
+      "subCategoryTag": "教学例会",
       "sourceUrl": "https://jwc.lzu.edu.cn/jiaoxuexinwendongtai/2026/0529/332331.html",
       "targetType": "local",
       "localRoute": "/article/news-8",
