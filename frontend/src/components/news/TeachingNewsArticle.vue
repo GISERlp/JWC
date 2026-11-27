@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import { ArrowLeft, ArrowRight, ChevronRight, ExternalLink, Home } from 'lucide-vue-next';
+import { ArrowLeft, ArrowRight, ChevronRight, Home } from 'lucide-vue-next';
 import { newsSourceLabel, verifiedNewsDate } from '@/data/teaching-news';
 import type { ArticleRecord } from '@/types/portal';
 
@@ -27,31 +27,37 @@ defineProps<{
         <span class="news-detail__tag">{{ article.subCategoryTag }}</span>
         <h1>{{ article.title }}</h1>
         <div class="news-detail__meta">
-          <span>{{ newsSourceLabel(article.sourceUrl) }}</span>
+          <span>{{ article.newsBody?.kind === 'summary' && article.alternateSource
+            ? article.alternateSource.label : newsSourceLabel(article.sourceUrl) }}</span>
           <time v-if="verifiedNewsDate(article)" :datetime="article.publishedAt ?? undefined">
             {{ article.publishedAt }}
           </time>
+          <span v-if="article.titleTruncated">首页节录标题</span>
         </div>
       </header>
 
-      <p v-if="article.summary" class="news-detail__summary">{{ article.summary }}</p>
+      <div v-if="article.newsBody?.paragraphs.length" class="news-detail__body">
+        <h2 v-if="article.newsBody.kind === 'summary'">报道摘要</h2>
+        <p v-for="(paragraph, index) in article.newsBody.paragraphs" :key="index">
+          {{ paragraph }}
+        </p>
+      </div>
+      <div v-else-if="article.summary" class="news-detail__body">
+        <h2>报道摘要</h2>
+        <p>{{ article.summary }}</p>
+      </div>
 
       <figure v-if="article.image" class="article-figure news-detail__figure">
         <img :src="article.image" :alt="article.title" />
-        <figcaption>图片来源 · 兰州大学教务处</figcaption>
+        <figcaption>
+          <span v-if="article.imageCaption">{{ article.imageCaption }} </span>
+          <span>图片来源 · 兰州大学教务处</span>
+        </figcaption>
       </figure>
 
-      <div class="news-detail__source">
-        <p v-if="article.titleTruncated">首页采用节录标题，完整标题和正文见原文。</p>
-        <a class="article-cta-primary news-detail__primary" :href="article.sourceUrl"
-          target="_blank" rel="noopener noreferrer">
-          阅读原文 <ExternalLink :size="16" aria-hidden="true" />
-        </a>
-        <a v-if="article.alternateSource" class="news-detail__alternate"
-          :href="article.alternateSource.url" target="_blank" rel="noopener noreferrer">
-          {{ article.alternateSource.label }} <ExternalLink :size="14" aria-hidden="true" />
-        </a>
-      </div>
+      <p v-if="!article.newsBody?.paragraphs.length && !article.summary" class="news-detail__pending">
+        正文待补充。
+      </p>
 
       <nav v-if="previous || next" class="news-detail__neighbors" aria-label="相邻新闻">
         <RouterLink v-if="previous" :to="previous.localRoute" class="news-detail__neighbor">
@@ -142,10 +148,31 @@ defineProps<{
   font-size: 13px;
 }
 
-.news-detail__summary {
-  margin-top: 24px;
-  max-width: 65ch;
-  line-height: 1.85;
+.news-detail__body,
+.news-detail__pending {
+  max-width: 800px;
+  margin: clamp(20px, 3vw, 36px) auto 0;
+}
+
+.news-detail__body {
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.news-detail__body h2 {
+  margin-bottom: 12px;
+  color: var(--brand-primary);
+  font-size: 15px;
+}
+
+.news-detail__body p + p {
+  margin-top: 0.9em;
+}
+
+.news-detail__pending {
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 .news-detail__figure {
@@ -166,38 +193,6 @@ defineProps<{
   color: var(--text-secondary);
   font-size: 13px;
 }
-
-.news-detail__source {
-  margin-top: clamp(21px, 3vw, 38px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-}
-
-.news-detail__source > p {
-  flex-basis: 100%;
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.news-detail__primary, .news-detail__alternate {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.news-detail__primary {
-  padding: 9px 16px;
-  background: var(--brand-primary);
-  color: var(--text-inverse);
-  font-weight: 650;
-}
-
-.news-detail__primary:hover { background: var(--brand-primary-deep); }
-.news-detail__alternate { color: var(--brand-primary); }
-.news-detail__alternate:hover { text-decoration: underline; }
 
 .news-detail__neighbors {
   display: grid;
