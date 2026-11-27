@@ -37,7 +37,7 @@
 
 ## 3. 字体排版规范
 
-- **栏目标题衬线栈 (`--font-serif`)**：`"Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif`（缺失 `SourceHanSerifCN` 字体文件时的本机有序回退）。
+- **栏目标题衬线栈 (`--font-serif`)**：优先使用思源宋体简中版 `Source Han Serif CN`。Light（300）、Regular（400）、Bold（700）来自 [Adobe 官方 1.000R 版](https://github.com/adobe-fonts/source-han-serif/tree/1.000R/SubsetOTF/CN)，以 WOFF 无损封装并随站点提供。许可证见 [OFL-Source-Han-Serif.txt](../frontend/public/assets/fonts/OFL-Source-Han-Serif.txt)。
 - **数字与日期栈 (`--font-numeric`)**：`"Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif`（Windows 11 系统原生预装 `Bahnschrift`，直接匹配山大 `css.css:279` 字体气质）。
 - **正文无衬线栈 (`--font-sans`)**：`"Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif`。
 - **核心字阶（@1920px）**：栏目标题 `40px`（`font-weight: 700`）、英文副标 `16px`（浅灰 + 破折号装饰）、导航 `19px–20px`、服务组名 `24px`、通知/新闻标题 `20px–22px`、卡片正文 `14px–16px`、页脚 `14px` / 版权 `12px`。
