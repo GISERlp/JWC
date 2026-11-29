@@ -19,6 +19,12 @@ const route = useRoute();
 const site = siteData as SiteConfig;
 const navItems = navigationData as NavItem[];
 const drawerOpen = ref(false);
+const drawer = ref<HTMLDialogElement | null>(null);
+watch(drawerOpen, (open) => {
+  if (open) drawer.value?.showModal();
+  else drawer.value?.close();
+}, { flush: 'post' });
+
 const expandedId = ref<string | null>(null);
 
 watch(
@@ -64,13 +70,12 @@ const toggleExpand = (id: string) => {
       </div>
     </div>
 
-    <div
+    <dialog
+      ref="drawer"
       class="mobile-drawer"
       :class="{ 'is-open': drawerOpen }"
-      role="dialog"
-      aria-modal="true"
+      @cancel.prevent="drawerOpen = false"
       aria-label="移动端主导航"
-      :aria-hidden="!drawerOpen"
     >
       <div class="mobile-drawer__head">
         <span class="portal-prototype-pill">兰大教务门户原型 V1</span>
@@ -128,9 +133,12 @@ const toggleExpand = (id: string) => {
           </div>
 
           <div
-            v-if="item.children.length > 0 && expandedId === item.id"
-            class="mobile-drawer__sublist"
+            v-if="item.children.length > 0"
+            class="mobile-drawer__submenu"
+            :class="{ expanded: expandedId === item.id }"
+            :inert="expandedId !== item.id"
           >
+            <div class="mobile-drawer__clip"><div class="mobile-drawer__sublist">
             <PortalLink
               v-for="child in item.children"
               :key="child.id"
@@ -142,10 +150,11 @@ const toggleExpand = (id: string) => {
             >
               {{ child.name }}
             </PortalLink>
+            </div></div>
           </div>
         </li>
       </ul>
-    </div>
+    </dialog>
   </div>
 </template>
 
@@ -198,8 +207,8 @@ const toggleExpand = (id: string) => {
   }
 
   .mobile-header__icon-btn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 4px;
     display: inline-flex;
     align-items: center;
@@ -212,6 +221,12 @@ const toggleExpand = (id: string) => {
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    margin: 0;
     background: rgba(7, 36, 71, 0.97);
     color: var(--text-inverse);
     padding: 20px 20px 36px;
@@ -219,14 +234,23 @@ const toggleExpand = (id: string) => {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-16px);
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s var(--ease-out);
+    transition: opacity .3s, transform .3s ease-out, visibility .3s, display .3s allow-discrete, overlay .3s allow-discrete;
   }
 
   .mobile-drawer.is-open {
+    transition-property: opacity, transform, display, overlay;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
+
+  @starting-style {
+    .mobile-drawer.is-open { opacity: 0; transform: translateY(-16px); }
+  }
+  .mobile-drawer__submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .mobile-drawer__submenu.expanded { grid-template-rows: 1fr; }
+  .mobile-drawer__clip { min-height: 0; overflow: hidden; }
+  :global(html:has(.mobile-drawer[open])) { overflow: hidden; }
 
   .mobile-drawer__head {
     display: flex;
@@ -236,8 +260,8 @@ const toggleExpand = (id: string) => {
   }
 
   .mobile-drawer__close {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.12);
     color: var(--text-inverse);
@@ -282,8 +306,8 @@ const toggleExpand = (id: string) => {
   }
 
   .mobile-drawer__expand {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -303,7 +327,8 @@ const toggleExpand = (id: string) => {
   }
 
   .mobile-drawer__sublink {
-    padding: 8px 10px;
+    min-height: 44px;
+    padding: 12px 10px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.84);
     border-left: 2px solid rgba(238, 204, 162, 0.45);

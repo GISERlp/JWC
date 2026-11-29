@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
-import { Autoplay, Navigation, Pagination, A11y } from 'swiper/modules';
+import { Autoplay, A11y } from 'swiper/modules';
 import type { Swiper as SwiperInstance } from 'swiper/types';
 import 'swiper/css';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-vue-next';
@@ -10,18 +10,29 @@ import bannersData from '@/data/banners.json';
 import type { BannerSlide } from '@/types/portal';
 
 const banners = bannersData as BannerSlide[];
-const modules = [Autoplay, Navigation, Pagination, A11y];
+const modules = [Autoplay, A11y];
 
-const swiperInstance = ref<SwiperInstance | null>(null);
+const swiperInstance = shallowRef<SwiperInstance | null>(null);
 const activeIndex = ref(0);
 const isPaused = ref(false);
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function respectMotion() {
+  if (motion.matches) {
+    swiperInstance.value?.autoplay.stop();
+    isPaused.value = true;
+  }
+}
+
+function movePage(event: KeyboardEvent, index: number, step: number) {
+  const next = (index + step + banners.length) % banners.length;
+  goToSlide(next);
+  const list = (event.currentTarget as HTMLElement).parentElement;
+  list?.querySelectorAll('button')[next]?.focus();
+}
 
 const onSwiper = (swiper: SwiperInstance) => {
   swiperInstance.value = swiper;
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    swiper.autoplay?.stop();
-    isPaused.value = true;
-  }
+  respectMotion();
 };
 
 const onSlideChange = (swiper: SwiperInstance) => {
@@ -51,16 +62,14 @@ const toggleAutoplay = () => {
   }
 };
 
-onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    isPaused.value = true;
-  }
-});
+onMounted(() => motion.addEventListener('change', respectMotion));
+onUnmounted(() => motion.removeEventListener('change', respectMotion));
 </script>
 
 <template>
   <section
     class="hero-banner"
+    :class="{ 'is-paused': isPaused }"
     role="region"
     aria-roledescription="carousel"
     aria-label="兰州大学教务处主题横幅轮播"
@@ -68,13 +77,13 @@ onMounted(() => {
     <Swiper
       :modules="modules"
       :loop="true"
-      :speed="500"
+      :speed="motion.matches ? 0 : 500"
       :autoplay="{ delay: 6000, disableOnInteraction: false }"
       class="hero-banner__swiper"
       @swiper="onSwiper"
       @slide-change="onSlideChange"
     >
-      <SwiperSlide v-for="slide in banners" :key="slide.id" class="hero-banner__slide">
+      <SwiperSlide v-for="(slide, idx) in banners" :key="slide.id" class="hero-banner__slide" :inert="idx !== activeIndex">
         <div class="hero-banner__media">
           <img
             :src="slide.image"
@@ -134,6 +143,9 @@ onMounted(() => {
           role="tab"
           :aria-selected="activeIndex === idx"
           :aria-label="`切换到第 ${idx + 1} 张：${slide.title}`"
+          :tabindex="activeIndex === idx ? 0 : -1"
+          @keydown.left.prevent="movePage($event, idx, -1)"
+          @keydown.right.prevent="movePage($event, idx, 1)"
           @click="goToSlide(idx)"
         >
           <svg
@@ -174,8 +186,7 @@ onMounted(() => {
   position: relative;
   width: 100%;
   height: 100vh;
-  min-height: 680px;
-  max-height: 1080px;
+  height: 100svh;
   overflow: hidden;
   background: var(--brand-primary-deep);
 }
@@ -203,8 +214,18 @@ onMounted(() => {
 /* SDU verified Ken Burns 6s linear zoom on active slide (in.css:57-61) */
 .hero-banner :deep(.swiper-slide-active) .hero-banner__img,
 .hero-banner :deep(.swiper-slide-duplicate-active) .hero-banner__img {
-  transform: scale(1.05);
-  transition: transform 6s linear;
+  animation: banner-zoom 6s linear both;
+}
+@keyframes banner-zoom {
+  to { transform: scale(1.05); }
+}
+.hero-banner.is-paused .hero-banner__img {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner :deep(.swiper-slide-active) .hero-banner__img {
+    animation: none;
+  }
 }
 
 .hero-banner__gradient {
@@ -212,7 +233,7 @@ onMounted(() => {
   inset: 0;
   background:
     linear-gradient(to bottom, rgba(4, 22, 46, 0.56) 0%, rgba(4, 22, 46, 0.08) 32%, rgba(4, 22, 46, 0.14) 60%, rgba(4, 22, 46, 0.72) 100%),
-    linear-gradient(to right, rgba(4, 22, 46, 0.58) 0%, rgba(4, 22, 46, 0.18) 46%, rgba(4, 22, 46, 0) 75%);
+    linear-gradient(90deg, rgba(3, 20, 40, 0.78), rgba(3, 20, 40, 0.33) 50%, transparent 78%);
   pointer-events: none;
 }
 
@@ -226,7 +247,7 @@ onMounted(() => {
 }
 
 .hero-banner__caption {
-  max-width: 680px;
+  max-width: min(680px, 75%);
   color: var(--text-inverse);
   pointer-events: auto;
 }
@@ -311,13 +332,13 @@ onMounted(() => {
 
 .hero-banner:hover .hero-banner__arrow--prev,
 .hero-banner:focus-within .hero-banner__arrow--prev {
-  left: 2.2%;
+  left: max(14px, 2vw);
   opacity: 1;
 }
 
 .hero-banner:hover .hero-banner__arrow--next,
 .hero-banner:focus-within .hero-banner__arrow--next {
-  right: 2.2%;
+  right: max(14px, 2vw);
   opacity: 1;
 }
 
@@ -416,25 +437,48 @@ onMounted(() => {
 
 @media (max-width: 640px) {
   .hero-banner {
-    height: 380px;
+    height: clamp(240px, 64vw, 320px);
     min-height: 0;
   }
 
+  .hero-banner__caption {
+    max-width: 100%;
+  }
+
+  .hero-banner__dot, .hero-banner__pause {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero-banner__controls {
+    bottom: 4px;
+  }
+
   .hero-banner__caption-wrap {
-    padding-inline: 0;
+    padding: 8px 0 54px;
+  }
+
+  .hero-banner__badge {
+    padding: 2px 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
   }
 
   .hero-banner__title {
-    font-size: 22px;
+    font-size: clamp(19px, 5.4vw, 22px);
+    line-height: 1.22;
   }
 
   .hero-banner__subtitle {
+    margin-top: 5px;
+    line-height: 1.4;
     font-size: 13px;
   }
 
   .hero-banner__cta {
-    margin-top: 14px;
-    padding: 7px 14px;
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
     font-size: 13px;
   }
 

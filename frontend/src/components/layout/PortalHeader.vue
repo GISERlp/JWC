@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { Search, ChevronDown } from 'lucide-vue-next';
 import PortalLink from '@/components/common/PortalLink.vue';
@@ -25,11 +25,33 @@ const isActiveNav = (item: NavItem) => {
   return item.localRoute ? route.path.startsWith(item.localRoute) : false;
 };
 
-const handleKeydown = (event: KeyboardEvent) => {
+watch(() => route.fullPath, () => { openDropdownId.value = null; });
+
+function leavePointer(event: MouseEvent) {
+  const row = event.currentTarget as HTMLElement;
+  if (!row.querySelector(':focus-visible')) openDropdownId.value = null;
+}
+
+function leaveItem(event: FocusEvent) {
+  const row = event.currentTarget as HTMLElement;
+  if (!row.contains(event.relatedTarget as Node | null)) openDropdownId.value = null;
+}
+
+async function handleKeydown(event: KeyboardEvent, item: NavItem) {
+  if (!item.children.length) return;
+  const row = event.currentTarget as HTMLElement;
+  const parent = row.querySelector<HTMLElement>('.portal-nav__link');
   if (event.key === 'Escape') {
+    event.preventDefault();
+    parent?.focus();
     openDropdownId.value = null;
+  } else if (event.key === 'ArrowDown' && event.target === parent) {
+    event.preventDefault();
+    openDropdownId.value = item.id;
+    await nextTick();
+    row.querySelector<HTMLElement>('.portal-subnav__link')?.focus();
   }
-};
+}
 </script>
 
 <template>
@@ -37,7 +59,6 @@ const handleKeydown = (event: KeyboardEvent) => {
     id="fixedNav"
     class="portal-header"
     :class="{ 'is-scrolled': isScrolled || route.name === 'not-found' || route.name === 'assistant' }"
-    @keydown="handleKeydown"
   >
     <div class="portal-header__scrim" aria-hidden="true" />
     <div class="portal-header__inner pagecontainer">
@@ -86,9 +107,10 @@ const handleKeydown = (event: KeyboardEvent) => {
                 'is-open': openDropdownId === item.id
               }"
               @mouseenter="openDropdownId = item.children.length > 0 ? item.id : null"
-              @mouseleave="openDropdownId = null"
+              @mouseleave="leavePointer"
               @focusin="openDropdownId = item.children.length > 0 ? item.id : null"
-              @focusout="openDropdownId = null"
+              @focusout="leaveItem"
+              @keydown="handleKeydown($event, item)"
             >
               <PortalLink
                 class="portal-nav__link"
@@ -107,15 +129,14 @@ const handleKeydown = (event: KeyboardEvent) => {
                 />
               </PortalLink>
 
-              <div v-if="item.children.length > 0" class="portal-subnav" role="menu">
+              <div v-if="item.children.length > 0" class="portal-subnav" :inert="openDropdownId !== item.id">
                 <ul class="portal-subnav__panel">
-                  <li v-for="child in item.children" :key="child.id" role="none">
+                  <li v-for="child in item.children" :key="child.id">
                     <PortalLink
                       class="portal-subnav__link"
                       :target-type="child.targetType"
                       :local-route="child.localRoute"
                       :source-url="child.sourceUrl"
-                      role="menuitem"
                     >
                       {{ child.name }}
                     </PortalLink>
@@ -303,8 +324,7 @@ const handleKeydown = (event: KeyboardEvent) => {
   transition: transform var(--dur-fast) ease;
 }
 
-.portal-nav__item.is-open .portal-nav__caret,
-.portal-nav__item:hover .portal-nav__caret {
+.portal-nav__item.is-open .portal-nav__caret {
   transform: rotate(180deg);
 }
 
@@ -325,8 +345,8 @@ const handleKeydown = (event: KeyboardEvent) => {
     transform var(--dur-fast) var(--ease-out);
 }
 
-.portal-nav__item:hover > .portal-subnav,
 .portal-nav__item.is-open > .portal-subnav {
+  transition-property: opacity, transform;
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) scaleY(1);
@@ -352,9 +372,20 @@ const handleKeydown = (event: KeyboardEvent) => {
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
+.portal-subnav__link:focus-visible,
 .portal-subnav__link:hover {
   background-color: var(--brand-primary);
   color: var(--text-inverse);
+}
+
+.portal-nav__item:nth-last-child(2) .portal-subnav {
+  left: auto;
+  right: 0;
+  transform: scaleY(0);
+  transform-origin: top right;
+}
+.portal-nav__item:nth-last-child(2).is-open .portal-subnav {
+  transform: scaleY(1);
 }
 
 @media (max-width: 1280px) {

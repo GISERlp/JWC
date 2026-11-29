@@ -20,17 +20,31 @@ const iconByKey = {
 const selectGroup = (idx: number) => {
   activeIndex.value = idx;
 };
+function navigateTabs(event: KeyboardEvent, index: number) {
+  const last = groups.length - 1;
+  const destination: Record<string, number> = {
+    ArrowLeft: (index + last) % groups.length,
+    ArrowRight: (index + 1) % groups.length,
+    Home: 0, End: last
+  };
+  const next = destination[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  selectGroup(next);
+  const tabs = (event.currentTarget as HTMLElement).closest('[role="tablist"]');
+  tabs?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
+}
 </script>
 
 <template>
   <section class="service-bar pagecontainer" aria-label="师生与社会快捷服务大厅">
     <!-- Desktop 4-column expanding accordion mirroring SDU .fw (in.css:294-465) -->
-    <ul class="service-bar__desktop" role="tablist">
+    <ul class="service-bar__desktop" role="tablist" aria-label="服务类别">
       <li
         v-for="(group, idx) in groups"
         :key="group.id"
         class="service-bar__item"
-        :class="{ 'is-active': activeIndex === idx }"
+        :class="{ 'is-active': activeIndex === idx, 'teacher-service': group.id === 'teacher' }"
         :style="{
           '--tab-bg': group.colorToken,
           '--tab-solid': group.solidColor
@@ -57,6 +71,8 @@ const selectGroup = (idx: number) => {
           class="service-bar__trigger"
           role="tab"
           :aria-selected="activeIndex === idx"
+          :tabindex="activeIndex === idx ? 0 : -1"
+          @keydown="navigateTabs($event, idx)"
           :aria-controls="`service-panel-${group.id}`"
           @click="selectGroup(idx)"
           @focus="selectGroup(idx)"
@@ -69,6 +85,7 @@ const selectGroup = (idx: number) => {
           :id="`service-panel-${group.id}`"
           class="service-bar__panel"
           role="tabpanel"
+          :inert="activeIndex !== idx"
           :aria-label="`${group.name}入口列表`"
         >
           <div class="service-bar__panel-inner">
@@ -93,23 +110,27 @@ const selectGroup = (idx: number) => {
 
     <!-- Mobile/Tablet enhanced tab-drawer (<=1024px, INFERRED usability enhancement over SDU) -->
     <div class="service-bar__mobile">
-      <div class="service-bar__mobile-tabs" role="tablist">
+      <div class="service-bar__mobile-tabs" role="tablist" aria-label="服务类别">
         <button
           v-for="(group, idx) in groups"
           :key="group.id"
           type="button"
           class="service-bar__mobile-tab"
-          :class="{ 'is-active': activeIndex === idx }"
+          :id="`mobile-tab-${group.id}`"
+          aria-controls="mobile-service-panel"
+          :class="{ 'is-active': activeIndex === idx, 'teacher-service': group.id === 'teacher' }"
           :style="{ '--tab-solid': group.solidColor }"
           role="tab"
           :aria-selected="activeIndex === idx"
+          :tabindex="activeIndex === idx ? 0 : -1"
+          @keydown="navigateTabs($event, idx)"
           @click="selectGroup(idx)"
         >
           <component :is="iconByKey[group.iconKey]" :size="26" :stroke-width="1.6" />
           <span>{{ group.name }}</span>
         </button>
       </div>
-      <div class="service-bar__mobile-panel" role="tabpanel">
+      <div class="service-bar__mobile-panel" role="tabpanel" id="mobile-service-panel" :aria-labelledby="`mobile-tab-${activeGroup.id}`">
         <ul class="service-bar__mobile-links">
           <li v-for="item in activeGroup.items" :key="item.id">
             <PortalLink
@@ -136,6 +157,7 @@ const selectGroup = (idx: number) => {
 
 .service-bar__desktop {
   display: flex;
+  container-type: inline-size;
   width: 100%;
   height: var(--service-height);
   box-shadow: var(--shadow-service);
@@ -159,7 +181,7 @@ const selectGroup = (idx: number) => {
   position: absolute;
   left: 0;
   bottom: calc(100% - 1px);
-  width: calc(1.62 * var(--u));
+  width: 12.5cqw;
   height: 0;
   overflow: hidden;
   pointer-events: none;
@@ -180,8 +202,8 @@ const selectGroup = (idx: number) => {
 .service-bar__trigger {
   position: relative;
   z-index: 2;
-  width: 100%;
-  flex: 1 0 auto;
+  width: 12.5cqw;
+  flex: 0 0 12.5cqw;
   height: 100%;
   background: var(--tab-bg);
   color: var(--text-inverse);
@@ -191,12 +213,10 @@ const selectGroup = (idx: number) => {
   justify-content: center;
   gap: calc(0.14 * var(--u));
   padding: 12px 8px;
-  transition: width var(--dur-base) var(--ease-out), background-color var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease;
 }
 
 .service-bar__item.is-active .service-bar__trigger {
-  width: calc(1.62 * var(--u));
-  flex: 0 0 calc(1.62 * var(--u));
   background: var(--tab-solid);
 }
 
@@ -218,8 +238,7 @@ const selectGroup = (idx: number) => {
 }
 
 .service-bar__panel {
-  flex: 0 0 0;
-  width: 0;
+  flex: 1 1 0;
   min-width: 0;
   height: 100%;
   background: var(--surface-service-panel);
@@ -231,16 +250,14 @@ const selectGroup = (idx: number) => {
 }
 
 .service-bar__item.is-active .service-bar__panel {
-  flex: 1 1 auto;
-  width: auto;
   opacity: 1;
   pointer-events: auto;
 }
 
 .service-bar__panel-inner {
-  width: 100%;
+  width: 50cqw;
   height: 100%;
-  padding: calc(0.22 * var(--u)) calc(0.24 * var(--u));
+  padding: clamp(8px, 1vw, 18px);
   display: flex;
   align-items: center;
 }
@@ -259,7 +276,7 @@ const selectGroup = (idx: number) => {
 .service-bar__link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   max-width: 100%;
   font-size: max(13px, calc(0.152 * var(--u)));
   line-height: 1.45;
@@ -277,9 +294,8 @@ const selectGroup = (idx: number) => {
 }
 
 .service-bar__link-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .service-bar__ext {
@@ -304,7 +320,7 @@ const selectGroup = (idx: number) => {
 
 @media (max-width: 1280px) {
   .service-bar__links {
-    gap: 10px 16px;
+    gap: 4px 8px;
   }
 
   .service-bar__link {
@@ -366,7 +382,8 @@ const selectGroup = (idx: number) => {
   }
 
   .service-bar__mobile-link {
-    display: inline-flex;
+    min-height: 44px;
+    display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
@@ -384,5 +401,10 @@ const selectGroup = (idx: number) => {
   .service-bar__mobile-links {
     grid-template-columns: 1fr;
   }
+}
+/* The gold teacher tab needs dark lettering at mobile label sizes. */
+.teacher-service .service-bar__trigger,
+.service-bar__mobile-tab.teacher-service {
+  color: #172a3e;
 }
 </style>
