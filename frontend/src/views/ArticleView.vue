@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import { computed, watch, ref, onMounted, onBeforeUnmount } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import {
   Home,
@@ -56,12 +56,46 @@ watch(
   },
   { immediate: true }
 );
+
+/* 横幅折叠：0 → 1 对应 0 → 280px 的滚动距离，只改一个 CSS 变量，交给 calc 算高度 */
+const bannerRef = ref<HTMLElement | null>(null);
+const BANNER_COLLAPSE_DISTANCE = 280;
+let bannerRaf = 0;
+
+const applyBannerCollapse = () => {
+  bannerRaf = 0;
+  const el = bannerRef.value;
+  if (!el) return;
+  const p = Math.min(1, Math.max(0, window.scrollY / BANNER_COLLAPSE_DISTANCE));
+  el.style.setProperty('--p', p.toFixed(3));
+};
+
+const onWindowScroll = () => {
+  if (bannerRaf) return;
+  bannerRaf = requestAnimationFrame(applyBannerCollapse);
+};
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  applyBannerCollapse();
+  window.addEventListener('scroll', onWindowScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onWindowScroll);
+  if (bannerRaf) cancelAnimationFrame(bannerRaf);
+});
+
+/* 同一组件切文章时，滚动位置由路由重置，这里同步一下折叠进度 */
+watch(articleId, () => {
+  requestAnimationFrame(applyBannerCollapse);
+});
 </script>
 
 <template>
   <div class="article-page">
     <!-- Top inner banner -->
-    <section class="article-banner" aria-label="详情页顶图">
+    <section ref="bannerRef" class="article-banner" aria-label="详情页顶图">
       <img
         src="/assets/banners/banner-zhigongtang.jpg"
         alt=""
@@ -79,6 +113,9 @@ watch(
         <template v-if="article">
           <!-- Centered reading sheet mirroring SDU .nynewsxq (nycss.css:729-898, INFERRED) -->
           <article class="article-sheet">
+            <!-- 敦煌边框：原文左右两条纹样，贴在通知内容两侧的空白区 -->
+            <div class="article-side article-side--left" aria-hidden="true" />
+            <div class="article-side article-side--right" aria-hidden="true" />
             <div class="article-sheet__top">
               <nav class="article-breadcrumb" aria-label="当前位置">
                 <RouterLink to="/" class="article-breadcrumb__home">
@@ -100,10 +137,6 @@ watch(
 
             <!-- SDU .arc-tit header -->
             <header class="arc-tit">
-              <p class="arc-tit__eyebrow">
-                {{ article.categoryLabel }} · {{ article.subCategoryTag }}
-              </p>
-
               <h1 class="arc-tit__heading">{{ article.title }}</h1>
 
               <div class="arc-tit__meta">
@@ -279,11 +312,13 @@ watch(
 }
 
 .article-banner {
+  /* 折叠：--p 由滚动位置驱动（0→1），高度从 rest 收到 min */
+  --banner-rest: clamp(250px, calc(3.7 * var(--u)), 400px);
+  --banner-min: 92px;
+  --p: 0;
   position: relative;
   width: 100%;
-  height: calc(3.05 * var(--u));
-  min-height: 210px;
-  max-height: 320px;
+  height: calc(var(--banner-rest) - var(--p) * (var(--banner-rest) - var(--banner-min)));
   overflow: hidden;
   background: var(--brand-primary-deep);
   display: flex;
@@ -322,18 +357,72 @@ watch(
   font-size: 11.5px;
   letter-spacing: 0.2em;
   color: var(--brand-gold-soft);
+  /* 折叠到一半时先淡出，避免字被压扁 */
+  opacity: max(0, calc(1 - var(--p) * 1.8));
+  transition: opacity 120ms linear;
 }
 
 .article-main {
   padding-bottom: calc(0.8 * var(--u));
 }
 
+.article-main > .page_container {
+  position: relative;
+}
+
+.article-side {
+  position: absolute;
+  /* 向上 4px：4px 顶边框正好压在卡片自身边框的位置，两段连成一条线 */
+  top: -4px;
+  bottom: 0;
+  /* 与卡片顶边框同宽同色，连成一条贯通的深褐线 */
+  border-top: 4px solid var(--brand-primary);
+  /* 精确铺满"卡片到视口边"的整条空白（750 = 卡片实际宽度 1500 的一半） */
+  width: calc(50vw - 750px);
+  pointer-events: none;
+  /* 纵向平铺：正文很长时继续往下接，超出卡片高度的部分被元素自身高度裁掉 */
+  background-repeat: repeat-y;
+  /* 只按宽度等比缩放，高度由素材比例算出，不变形 */
+  background-size: 100% auto;
+  /* 背景从边框内侧开始画，避免盖住那条深褐线 */
+  background-origin: padding-box;
+  /* 只在底部渐隐，顶部直接顶到卡片上沿 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+}
+
+.article-side--left {
+  right: 100%;
+  background-image: url('/assets/decorative/dunhuang/article-side-left.webp');
+  background-position: right top;
+}
+
+.article-side--right {
+  left: 100%;
+  background-image: url('/assets/decorative/dunhuang/article-side-right.webp');
+  background-position: left top;
+}
+
+@media (max-width: 1679px) {
+  .article-side {
+    display: none;
+  }
+}
+
 .article-sheet {
   position: relative;
   z-index: 6;
-  max-width: 1080px;
-  margin: calc(-0.8 * var(--u)) auto 0;
-  padding: calc(0.42 * var(--u)) calc(0.56 * var(--u)) calc(0.48 * var(--u));
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: calc(0.46 * var(--u)) calc(0.72 * var(--u)) calc(0.52 * var(--u));
   background: var(--surface-white);
   border-top: 4px solid var(--brand-primary);
   box-shadow: 0 14px 36px rgba(73, 60, 45, 0.09);
@@ -384,13 +473,16 @@ watch(
 }
 
 .arc-tit__meta {
-  margin-top: 18px;
+  margin-top: 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  font-size: 13px;
+  gap: 10px 22px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -411,12 +503,13 @@ watch(
 }
 
 .arc-tit__heading {
-  max-width: 900px;
-  margin: 14px auto 0;
+  max-width: 1080px;
+  margin: 20px auto 0;
   font-family: var(--font-serif);
-  font-size: max(22px, calc(0.3 * var(--u)));
+  font-size: max(26px, calc(0.33 * var(--u)));
   font-weight: 700;
-  line-height: 1.48;
+  line-height: 1.52;
+  letter-spacing: 0.01em;
   color: var(--text-primary);
 }
 
@@ -435,9 +528,9 @@ watch(
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  max-width: 760px;
-  margin: 16px auto 0;
-  padding: 9px 13px;
+  max-width: 980px;
+  margin: 18px auto 0;
+  padding: 10px 14px;
   border: 1px dashed rgba(197, 154, 69, 0.55);
   border-radius: 3px;
   background: var(--brand-gold-tint);
@@ -449,8 +542,8 @@ watch(
 
 /* 官方原文附件清单 */
 .arc-files {
-  max-width: 900px;
-  margin: 26px auto 0;
+  max-width: 1120px;
+  margin: calc(0.34 * var(--u)) auto 0;
   border: 1px solid var(--border-subtle);
   background: #fbfaf8;
 }
@@ -461,7 +554,7 @@ watch(
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 13px 18px;
+  padding: 16px 22px;
   background: var(--surface-white);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -504,8 +597,8 @@ watch(
 .arc-file__link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: 14px;
+  padding: 15px 18px;
   background: var(--surface-white);
   border: 1px solid transparent;
   border-radius: 3px;
@@ -586,7 +679,7 @@ watch(
 
 .article-figure {
   margin: 28px auto 0;
-  max-width: 780px;
+  max-width: 1120px;
   background: var(--surface-paper);
   border: 1px solid var(--border-subtle);
   padding: 10px;
@@ -610,7 +703,9 @@ watch(
 }
 
 .article-notice-box {
-  padding: 22px 26px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 32px;
   background: #f9f7f3;
   border: 1px solid var(--border-subtle);
   border-left: 4px solid var(--brand-primary);
@@ -620,7 +715,7 @@ watch(
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--brand-primary);
 }
@@ -631,9 +726,9 @@ watch(
 }
 
 .article-notice-box p {
-  margin-top: 12px;
-  font-size: 14.5px;
-  line-height: 1.8;
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.95;
   color: var(--text-primary);
 }
 
@@ -821,8 +916,8 @@ watch(
 
 @media (max-width: 1024px) {
   .article-banner {
-    height: 155px;
-    min-height: 155px;
+    --banner-rest: 155px;
+    --banner-min: 78px;
   }
 
   .article-banner__inner {
