@@ -95,20 +95,20 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
         </div>
 
         <div class="hero-banner__caption-wrap pagecontainer">
-          <div class="hero-banner__caption">
-            <span class="hero-banner__badge">兰州大学 · 本科教育教学</span>
-            <h1 class="hero-banner__title">{{ slide.title }}</h1>
-            <p class="hero-banner__subtitle">{{ slide.subtitle }}</p>
+          <h1 class="hero-banner__title">
             <PortalLink
               class="hero-banner__cta"
               :target-type="slide.targetType"
               :local-route="slide.localRoute"
               :source-url="slide.sourceUrl"
+              :aria-label="slide.title + '，了解详情'"
             >
-              <span>了解详情</span>
-              <ChevronRight :size="16" />
+              <span>
+                <span v-for="(part, n) in slide.title.split(' · ')" :key="n" :class="{ 'hero-banner__motto': n > 0 }">{{ n ? ' · ' : '' }}{{ part }}</span>
+              </span>
+              <ChevronRight :size="16" aria-hidden="true" />
             </PortalLink>
-          </div>
+          </h1>
         </div>
       </SwiperSlide>
     </Swiper>
@@ -231,64 +231,36 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
 .hero-banner__gradient {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(4, 22, 46, 0.56) 0%, rgba(4, 22, 46, 0.08) 32%, rgba(4, 22, 46, 0.14) 60%, rgba(4, 22, 46, 0.72) 100%),
-    linear-gradient(90deg, rgba(3, 20, 40, 0.78), rgba(3, 20, 40, 0.33) 50%, transparent 78%);
+  background: linear-gradient(0deg, rgba(7, 28, 38, .32), transparent 34%);
   pointer-events: none;
 }
 
 .hero-banner__caption-wrap {
   position: absolute;
-  inset: 0;
+  inset: auto 0 calc(var(--service-height) + 16px);
   display: flex;
-  align-items: center;
-  padding-bottom: calc(2.45 * var(--u));
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-left: calc(12.5% + 12px);
   pointer-events: none;
 }
 
-.hero-banner__caption {
-  max-width: min(680px, 75%);
-  color: var(--text-inverse);
-  pointer-events: auto;
-}
-
-.hero-banner__badge {
-  display: inline-block;
-  padding: 4px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: var(--brand-gold-soft);
-  background: rgba(0, 34, 72, 0.62);
-  border-left: 3px solid var(--brand-gold);
-}
-
 .hero-banner__title {
-  font-family: var(--font-serif);
-  font-size: clamp(28px, calc(0.46 * var(--u)), 48px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.04em;
-  text-shadow: 0 3px 16px rgba(0, 12, 30, 0.52);
-}
-
-.hero-banner__subtitle {
-  margin-top: 12px;
-  font-size: clamp(14px, calc(0.18 * var(--u)), 18px);
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 2px 8px rgba(0, 12, 30, 0.45);
+  max-width: 65%;
+  font: 500 clamp(17px, 1.35vw, 25px)/1.35 var(--font-serif);
+  letter-spacing: .06em;
 }
 
 .hero-banner__cta {
-  margin-top: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 22px;
-  font-size: 14px;
-  color: var(--text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  background: rgba(0, 53, 107, 0.48);
+  gap: .75em;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-left: 3px solid #e1be7e;
+  color: white;
+  background: rgba(7, 35, 49, .78);
+  pointer-events: auto;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
@@ -349,14 +321,17 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
 
 .hero-banner__controls {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(2.38 * var(--u));
+  right: max(3%, calc((100% - var(--container-home)) / 2));
+  bottom: calc(var(--service-height) + 16px);
   z-index: 9;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  gap: 10px;
+  padding: 2px 10px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.44);
+  background: rgba(7,35,49,.75);
+  border-radius: 28px;
 }
 
 .hero-banner__dots {
@@ -408,82 +383,36 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
 
 @media (max-width: 1024px) {
   .hero-banner {
-    height: 480px;
-    min-height: 0;
-    margin-top: var(--header-height);
+    height: clamp(220px, 54vw, 480px);
   }
 
   .hero-banner__caption-wrap {
-    padding-bottom: 48px;
-    padding-inline: 58px;
-  }
-
-  .hero-banner__controls {
-    bottom: 18px;
-  }
-
-  .hero-banner__arrow {
-    opacity: 0.85;
-  }
-
-  .hero-banner__arrow--prev {
-    left: 14px;
-  }
-
-  .hero-banner__arrow--next {
-    right: 14px;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-banner {
-    height: clamp(240px, 64vw, 320px);
-    min-height: 0;
-  }
-
-  .hero-banner__caption {
-    max-width: 100%;
-  }
-
-  .hero-banner__dot, .hero-banner__pause {
-    width: 44px;
-    height: 44px;
-  }
-
-  .hero-banner__controls {
-    bottom: 4px;
-  }
-
-  .hero-banner__caption-wrap {
-    padding: 8px 0 54px;
-  }
-
-  .hero-banner__badge {
-    padding: 2px 8px;
-    margin-bottom: 6px;
-    font-size: 12px;
+    bottom: 10px;
+    padding: 0;
   }
 
   .hero-banner__title {
-    font-size: clamp(19px, 5.4vw, 22px);
-    line-height: 1.22;
+    max-width: calc(100% - 190px);
+    font-size: clamp(16px, 2.8vw, 20px);
   }
 
-  .hero-banner__subtitle {
-    margin-top: 5px;
-    line-height: 1.4;
-    font-size: 13px;
+  .hero-banner__controls {
+    right: 4%;
+    bottom: 10px;
+    gap: 0;
+    padding: 0;
   }
 
-  .hero-banner__cta {
-    margin-top: 8px;
-    min-height: 44px;
-    padding: 6px 14px;
-    font-size: 13px;
-  }
+  .hero-banner__dots { gap: 0; }
+  .hero-banner__dot, .hero-banner__pause { width: 44px; height: 44px; }
+  .hero-banner__arrow { opacity: .85; }
+  .hero-banner__arrow--prev { left: 14px; }
+  .hero-banner__arrow--next { right: 14px; }
+}
 
-  .hero-banner__arrow {
-    display: none;
-  }
+@media (max-width: 640px) {
+  .hero-banner__title { font-size: 15px; letter-spacing: .01em; }
+  .hero-banner__cta { padding: 4px 8px; gap: 2px; }
+  .hero-banner__motto, .hero-banner__arrow { display: none; }
 }
 </style>

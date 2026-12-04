@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { Search, X, ExternalLink, ArrowRight } from 'lucide-vue-next';
 import PortalLink from '@/components/common/PortalLink.vue';
 import { usePortalSearch } from '@/composables/usePortalSearch';
 
+const route = useRoute();
 const props = defineProps<{
   open: boolean;
 }>();
@@ -58,7 +60,7 @@ function closeFromInput(event: KeyboardEvent) {
   <dialog
     ref="dialog"
     class="search-dialog-box"
-    :class="{ 'is-open': open }"
+    :class="{ 'is-open': open, 'search-dialog-box--home': route.name === 'home' }"
     @keydown.tab="cycleTab"
     @cancel.prevent="emit('close')"
     aria-label="站内检索"
@@ -76,7 +78,8 @@ function closeFromInput(event: KeyboardEvent) {
 
     <div class="search-dialog-box__content">
       <div class="search-dialog-box__inner">
-        <p class="search-dialog-box__eyebrow">本地站内检索 · 已索引 {{ totalIndexed }} 条真实兰大教务条目</p>
+        <h2 v-if="route.name === 'home'" class="search-dialog-box__title">站内检索</h2>
+        <p v-else class="search-dialog-box__eyebrow">本地站内检索 · 已索引 {{ totalIndexed }} 条真实兰大教务条目</p>
         <form class="search-dialog-box__form" @submit.prevent="focusResult" role="search">
           <input
             ref="inputRef"
@@ -369,4 +372,25 @@ function closeFromInput(event: KeyboardEvent) {
     font-size: 14px;
   }
 }
+.search-dialog-box--home .search-dialog-box__inner {
+  width: min(760px, 100%);
+  padding: clamp(20px, 3.5vw, 52px);
+  background: #fbf8f0;
+  border-top: 4px solid #b69354;
+  box-shadow: 0 20px 60px rgba(5,30,44,.24);
+}
+.search-dialog-box__title {
+  margin-bottom: .75em;
+  font: 600 clamp(26px, 3vw, 40px)/1.25 var(--font-serif);
+  color: #123e57;
+}
+.search-dialog-box--home .search-dialog-box__form {
+  border: 1px solid #b3c2c6;
+  border-radius: 0;
+  box-shadow: none;
+}
+.search-dialog-box--home .search-dialog-box__hots { color: #3e555e; }
+.search-dialog-box--home .search-dialog-box__hot-tag { border-color: #c8cbc3; }
+.search-dialog-box--home .search-dialog-box__hot-tag:hover { background: #ebe7d9; }
+.search-dialog-box--home .search-dialog-box__results { padding-inline: 0; background: transparent; }
 </style>

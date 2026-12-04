@@ -42,7 +42,7 @@ const toggleExpand = (id: string) => {
 <template>
   <div
     class="mobile-header"
-    :class="{ 'is-scrolled': isScrolled || route.name === 'not-found' || route.name === 'assistant' }"
+    :class="{ 'mobile-header--home': route.name === 'home', 'is-scrolled': isScrolled || route.name === 'not-found' || route.name === 'assistant' }"
   >
     <div class="mobile-header__bar">
       <RouterLink to="/" class="mobile-header__logo" :title="site.fullTitle">
@@ -332,6 +332,16 @@ const toggleExpand = (id: string) => {
     font-size: 14px;
     color: rgba(255, 255, 255, 0.84);
     border-left: 2px solid rgba(238, 204, 162, 0.45);
+  }
+}
+@media (max-width: 1024px) {
+  .mobile-header--home:not(.is-scrolled) .mobile-header__bar {
+    background: linear-gradient(180deg, rgba(5,32,53,.86), rgba(5,32,53,.56) 70%, transparent);
+  }
+  .mobile-header--home .mobile-header__icon-btn {
+    background: rgba(5,32,53,.43);
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 50%;
   }
 }
 </style>

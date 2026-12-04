@@ -58,7 +58,7 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   <header
     id="fixedNav"
     class="portal-header"
-    :class="{ 'is-scrolled': isScrolled || route.name === 'not-found' || route.name === 'assistant' }"
+    :class="{ 'portal-header--home': route.name === 'home', 'is-scrolled': isScrolled || route.name === 'not-found' || route.name === 'assistant' }"
   >
     <div class="portal-header__scrim" aria-hidden="true" />
     <div class="portal-header__inner pagecontainer">
@@ -406,5 +406,43 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   .portal-header {
     display: none;
   }
+}
+.portal-header--home .portal-header__scrim {
+  height: 140%;
+  background: linear-gradient(180deg, rgba(5,32,53,.87), rgba(8,45,65,.63) 58%, transparent);
+}
+
+.portal-header--home .portal-header__inner {
+  border-bottom: 1px solid rgba(255,255,255,.32);
+}
+
+.portal-header--home .portal-header__logo {
+  width: clamp(245px, 25%, 365px);
+}
+
+.portal-header--home .portal-prototype-pill {
+  padding: 0 10px 0 0;
+  border: 0;
+  border-right: 1px solid rgba(255,255,255,.45);
+  border-radius: 0;
+  background: transparent;
+  color: #f2e3c4;
+}
+
+.portal-header--home .portal-nav__link {
+  font-family: var(--font-serif);
+  font-size: clamp(15px, 1.18vw, 21px);
+  font-weight: 700;
+}
+
+.portal-header--home .portal-header__search-btn {
+  border: 1px solid rgba(255,255,255,.45);
+  background: transparent;
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .portal-header--home .portal-header__logo { width: 200px; }
+  .portal-header--home .portal-nav__list { gap: 6px; }
+  .portal-header--home .portal-nav__link { font-size: 14px; }
 }
 </style>
