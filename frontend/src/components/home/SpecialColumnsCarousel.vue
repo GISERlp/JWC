@@ -105,28 +105,32 @@ const slideNext = () => swiperRef.value?.slideNext();
           </SwiperSlide>
         </Swiper>
 
-        <div class="special-carousel__controls" aria-label="专题栏目翻页控制">
-          <button
-            type="button"
-            class="special-carousel__btn"
-            :disabled="isBeginning"
-            aria-label="上一组专题栏目"
-            @click="slidePrev"
-          >
-            <ArrowLeft :size="17" :stroke-width="1.9" />
-          </button>
-          <span class="special-carousel__counter">
-            {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(cards.length).padStart(2, '0') }}
-          </span>
-          <button
-            type="button"
-            class="special-carousel__btn"
-            :disabled="isEnd"
-            aria-label="下一组专题栏目"
-            @click="slideNext"
-          >
-            <ArrowRight :size="17" :stroke-width="1.9" />
-          </button>
+        <div class="special-section__footer">
+          <div class="special-rule" aria-hidden="true" />
+
+          <div class="special-carousel__controls" aria-label="专题栏目翻页控制">
+            <button
+              type="button"
+              class="special-carousel__btn"
+              :disabled="isBeginning"
+              aria-label="上一组专题栏目"
+              @click="slidePrev"
+            >
+              <ArrowLeft :size="17" :stroke-width="1.9" />
+            </button>
+            <span class="special-carousel__counter">
+              {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(cards.length).padStart(2, '0') }}
+            </span>
+            <button
+              type="button"
+              class="special-carousel__btn"
+              :disabled="isEnd"
+              aria-label="下一组专题栏目"
+              @click="slideNext"
+            >
+              <ArrowRight :size="17" :stroke-width="1.9" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -136,7 +140,7 @@ const slideNext = () => swiperRef.value?.slideNext();
 <style scoped>
 .special-section {
   background: var(--surface-white);
-  padding: calc(0.76 * var(--u)) 0 calc(0.72 * var(--u));
+  padding: calc(0.76 * var(--u)) 0 calc(0.36 * var(--u));
 }
 
 .special-carousel-wrap {
@@ -283,8 +287,30 @@ const slideNext = () => swiperRef.value?.slideNext();
   width: 100%;
 }
 
+.special-section__footer {
+  position: relative;
+  margin-top: calc(0.24 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* 敦煌卷草宝相花章节过渡纹：正中收束错落卡片下方留白，衔接特色工作板块 */
+.special-rule {
+  width: min(46%, 600px);
+  aspect-ratio: 1105 / 167;
+  background: url('/assets/decorative/dunhuang/rules/sheet2-row2.webp') no-repeat center / contain;
+  opacity: 0.86;
+  filter: saturate(0.86);
+  pointer-events: none;
+}
+
 .special-carousel__controls {
-  margin-top: calc(0.22 * var(--u));
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -327,7 +353,24 @@ const slideNext = () => swiperRef.value?.slideNext();
 
 @media (max-width: 1024px) {
   .special-section {
-    padding: 48px 0;
+    padding: 48px 0 32px;
+  }
+
+  .special-section__footer {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .special-carousel__controls {
+    position: static;
+    transform: none;
+    align-self: flex-end;
+    order: -1;
+  }
+
+  .special-rule {
+    width: min(86%, 460px);
   }
 
   .special-carousel__slide.is-staggered {

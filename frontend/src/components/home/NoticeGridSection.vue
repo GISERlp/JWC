@@ -69,8 +69,10 @@ const dateParts = (iso: string | null) => {
 
     <span class="dh-motif dh-motif--lotus-left" aria-hidden="true" />
 
-    <!-- 敦煌水波纹分割条（轻降饱和/透明度以与兰大蓝自然衔接） -->
-    <div class="notice-rule notice-rule--wave" aria-hidden="true" />
+    <!-- 极细泥金渐变分隔线：轻盈收束通知公告与下方教学新闻动态 -->
+    <div class="notice-rule notice-rule--gold-line" aria-hidden="true">
+      <span class="notice-rule__diamond" />
+    </div>
   </section>
 </template>
 
@@ -84,26 +86,46 @@ const dateParts = (iso: string | null) => {
   margin-top: calc(0.42 * var(--u));
 }
 
-/* 敦煌卷草宝相花分割条：完整补全顶部/底部弧线（1105×167），柔和收束 */
-.notice-rule {
-  width: min(60%, 760px);
-  margin-inline: auto;
-  aspect-ratio: 1105 / 167;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  opacity: 0.86;
-  filter: saturate(0.86);
+/* 极细泥金分隔线 + 中心微菱点缀：与泥金回纹框同色呼应，保持通透呼吸感 */
+.notice-rule--gold-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(48%, 620px);
+  height: 16px;
+  margin: calc(0.44 * var(--u)) auto 0;
 }
 
-.notice-rule--wave {
-  margin-top: calc(0.46 * var(--u));
-  background-image: url('/assets/decorative/dunhuang/rules/sheet2-row2.webp');
+.notice-rule--gold-line::before,
+.notice-rule--gold-line::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+}
+
+.notice-rule--gold-line::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(197, 154, 69, 0.25) 38%, rgba(197, 154, 69, 0.65) 100%);
+}
+
+.notice-rule--gold-line::after {
+  background: linear-gradient(90deg, rgba(197, 154, 69, 0.65) 0%, rgba(197, 154, 69, 0.25) 62%, transparent 100%);
+}
+
+.notice-rule__diamond {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin: 0 12px;
+  border: 1px solid rgba(197, 154, 69, 0.8);
+  background: rgba(238, 204, 162, 0.5);
+  transform: rotate(45deg);
 }
 
 @media (max-width: 768px) {
-  .notice-rule {
-    width: 92%;
+  .notice-rule--gold-line {
+    width: 78%;
+    margin-top: 28px;
   }
 }
 
