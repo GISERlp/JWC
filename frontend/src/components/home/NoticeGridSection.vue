@@ -84,16 +84,16 @@ const dateParts = (iso: string | null) => {
   margin-top: calc(0.42 * var(--u));
 }
 
-/* 敦煌卷草宝相花分割条：完整无裁切（1065×117），柔和收束 */
+/* 敦煌卷草宝相花分割条：完整补全顶部/底部弧线（1105×167），柔和收束 */
 .notice-rule {
-  width: min(62%, 760px);
+  width: min(60%, 760px);
   margin-inline: auto;
-  aspect-ratio: 1065 / 117;
+  aspect-ratio: 1105 / 167;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: 0.82;
-  filter: saturate(0.84);
+  opacity: 0.86;
+  filter: saturate(0.86);
 }
 
 .notice-rule--wave {

@@ -23,34 +23,34 @@
 }
 
 .dh-motif--lotus-left {
-  width: clamp(68px, calc((100vw - 1600px) / 2 - 36px), 108px);
-  aspect-ratio: 1;
-  right: calc(100% + 22px);
+  width: clamp(76px, calc((100vw - 1600px) / 2 - 26px), 118px);
+  aspect-ratio: 450 / 438;
+  right: calc(100% + 18px);
   top: 40%;
   background-image: url('/assets/decorative/dunhuang/lotus.webp');
 }
 
 .dh-motif--pipa-right {
-  width: clamp(60px, calc((100vw - 1600px) / 2 - 40px), 96px);
-  aspect-ratio: 0.62;
-  left: calc(100% + 22px);
-  top: 44%;
+  width: clamp(66px, calc((100vw - 1600px) / 2 - 34px), 104px);
+  aspect-ratio: 397 / 573;
+  left: calc(100% + 18px);
+  top: 42%;
   background-image: url('/assets/decorative/dunhuang/pipa.webp');
 }
 
 .dh-motif--cloud-left {
-  width: clamp(86px, calc((100vw - 1600px) / 2 - 28px), 128px);
-  aspect-ratio: 1.9;
-  right: calc(100% + 18px);
+  width: clamp(92px, calc((100vw - 1600px) / 2 - 22px), 134px);
+  aspect-ratio: 553 / 292;
+  right: calc(100% + 14px);
   bottom: 10%;
-  opacity: 0.34;
+  opacity: 0.36;
   background-image: url('/assets/decorative/dunhuang/cloud-gold-c.webp');
 }
 
 .dh-motif--lotus-right {
-  width: clamp(68px, calc((100vw - 1600px) / 2 - 36px), 104px);
-  aspect-ratio: 1;
-  left: calc(100% + 22px);
+  width: clamp(76px, calc((100vw - 1600px) / 2 - 26px), 114px);
+  aspect-ratio: 450 / 438;
+  left: calc(100% + 18px);
   top: 14%;
   background-image: url('/assets/decorative/dunhuang/lotus.webp');
   transform: scaleX(-1);

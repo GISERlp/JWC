@@ -84,7 +84,7 @@ defineProps<{
   background: var(--brand-primary);
 }
 
-:global(.portal-shell:has(.news-detail) .portal-header__scrim) {
+:global(.portal-shell:has(.news-detail) .portal-header:not(.is-scrolled) .portal-header__scrim) {
   display: none;
 }
 

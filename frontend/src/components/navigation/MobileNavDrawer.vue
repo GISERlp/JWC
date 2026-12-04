@@ -174,31 +174,37 @@ const toggleExpand = (id: string) => {
   }
 
   .mobile-header__bar {
+    position: relative;
     height: var(--header-height);
     padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(to bottom, rgba(16, 52, 96, 0.72), rgba(16, 52, 96, 0.28));
-    border-bottom: 1px solid transparent;
-    transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   }
 
-  .mobile-header.is-scrolled .mobile-header__bar {
-    background: rgba(250, 248, 244, 0.88);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    border-bottom-color: rgba(0, 53, 107, 0.09);
-    box-shadow: 0 4px 14px rgba(0, 32, 68, 0.07);
+  .mobile-header__bar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 138%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 38, 66, 0.86) 0%,
+      rgba(12, 49, 78, 0.64) 60%,
+      transparent 100%
+    );
+    transition: opacity var(--dur-base) ease;
   }
 
-  .mobile-header.is-scrolled .mobile-header__logo img {
-    filter: brightness(0) saturate(100%) invert(20%) sepia(52%) saturate(1650%) hue-rotate(193deg) brightness(92%) contrast(96%);
-  }
-
-  .mobile-header.is-scrolled .mobile-header__icon-btn {
-    color: var(--brand-primary);
-    background: rgba(0, 53, 107, 0.08);
+  .mobile-header.is-scrolled .mobile-header__bar::before {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   }
 
   .mobile-header__logo {
@@ -348,9 +354,6 @@ const toggleExpand = (id: string) => {
   }
 }
 @media (max-width: 1024px) {
-  .mobile-header--home:not(.is-scrolled) .mobile-header__bar {
-    background: linear-gradient(180deg, rgba(5,32,53,.86), rgba(5,32,53,.56) 70%, transparent);
-  }
   .mobile-header--home .mobile-header__icon-btn {
     background: rgba(5,32,53,.43);
     border: 1px solid rgba(255,255,255,.38);

@@ -1,6 +1,7 @@
 /* SDU-inspired bilingual editorial section title system with LZU blue + Dunhuang gold scroll fusion */
 .portal-section-title {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -96,25 +97,26 @@
   white-space: nowrap;
 }
 
-/* 敦煌祥云：卷轴两侧伸出来的金色云气 */
+/* 敦煌祥云：从卷轴花翼后方向外舒展的金色云气（压在卷轴之下，绝不遮挡两侧宝相花） */
 .portal-section-title__cloud {
   position: absolute;
   top: 50%;
-  width: max(70px, calc(0.86 * var(--u)));
+  z-index: -1;
+  width: max(84px, calc(1.02 * var(--u)));
   height: auto;
-  opacity: 0.88;
-  transform: translateY(-50%);
+  opacity: 0.9;
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease-out);
 }
 
 .portal-section-title__cloud:not(.is-flip) {
-  left: calc(-0.55 * var(--u));
+  left: calc(-0.62 * var(--u));
+  transform: translateY(-50%) scaleX(-1);
 }
 
 .portal-section-title__cloud.is-flip {
-  right: calc(-0.55 * var(--u));
-  transform: translateY(-50%) scaleX(-1);
+  right: calc(-0.62 * var(--u));
+  transform: translateY(-50%);
 }
 
 .portal-section-title:hover .portal-section-title__cloud {
