@@ -3,7 +3,7 @@
   position: relative;
 }
 
-/* 敦煌淡墨/泥金暗纹点缀：放在大屏两侧留白处，克制不压内容 */
+/* 敦煌淡墨/泥金暗纹点缀：严格放在内容容器外侧纯留白区，绝不遮挡任何卡片或边框 */
 .dh-motif {
   position: absolute;
   z-index: 0;
@@ -11,47 +11,47 @@
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
-  opacity: 0.4;
-  filter: saturate(0.92);
+  opacity: 0.36;
+  filter: saturate(0.9);
 }
 
-/* 只在有足够外边距（≥1440）时出现，窄屏隐藏避免压到内容 */
-@media (max-width: 1439px) {
+/* 仅当单侧外边距 >= 80px（视口 >= 1760px）时显示，1440/1536/1680 等常规屏隐藏防遮挡/裁切 */
+@media (max-width: 1759px) {
   .dh-motif {
     display: none;
   }
 }
 
 .dh-motif--lotus-left {
-  width: 128px;
+  width: clamp(68px, calc((100vw - 1600px) / 2 - 36px), 108px);
   aspect-ratio: 1;
-  left: -104px;
-  top: 38%;
+  right: calc(100% + 22px);
+  top: 40%;
   background-image: url('/assets/decorative/dunhuang/lotus.webp');
 }
 
 .dh-motif--pipa-right {
-  width: 114px;
+  width: clamp(60px, calc((100vw - 1600px) / 2 - 40px), 96px);
   aspect-ratio: 0.62;
-  right: -98px;
-  top: 46%;
+  left: calc(100% + 22px);
+  top: 44%;
   background-image: url('/assets/decorative/dunhuang/pipa.webp');
 }
 
 .dh-motif--cloud-left {
-  width: 186px;
+  width: clamp(86px, calc((100vw - 1600px) / 2 - 28px), 128px);
   aspect-ratio: 1.9;
-  left: -120px;
-  bottom: 8%;
-  opacity: 0.36;
+  right: calc(100% + 18px);
+  bottom: 10%;
+  opacity: 0.34;
   background-image: url('/assets/decorative/dunhuang/cloud-gold-c.webp');
 }
 
 .dh-motif--lotus-right {
-  width: 114px;
+  width: clamp(68px, calc((100vw - 1600px) / 2 - 36px), 104px);
   aspect-ratio: 1;
-  right: -128px;
-  top: 6%;
+  left: calc(100% + 22px);
+  top: 14%;
   background-image: url('/assets/decorative/dunhuang/lotus.webp');
   transform: scaleX(-1);
 }

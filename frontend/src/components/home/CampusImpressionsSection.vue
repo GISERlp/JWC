@@ -79,14 +79,14 @@ const tiles = impressionsData as ImpressionTile[];
 }
 
 .impressions-figure.is-left {
-  left: calc(2.2 * var(--u));
+  left: calc(1.9 * var(--u));
 }
 
 .impressions-figure.is-right {
-  right: calc(1.2 * var(--u));
+  right: calc(1.9 * var(--u));
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .impressions-figure {
     display: none;
   }

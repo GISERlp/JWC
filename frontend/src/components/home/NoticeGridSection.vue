@@ -84,21 +84,21 @@ const dateParts = (iso: string | null) => {
   margin-top: calc(0.42 * var(--u));
 }
 
-/* 敦煌纹样条：按素材原始比例排版（1065×76），轻微柔化以契合兰大蓝 */
+/* 敦煌卷草宝相花分割条：完整无裁切（1065×117），柔和收束 */
 .notice-rule {
-  width: 66%;
+  width: min(62%, 760px);
   margin-inline: auto;
-  aspect-ratio: 1065 / 76;
+  aspect-ratio: 1065 / 117;
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 100% 100%;
-  opacity: 0.72;
-  filter: saturate(0.75);
+  background-size: contain;
+  opacity: 0.82;
+  filter: saturate(0.84);
 }
 
 .notice-rule--wave {
-  margin-top: calc(0.5 * var(--u));
-  background-image: url('/assets/decorative/dunhuang/rules/sheet2-row3.webp');
+  margin-top: calc(0.46 * var(--u));
+  background-image: url('/assets/decorative/dunhuang/rules/sheet2-row2.webp');
 }
 
 @media (max-width: 768px) {

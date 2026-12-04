@@ -125,18 +125,19 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
 .portal-footer {
   position: relative;
   z-index: 5;
-  background: var(--brand-primary);
+  background: linear-gradient(180deg, #1b4f8c 0%, #154277 62%, #113663 100%);
   color: var(--text-inverse);
-  margin-top: calc(1.1 * var(--u));
+  margin-top: 0;
 }
 
 .portal-footer__skyline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - 2px);
-  height: calc(1.25 * var(--u));
-  background: url('/assets/decorative/footer-skyline.svg') no-repeat bottom center / 100% 100%;
+  position: relative;
+  width: 100%;
+  height: calc(1.15 * var(--u));
+  margin-bottom: -1px;
+  background:
+    url('/assets/decorative/footer-skyline.svg') no-repeat bottom center / 100% 100%,
+    linear-gradient(180deg, #efebe3 0%, #f5f2ec 65%, #f7f4f0 100%);
   pointer-events: none;
 }
 
@@ -288,11 +289,11 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick));
 
 .portal-footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: var(--brand-primary-deep);
+  background: rgba(11, 34, 64, 0.34);
   padding: 14px 0;
   text-align: center;
   font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .portal-footer__bottom-inner {

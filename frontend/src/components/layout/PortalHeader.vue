@@ -159,9 +159,12 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   right: 0;
   z-index: var(--z-header);
   height: var(--header-height);
+  border-bottom: 1px solid transparent;
   transition:
-    background-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease,
+    backdrop-filter var(--dur-base) ease,
     height var(--dur-fast) ease;
 }
 
@@ -175,14 +178,64 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   transition: opacity var(--dur-fast) ease;
 }
 
+/* 下拉后：轻透宣纸云雾毛玻璃（不压出厚重深色条），配合兰大青金蓝字与清晰蓝校徽 */
 .portal-header.is-scrolled {
-  background: rgba(0, 42, 86, 0.96);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 22px rgba(0, 18, 42, 0.24);
+  background: rgba(250, 248, 244, 0.9);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  border-bottom-color: rgba(0, 53, 107, 0.1);
+  box-shadow: 0 4px 18px rgba(0, 32, 68, 0.06);
 }
 
 .portal-header.is-scrolled .portal-header__scrim {
   opacity: 0;
+}
+
+.portal-header.is-scrolled .portal-header__logo img {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(52%) saturate(1650%) hue-rotate(193deg) brightness(92%) contrast(96%);
+}
+
+.portal-header.is-scrolled .portal-header__utility {
+  color: #5b697c;
+}
+
+.portal-header.is-scrolled .portal-header__utility-link {
+  color: #46576d;
+}
+
+.portal-header.is-scrolled .portal-header__utility-link:hover {
+  color: var(--brand-primary);
+}
+
+.portal-header.is-scrolled :deep(.portal-prototype-pill) {
+  background: rgba(0, 53, 107, 0.06);
+  color: #6f5321;
+  border-color: rgba(197, 154, 69, 0.45);
+}
+
+.portal-header.is-scrolled .portal-header__search-btn {
+  color: var(--brand-primary);
+  background: rgba(0, 53, 107, 0.08);
+}
+
+.portal-header.is-scrolled .portal-header__search-btn:hover {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.portal-header.is-scrolled .portal-nav__link {
+  color: #163b69;
+  text-shadow: none;
+}
+
+.portal-header.is-scrolled .portal-nav__link::after {
+  background: var(--brand-gold);
+}
+
+.portal-header.is-scrolled .portal-nav__item:hover > .portal-nav__link,
+.portal-header.is-scrolled .portal-nav__item.is-active > .portal-nav__link,
+.portal-header.is-scrolled .portal-nav__item.is-open > .portal-nav__link {
+  color: var(--brand-primary);
 }
 
 .portal-header__inner {
