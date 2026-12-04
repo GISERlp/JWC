@@ -8,7 +8,9 @@ import {
   ExternalLink,
   FileText,
   FolderKanban,
-  Home
+  Home,
+  Paperclip,
+  CalendarDays
 } from 'lucide-vue-next';
 import PortalLink from '@/components/common/PortalLink.vue';
 import categoriesData from '@/data/categories.json';
@@ -119,6 +121,15 @@ const goPage = (p: number) => {
   if (p < 1 || p > totalPages.value) return;
   currentPage.value = p;
 };
+
+/** 官方原文页核实到的附件数量 */
+const fileCount = (item: ArticleRecord) => item.attachments?.length ?? 0;
+
+/** 子分类筛选芯片上的条目计数 */
+const tagCount = (tag: string) =>
+  tag === '全部'
+    ? rawArticles.value.length
+    : rawArticles.value.filter((a) => a.subCategoryTag === tag).length;
 
 /* Directory entries for nav & service categories */
 interface DirectoryEntry {
@@ -327,7 +338,8 @@ const hostnameOf = (url: string) => {
                   :aria-pressed="selectedTag === tag"
                   @click="setTag(tag)"
                 >
-                  {{ tag }}
+                  <span>{{ tag }}</span>
+                  <span class="ny-filter-chip__count">{{ tagCount(tag) }}</span>
                 </button>
               </div>
             </header>
@@ -350,9 +362,28 @@ const hostnameOf = (url: string) => {
                     <div class="ny-notice-body">
                       <h2 class="ny-notice-title">{{ item.displayTitle }}</h2>
                       <div class="ny-notice-meta">
-                        <span>发布日期未核实</span>
-                        <span>采集基线：{{ item.capturedAt }}</span>
-                        <span v-if="item.titleTruncated" class="ny-pill-warn">原首页节略标题</span>
+                        <span
+                          v-if="item.dateStatus === 'VERIFIED' && item.publishedAt"
+                          class="ny-notice-date"
+                          :title="`发布日期（官方原文页核实）：${item.publishedAt}`"
+                        >
+                          <CalendarDays :size="13" aria-hidden="true" />
+                          {{ item.publishedAt }}
+                        </span>
+                        <span v-else class="ny-notice-date is-unverified">发布日期未核实</span>
+
+                        <span v-if="fileCount(item) > 0" class="ny-notice-files">
+                          <Paperclip :size="12" aria-hidden="true" />
+                          {{ fileCount(item) }} 个附件
+                        </span>
+
+                        <span
+                          v-if="item.listTitle"
+                          class="ny-pill-ok"
+                          title="原首页列表中的标题被原站用省略号截断，此处已按官方原文页补全"
+                        >
+                          标题已按原文补全
+                        </span>
                       </div>
                     </div>
                     <span class="ny-notice-action" aria-hidden="true">
@@ -817,6 +848,25 @@ const hostnameOf = (url: string) => {
   color: var(--text-inverse);
 }
 
+.ny-filter-chip__count {
+  display: inline-block;
+  margin-left: 6px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(var(--brand-primary-rgb), 0.08);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.ny-filter-chip.is-active .ny-filter-chip__count {
+  background: rgba(255, 255, 255, 0.22);
+  opacity: 1;
+}
+
 .ny-content {
   margin-top: 22px;
 }
@@ -827,34 +877,58 @@ const hostnameOf = (url: string) => {
 }
 
 .ny-notice-row {
+  position: relative;
   background: var(--surface-white);
   border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--dur-fast) ease;
 }
 
 .ny-notice-row:nth-child(odd) {
   background: var(--surface-paper);
 }
 
+/* 悬停时左侧品牌蓝指示条生长 */
+.ny-notice-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--brand-accent) 0%, var(--brand-primary) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ny-notice-row:hover,
+.ny-notice-row:focus-within {
+  background: #f3f8fe;
+}
+
+.ny-notice-row:hover::before,
+.ny-notice-row:focus-within::before {
+  transform: scaleX(1);
+}
+
 .ny-notice-link {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 18px 20px;
-  transition: background-color var(--dur-fast) ease;
-}
-
-.ny-notice-link:hover {
-  background: #edf3fa;
+  padding: 20px 22px;
 }
 
 .ny-notice-badge {
   flex: 0 0 92px;
-  padding: 10px 8px;
+  padding: 10px 6px;
   text-align: center;
   background: var(--surface-white);
   border: 1px solid rgba(var(--brand-primary-rgb), 0.16);
   border-radius: 3px;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) ease;
 }
 
 .ny-notice-badge__num {
@@ -864,6 +938,7 @@ const hostnameOf = (url: string) => {
   font-weight: 700;
   line-height: 1.1;
   color: var(--brand-primary);
+  transition: color var(--dur-fast) ease;
 }
 
 .ny-notice-badge__tag {
@@ -871,45 +946,96 @@ const hostnameOf = (url: string) => {
   margin-top: 4px;
   font-size: 11.5px;
   color: var(--text-secondary);
+  transition: color var(--dur-fast) ease;
 }
 
-.ny-notice-link:hover .ny-notice-badge {
+.ny-notice-row:hover .ny-notice-badge,
+.ny-notice-row:focus-within .ny-notice-badge {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 53, 107, 0.22);
 }
 
-.ny-notice-link:hover .ny-notice-badge__num,
-.ny-notice-link:hover .ny-notice-badge__tag {
+.ny-notice-row:hover .ny-notice-badge__num,
+.ny-notice-row:hover .ny-notice-badge__tag,
+.ny-notice-row:focus-within .ny-notice-badge__num,
+.ny-notice-row:focus-within .ny-notice-badge__tag {
   color: var(--text-inverse);
 }
 
 .ny-notice-body {
   flex: 1 1 auto;
   min-width: 0;
-  padding-left: 18px;
+  margin-left: 24px;
+  padding-left: 24px;
   border-left: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .ny-notice-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   font-size: 16.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--text-primary);
   transition: color var(--dur-fast) ease;
 }
 
-.ny-notice-link:hover .ny-notice-title {
+.ny-notice-row:hover .ny-notice-title,
+.ny-notice-row:focus-within .ny-notice-title {
   color: var(--brand-primary);
 }
 
 .ny-notice-meta {
-  margin-top: 8px;
+  margin-top: 9px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 14px;
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+.ny-notice-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-numeric);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.ny-notice-date.is-unverified {
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+
+.ny-notice-files {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(var(--brand-primary-rgb), 0.07);
+  font-size: 11.5px;
+  color: var(--brand-primary-mid);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.ny-notice-row:hover .ny-notice-files {
+  background: rgba(197, 154, 69, 0.16);
+}
+
+.ny-pill-ok {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+  background: #eef5ec;
+  color: #3f6b3a;
 }
 
 .ny-pill-warn {
@@ -925,14 +1051,18 @@ const hostnameOf = (url: string) => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin-left: 18px;
   font-size: 13px;
   font-weight: 600;
   color: var(--brand-primary);
-  opacity: 0.72;
-  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+  opacity: 0.62;
+  transition:
+    opacity var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease-out);
 }
 
-.ny-notice-link:hover .ny-notice-action {
+.ny-notice-row:hover .ny-notice-action,
+.ny-notice-row:focus-within .ny-notice-action {
   opacity: 1;
   transform: translateX(3px);
 }
@@ -1142,7 +1272,9 @@ const hostnameOf = (url: string) => {
 }
 
 .ny-pagination__info {
+  font-family: var(--font-numeric);
   font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
 }
 
@@ -1150,15 +1282,18 @@ const hostnameOf = (url: string) => {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ny-page-btn {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 12px;
-  font-size: 13.5px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-family: var(--font-numeric);
+  letter-spacing: 0.02em;
   border: 1px solid var(--border-subtle);
+  border-radius: 2px;
   background: var(--surface-white);
   color: var(--text-primary);
   transition: all var(--dur-fast) ease;
@@ -1167,6 +1302,7 @@ const hostnameOf = (url: string) => {
 .ny-page-btn:hover:not(:disabled) {
   border-color: var(--brand-primary);
   color: var(--brand-primary);
+  transform: translateY(-1px);
 }
 
 .ny-page-btn.is-active {
@@ -1174,6 +1310,7 @@ const hostnameOf = (url: string) => {
   border-color: var(--brand-primary);
   color: var(--text-inverse);
   font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0, 53, 107, 0.2);
 }
 
 .ny-page-btn:disabled {
@@ -1297,6 +1434,7 @@ const hostnameOf = (url: string) => {
   }
 
   .ny-notice-body {
+    margin-left: 0;
     padding-left: 0;
     border-left: 0;
   }

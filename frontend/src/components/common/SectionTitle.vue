@@ -14,6 +14,8 @@ withDefaults(
     moreTargetType?: LinkTargetType;
     moreRoute?: string;
     moreUrl?: string;
+    /** 「查看更多」前面的一枚装饰图标（默认水彩蓝玫瑰），传空串可退回方框箭头 */
+    moreIcon?: string;
   }>(),
   {
     align: 'center',
@@ -21,7 +23,8 @@ withDefaults(
     moreLabel: '查看更多',
     moreTargetType: 'local',
     moreRoute: undefined,
-    moreUrl: undefined
+    moreUrl: undefined,
+    moreIcon: '/assets/decorative/notice-flower.png'
   }
 );
 </script>
@@ -35,7 +38,21 @@ withDefaults(
       <h2 class="portal-section-title__heading">
         <span class="portal-section-title__accent">{{ accentText }}</span>{{ restText }}
       </h2>
-      <span class="portal-section-title__en">—— {{ englishTitle }} ——</span>
+      <span class="portal-section-title__en">
+        <img
+          class="portal-section-title__cloud"
+          src="/assets/decorative/dunhuang/cloud-gold-a.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <span class="portal-section-title__en-text">{{ englishTitle }}</span>
+        <img
+          class="portal-section-title__cloud is-flip"
+          src="/assets/decorative/dunhuang/cloud-gold-a.webp"
+          alt=""
+          aria-hidden="true"
+        />
+      </span>
     </div>
     <PortalLink
       v-if="moreRoute || moreUrl"
@@ -45,7 +62,14 @@ withDefaults(
       :source-url="moreUrl"
       :aria-label="`${accentText}${restText} ${moreLabel}`"
     >
-      <span class="portal-section-title__more-icon" aria-hidden="true">
+      <img
+        v-if="moreIcon"
+        class="portal-section-title__more-flower"
+        :src="moreIcon"
+        alt=""
+        aria-hidden="true"
+      />
+      <span v-else class="portal-section-title__more-icon" aria-hidden="true">
         <ChevronRight :size="14" :stroke-width="2.2" />
       </span>
       <span>{{ moreLabel }}</span>

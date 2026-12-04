@@ -45,6 +45,8 @@ const iconMap: Record<string, typeof ShieldCheck> = {
         </p>
       </div>
 
+      <span class="dh-motif dh-motif--lotus-right" aria-hidden="true" />
+
       <div v-reveal="'fade-up'" class="systems-grid">
         <PortalLink
           v-for="(sys, idx) in systems"

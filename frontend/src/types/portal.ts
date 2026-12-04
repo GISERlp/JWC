@@ -69,6 +69,15 @@ export interface ServiceGroup {
   items: ServiceLinkItem[];
 }
 
+export interface ArticleAttachment {
+  /** 官方原文附件名（已去除"附件："前缀） */
+  name: string;
+  /** 官方附件直链（jwc.lzu.edu.cn 静态文件） */
+  href: string;
+  /** 文件类型：pdf / docx / xlsx … */
+  type: string;
+}
+
 export interface ArticleRecord {
   id: string;
   kind: 'notice' | 'news';
@@ -92,6 +101,14 @@ export interface ArticleRecord {
   newsBody?: { kind: 'full' | 'summary'; paragraphs: string[] };
   capturedAt: string;
   evidenceStatus: VerificationStatus;
+  /** 首页列表里的原样标题（可能被原站省略号截断） */
+  listTitle?: string;
+  /** 完整标题的补全来源（官方原文页） */
+  titleCompletedFrom?: string;
+  /** 发布日期核实来源（官方原文页） */
+  dateVerifiedFrom?: string;
+  /** 官方原文页核实到的附件清单 */
+  attachments?: ArticleAttachment[];
 }
 
 export interface NewsPhotoSlide {

@@ -1,0 +1,57 @@
+/* 图案锚定在内容容器上，而不是整条 section */
+.pagecontainer {
+  position: relative;
+}
+
+/* 敦煌淡墨/泥金暗纹点缀：放在大屏两侧留白处，克制不压内容 */
+.dh-motif {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0.4;
+  filter: saturate(0.92);
+}
+
+/* 只在有足够外边距（≥1440）时出现，窄屏隐藏避免压到内容 */
+@media (max-width: 1439px) {
+  .dh-motif {
+    display: none;
+  }
+}
+
+.dh-motif--lotus-left {
+  width: 128px;
+  aspect-ratio: 1;
+  left: -104px;
+  top: 38%;
+  background-image: url('/assets/decorative/dunhuang/lotus.webp');
+}
+
+.dh-motif--pipa-right {
+  width: 114px;
+  aspect-ratio: 0.62;
+  right: -98px;
+  top: 46%;
+  background-image: url('/assets/decorative/dunhuang/pipa.webp');
+}
+
+.dh-motif--cloud-left {
+  width: 186px;
+  aspect-ratio: 1.9;
+  left: -120px;
+  bottom: 8%;
+  opacity: 0.36;
+  background-image: url('/assets/decorative/dunhuang/cloud-gold-c.webp');
+}
+
+.dh-motif--lotus-right {
+  width: 114px;
+  aspect-ratio: 1;
+  right: -128px;
+  top: 6%;
+  background-image: url('/assets/decorative/dunhuang/lotus.webp');
+  transform: scaleX(-1);
+}

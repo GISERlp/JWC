@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import { computed, watch, ref, onMounted, onBeforeUnmount } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import {
   Home,
@@ -11,7 +11,10 @@ import {
   Info,
   CalendarClock,
   Tag,
-  ShieldCheck
+  ShieldCheck,
+  Paperclip,
+  CheckCircle2,
+  Download
 } from 'lucide-vue-next';
 import noticesData from '@/data/notices.json';
 import { newsItems } from '@/data/teaching-news';
@@ -53,6 +56,39 @@ watch(
   },
   { immediate: true }
 );
+
+/* 横幅折叠：0 → 1 对应 0 → 280px 的滚动距离，只改一个 CSS 变量，交给 calc 算高度 */
+const bannerRef = ref<HTMLElement | null>(null);
+const BANNER_COLLAPSE_DISTANCE = 280;
+let bannerRaf = 0;
+
+const applyBannerCollapse = () => {
+  bannerRaf = 0;
+  const el = bannerRef.value;
+  if (!el) return;
+  const p = Math.min(1, Math.max(0, window.scrollY / BANNER_COLLAPSE_DISTANCE));
+  el.style.setProperty('--p', p.toFixed(3));
+};
+
+const onWindowScroll = () => {
+  if (bannerRaf) return;
+  bannerRaf = requestAnimationFrame(applyBannerCollapse);
+};
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  applyBannerCollapse();
+  window.addEventListener('scroll', onWindowScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onWindowScroll);
+  if (bannerRaf) cancelAnimationFrame(bannerRaf);
+});
+
+watch(articleId, () => {
+  requestAnimationFrame(applyBannerCollapse);
+});
 </script>
 
 <template>
@@ -64,7 +100,7 @@ watch(
   />
   <div v-else class="article-page">
     <!-- Top inner banner -->
-    <section class="article-banner" aria-label="详情页顶图">
+    <section ref="bannerRef" class="article-banner" aria-label="详情页顶图">
       <img
         src="/assets/banners/banner-zhigongtang.jpg"
         alt=""
@@ -82,6 +118,9 @@ watch(
         <template v-if="article">
           <!-- Centered reading sheet mirroring SDU .nynewsxq (nycss.css:729-898, INFERRED) -->
           <article class="article-sheet">
+            <!-- 敦煌边框：宽屏贴在通知内容两侧空白区 -->
+            <div class="article-side article-side--left" aria-hidden="true" />
+            <div class="article-side article-side--right" aria-hidden="true" />
             <div class="article-sheet__top">
               <nav class="article-breadcrumb" aria-label="当前位置">
                 <RouterLink to="/" class="article-breadcrumb__home">
@@ -110,15 +149,29 @@ watch(
                   <Tag :size="14" aria-hidden="true" />
                   栏目：{{ article.categoryLabel }} · {{ article.subCategoryTag }}
                 </span>
-                <span>
+                <span v-if="article.dateStatus === 'VERIFIED' && article.publishedAt">
+                  <CalendarClock :size="14" aria-hidden="true" />
+                  发布日期：{{ article.publishedAt }}
+                  <em class="arc-tit__verified">官方原文页核实</em>
+                </span>
+                <span v-else>
                   <CalendarClock :size="14" aria-hidden="true" />
                   发布日期：未核实（原首页未展示，本原型不编造）
+                </span>
+                <span v-if="article.attachments && article.attachments.length > 0">
+                  <Paperclip :size="14" aria-hidden="true" />
+                  官方附件 {{ article.attachments.length }} 个
                 </span>
                 <span>
                   <ShieldCheck :size="14" aria-hidden="true" />
                   观察基线：{{ article.capturedAt }}
                 </span>
               </div>
+
+              <p v-if="article.listTitle" class="arc-tit__restored">
+                <CheckCircle2 :size="14" aria-hidden="true" />
+                原首页列表标题为节略版「{{ article.listTitle }}」，此处已按官方原文页补全完整标题
+              </p>
             </header>
 
             <!-- Optional verified local photo when captured on LZU homepage -->
@@ -129,6 +182,42 @@ watch(
               </figcaption>
             </figure>
 
+            <!-- 官方原文附件清单（名称与直链均取自官方原文页，不转存文件本体） -->
+            <section
+              v-if="article.attachments && article.attachments.length > 0"
+              class="arc-files"
+              aria-labelledby="arc-files-title"
+            >
+              <header class="arc-files__head">
+                <h2 id="arc-files-title" class="arc-files__title">
+                  <Paperclip :size="16" aria-hidden="true" />
+                  官方原文附件
+                  <span class="arc-files__count">{{ article.attachments.length }}</span>
+                </h2>
+                <span class="arc-files__source">取自官方原文页 · 点击直达 jwc.lzu.edu.cn 原文件</span>
+              </header>
+
+              <ul class="arc-files__list">
+                <li v-for="file in article.attachments" :key="file.href" class="arc-file">
+                  <a
+                    class="arc-file__link"
+                    :href="file.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="arc-file__type" :data-type="file.type">
+                      {{ file.type.toUpperCase() }}
+                    </span>
+                    <span class="arc-file__name" :title="file.name">{{ file.name }}</span>
+                    <span class="arc-file__action">
+                      <Download :size="14" aria-hidden="true" />
+                      <span>官方下载</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+
             <!-- SDU .nytxtcont honest official-source reading notice (zero fabricated body) -->
             <div class="nytxtcont">
               <div class="article-notice-box">
@@ -137,10 +226,9 @@ watch(
                   <strong>关于正文内容与官方原文链接的说明</strong>
                 </div>
                 <p>
-                  本页面为兰州大学教务处前端重构演示原型（V1）的本地文章导览页。当前仅展示依据
-                  <code>2026-11-25</code> 公开首页静态采集样本核实过的标题、栏目分类、配图与原始链接；
-                  <strong v-if="article.titleTruncated">该条目在原首页列表中为节略标题，完整标题与正文请以官方原文为准。</strong>
-                  <template v-else>出于数据真实性与防抓取边界约束，本原型不抓录也不编造公文正文与附件。</template>
+                  本页面为兰州大学教务处前端重构演示原型（V1）的本地文章导览页，标题、发布日期与附件清单已逐条对照官方原文页核实
+                  （核实日期 <code>2026-11-26</code>）。
+                  <strong>正文段落与附件文件本体不转存、不编造，请以下方官方原文为准。</strong>
                 </p>
 
                 <div class="article-url-box">
@@ -229,11 +317,13 @@ watch(
 }
 
 .article-banner {
+  /* 折叠：--p 由滚动位置驱动（0→1），高度从 rest 收到 min */
+  --banner-rest: clamp(250px, calc(3.7 * var(--u)), 400px);
+  --banner-min: 92px;
+  --p: 0;
   position: relative;
   width: 100%;
-  height: calc(3.05 * var(--u));
-  min-height: 210px;
-  max-height: 320px;
+  height: calc(var(--banner-rest) - var(--p) * (var(--banner-rest) - var(--banner-min)));
   overflow: hidden;
   background: var(--brand-primary-deep);
   display: flex;
@@ -272,18 +362,65 @@ watch(
   font-size: 11.5px;
   letter-spacing: 0.2em;
   color: var(--brand-gold-soft);
+  opacity: max(0, calc(1 - var(--p) * 1.8));
+  transition: opacity 120ms linear;
 }
 
 .article-main {
   padding-bottom: calc(0.8 * var(--u));
 }
 
+.article-main > .page_container {
+  position: relative;
+}
+
+.article-side {
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  border-top: 4px solid var(--brand-primary);
+  width: calc(50vw - 750px);
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-origin: padding-box;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 110px),
+    transparent 100%
+  );
+}
+
+.article-side--left {
+  right: 100%;
+  background-image: url('/assets/decorative/dunhuang/article-side-left.webp');
+  background-position: right top;
+}
+
+.article-side--right {
+  left: 100%;
+  background-image: url('/assets/decorative/dunhuang/article-side-right.webp');
+  background-position: left top;
+}
+
+@media (max-width: 1679px) {
+  .article-side {
+    display: none;
+  }
+}
+
 .article-sheet {
   position: relative;
   z-index: 6;
-  max-width: 1080px;
-  margin: calc(-0.8 * var(--u)) auto 0;
-  padding: calc(0.42 * var(--u)) calc(0.56 * var(--u)) calc(0.48 * var(--u));
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: calc(0.46 * var(--u)) calc(0.72 * var(--u)) calc(0.52 * var(--u));
   background: var(--surface-white);
   border-top: 4px solid var(--brand-primary);
   box-shadow: 0 14px 36px rgba(0, 26, 56, 0.09);
@@ -334,21 +471,27 @@ watch(
 }
 
 .arc-tit__heading {
+  max-width: 1080px;
+  margin: 20px auto 0;
   font-family: var(--font-serif);
-  font-size: max(22px, calc(0.3 * var(--u)));
+  font-size: max(26px, calc(0.33 * var(--u)));
   font-weight: 700;
-  line-height: 1.48;
-  color: var(--text-primary);
+  line-height: 1.52;
+  letter-spacing: 0.01em;
+  color: var(--brand-primary-deep);
 }
 
 .arc-tit__meta {
-  margin-top: 18px;
+  margin-top: 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  font-size: 13px;
+  gap: 10px 22px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -358,9 +501,173 @@ watch(
   gap: 6px;
 }
 
+.arc-tit__verified {
+  font-style: normal;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef5ec;
+  color: #3f6b3a;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.arc-tit__restored {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: 980px;
+  margin: 18px auto 0;
+  padding: 10px 14px;
+  border: 1px dashed rgba(197, 154, 69, 0.55);
+  border-radius: 3px;
+  background: var(--brand-gold-tint);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #7d5411;
+  text-align: left;
+}
+
+/* 官方原文附件清单 */
+.arc-files {
+  max-width: 1120px;
+  margin: calc(0.34 * var(--u)) auto 0;
+  border: 1px solid var(--border-subtle);
+  background: #fbfaf8;
+}
+
+.arc-files__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 22px;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.arc-files__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.arc-files__count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  font-family: var(--font-numeric);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.arc-files__source {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.arc-files__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+.arc-file__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  background: var(--surface-white);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition:
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-base) ease,
+    transform var(--dur-base) var(--ease-out);
+}
+
+.arc-file__link:hover,
+.arc-file__link:focus-visible {
+  border-color: rgba(var(--brand-primary-rgb), 0.28);
+  background: #f6faff;
+  box-shadow: 0 8px 18px rgba(0, 26, 56, 0.08);
+  transform: translateX(2px);
+}
+
+.arc-file__type {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: var(--brand-primary-mid);
+  color: var(--text-inverse);
+  font-family: var(--font-numeric);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+
+.arc-file__type[data-type='pdf'] {
+  background: #b3392f;
+}
+
+.arc-file__type[data-type='doc'],
+.arc-file__type[data-type='docx'] {
+  background: #2b579a;
+}
+
+.arc-file__type[data-type='xls'],
+.arc-file__type[data-type='xlsx'] {
+  background: #217346;
+}
+
+.arc-file__type[data-type='zip'],
+.arc-file__type[data-type='rar'] {
+  background: #7a5c1f;
+}
+
+.arc-file__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: color var(--dur-fast) ease;
+}
+
+.arc-file__link:hover .arc-file__name {
+  color: var(--brand-primary);
+}
+
+.arc-file__action {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--brand-primary);
+  opacity: 0.7;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.arc-file__link:hover .arc-file__action {
+  opacity: 1;
+}
+
 .article-figure {
   margin: 28px auto 0;
-  max-width: 780px;
+  max-width: 1120px;
   background: var(--surface-paper);
   border: 1px solid var(--border-subtle);
   padding: 10px;
@@ -384,24 +691,32 @@ watch(
 }
 
 .article-notice-box {
-  padding: 26px 28px;
-  background: #f8f6f2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background: #f9f7f3;
   border: 1px solid var(--border-subtle);
   border-left: 4px solid var(--brand-primary);
 }
 
 .article-notice-box__head {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 9px;
   font-size: 16px;
+  line-height: 1.55;
   color: var(--brand-primary);
 }
 
+.article-notice-box__head svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
 .article-notice-box p {
-  margin-top: 12px;
-  font-size: 14.5px;
-  line-height: 1.8;
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.95;
   color: var(--text-primary);
 }
 
@@ -589,8 +904,8 @@ watch(
 
 @media (max-width: 1024px) {
   .article-banner {
-    height: 155px;
-    min-height: 155px;
+    --banner-rest: 155px;
+    --banner-min: 78px;
   }
 
   .article-banner__inner {
@@ -606,6 +921,47 @@ watch(
 @media (max-width: 640px) {
   .article-notice-box {
     padding: 18px 16px;
+  }
+
+  .arc-tit__heading {
+    font-size: 21px;
+  }
+
+  .arc-tit__meta {
+    gap: 8px 16px;
+    font-size: 12px;
+  }
+
+  .arc-files {
+    margin-top: 18px;
+  }
+
+  .arc-files__head {
+    padding: 11px 13px;
+  }
+
+  .arc-files__list {
+    padding: 8px;
+  }
+
+  .arc-file__link {
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .arc-file__name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .arc-file__action span {
+    display: none;
   }
 
   .arc-sib-cont {

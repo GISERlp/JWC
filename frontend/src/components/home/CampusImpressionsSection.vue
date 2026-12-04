@@ -11,12 +11,24 @@ const tiles = impressionsData as ImpressionTile[];
 <template>
   <section class="impressions-section" aria-label="兰大印象与校园实景">
     <div class="pagecontainer">
-      <div v-reveal="'fade-up'">
+      <div v-reveal="'fade-up'" class="impressions-header">
+        <img
+          class="impressions-figure is-left"
+          src="/assets/decorative/dunhuang/apsara.webp"
+          alt=""
+          aria-hidden="true"
+        />
         <SectionTitle
           accent-text="兰大"
           rest-text="印象"
           english-title="Campus Impressions"
           more-route="/category/jiaoxuexinwendongtai"
+        />
+        <img
+          class="impressions-figure is-right"
+          src="/assets/decorative/dunhuang/deer.webp"
+          alt=""
+          aria-hidden="true"
         />
       </div>
 
@@ -50,6 +62,34 @@ const tiles = impressionsData as ImpressionTile[];
 .impressions-section {
   background: var(--surface-white);
   padding: calc(0.64 * var(--u)) 0 calc(0.76 * var(--u));
+}
+
+/* 敦煌插画：兰大印象标题两侧的飞天与九色鹿 */
+.impressions-header {
+  position: relative;
+}
+
+.impressions-figure {
+  position: absolute;
+  bottom: calc(-0.12 * var(--u));
+  width: max(96px, calc(1.15 * var(--u)));
+  height: auto;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.impressions-figure.is-left {
+  left: calc(2.2 * var(--u));
+}
+
+.impressions-figure.is-right {
+  right: calc(1.2 * var(--u));
+}
+
+@media (max-width: 900px) {
+  .impressions-figure {
+    display: none;
+  }
 }
 
 /* Curated 12-col asymmetric editorial gallery preserving natural landscape aspect ratios */

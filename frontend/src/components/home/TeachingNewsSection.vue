@@ -68,13 +68,14 @@ onBeforeUnmount(() => {
   <section class="news-section pagecontainer" aria-label="教学新闻动态">
     <div v-reveal="'fade-up'">
       <SectionTitle
-        align="left"
         accent-text="教学"
         rest-text="新闻动态"
         english-title="Teaching News"
         more-route="/category/jiaoxuexinwendongtai"
       />
     </div>
+
+    <span class="dh-motif dh-motif--pipa-right" aria-hidden="true" />
 
     <div class="news-split">
       <div

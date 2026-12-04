@@ -6,7 +6,15 @@ import type { ArticleRecord } from '@/types/portal';
 
 const notices = (noticesData as ArticleRecord[]).slice(0, 6);
 
-const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
+const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+/** 将 YYYY-MM-DD 拆为「日 / 年.月 / 星期」三段 */
+const dateParts = (iso: string | null) => {
+  if (!iso) return null;
+  const [y, m, d] = iso.split('-');
+  const weekday = WEEKDAYS[new Date(`${iso}T00:00:00+08:00`).getDay()] ?? '';
+  return { day: d, ym: `${y}.${m}`, weekday };
+};
 </script>
 
 <template>
@@ -20,9 +28,10 @@ const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
       />
     </div>
 
-    <div v-reveal="'fade-up'" class="notice-grid">
-      <ul class="notice-grid__list">
-        <li v-for="(item, idx) in notices" :key="item.id" class="notice-card">
+    <!-- 敦煌泥金回纹细线框：框住通知列表与核实说明 -->
+    <div class="dh-frame notice-frame">
+      <ul v-reveal="'fade-up'" class="notice-grid">
+        <li v-for="item in notices" :key="item.id" class="notice-card">
           <PortalLink
             class="notice-card__link"
             :target-type="item.targetType"
@@ -30,200 +39,292 @@ const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
             :source-url="item.sourceUrl"
             :title="item.title"
           >
-            <div class="notice-card__tag" aria-label="通知类别">
-              <span>{{ item.subCategoryTag }}</span>
-            </div>
+            <!-- 左侧竖排栏目胶囊（兰大青金蓝渐变） -->
+            <span class="notice-card__rail" aria-hidden="true">
+              <span class="notice-card__rail-text">{{ item.subCategoryTag }}</span>
+            </span>
 
-            <div class="notice-card__body">
-              <div class="notice-card__meta" title="原首页列表未披露核实日期，按交接规范不虚构日期">
-                <span class="notice-card__num">{{ formatIndex(idx) }}</span>
-                <span class="notice-card__sub">兰大教务</span>
-                <span class="notice-card__pill">日期未核实</span>
-              </div>
+            <!-- 日期块：日 / 年月 / 星期 -->
+            <span class="notice-card__date">
+              <template v-if="dateParts(item.publishedAt)">
+                <span class="notice-card__day">{{ dateParts(item.publishedAt)?.day }}</span>
+                <span class="notice-card__ym">{{ dateParts(item.publishedAt)?.ym }}</span>
+                <span class="notice-card__week">{{ dateParts(item.publishedAt)?.weekday }}</span>
+              </template>
+              <template v-else>
+                <span class="notice-card__day is-muted">--</span>
+                <span class="notice-card__ym">日期未核实</span>
+              </template>
+            </span>
 
-              <div class="notice-card__title-wrap">
-                <h3 class="notice-card__title">{{ item.displayTitle }}</h3>
-                <span v-if="item.titleTruncated" class="notice-card__truncated-hint">原站标题截断 · 查看原文</span>
-              </div>
-            </div>
+            <span class="notice-card__title">{{ item.displayTitle }}</span>
           </PortalLink>
         </li>
       </ul>
+
+      <p class="notice-grid__note">
+        标题、发布日期与附件清单已逐条对照官方原文页核实（核实日期 2026-11-26）
+      </p>
     </div>
+
+    <span class="dh-motif dh-motif--lotus-left" aria-hidden="true" />
+
+    <!-- 敦煌水波纹分割条（轻降饱和/透明度以与兰大蓝自然衔接） -->
+    <div class="notice-rule notice-rule--wave" aria-hidden="true" />
   </section>
 </template>
 
 <style scoped>
 .notice-section {
-  padding-top: calc(0.92 * var(--u));
+  padding: calc(0.56 * var(--u)) 0 0;
 }
 
-.notice-grid {
+.notice-frame {
+  padding: 6px 10px 4px;
   margin-top: calc(0.42 * var(--u));
 }
 
-.notice-grid__list {
+/* 敦煌纹样条：按素材原始比例排版（1065×76），轻微柔化以契合兰大蓝 */
+.notice-rule {
+  width: 66%;
+  margin-inline: auto;
+  aspect-ratio: 1065 / 76;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  opacity: 0.72;
+  filter: saturate(0.75);
+}
+
+.notice-rule--wave {
+  margin-top: calc(0.5 * var(--u));
+  background-image: url('/assets/decorative/dunhuang/rules/sheet2-row3.webp');
+}
+
+@media (max-width: 768px) {
+  .notice-rule {
+    width: 92%;
+  }
+}
+
+/* 3 × 2 网格 */
+.notice-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(0.24 * var(--u)) calc(0.2 * var(--u));
+  gap: calc(0.3 * var(--u)) 0;
 }
 
 .notice-card {
   position: relative;
   z-index: 1;
-  padding: calc(0.16 * var(--u)) calc(0.22 * var(--u)) calc(0.16 * var(--u)) calc(0.16 * var(--u));
-  border-bottom: 1px solid rgba(215, 207, 194, 0.55);
+  display: flex;
+  min-height: calc(1.5 * var(--u));
 }
 
-/* SDU verified left-to-right white hover sweep (in.css:604-616, 1636-1651) */
-.notice-card::after {
+/* 悬停：白底从左到右铺开（0.8s） */
+.notice-card::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 0;
-  background: var(--surface-white);
+  inset: 0;
   z-index: -1;
-  transition: width var(--dur-base) var(--ease-out), box-shadow var(--dur-base) ease;
+  border-radius: 2px;
+  background: var(--surface-white);
+  box-shadow: 0 10px 26px rgba(0, 26, 56, 0.09);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition:
+    transform 800ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 260ms ease;
 }
 
-.notice-card:hover::after,
-.notice-card:focus-within::after {
-  width: 100%;
-  box-shadow: var(--shadow-card);
+.notice-card:hover::before,
+.notice-card:focus-within::before {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .notice-card__link {
   display: flex;
   align-items: center;
-  gap: calc(0.18 * var(--u));
-  height: 100%;
+  gap: calc(0.24 * var(--u));
+  width: 100%;
+  padding: calc(0.1 * var(--u)) 26px calc(0.15 * var(--u)) 18px;
 }
 
-.notice-card__tag {
-  flex: 0 0 calc(0.42 * var(--u));
-  min-width: 36px;
-  height: calc(1.18 * var(--u));
-  min-height: 96px;
-  border-radius: 45px;
-  background: var(--brand-primary);
+/* 竖排栏目胶囊：兰大蓝渐变 */
+.notice-card__rail {
+  flex: 0 0 auto;
+  align-self: center;
+  width: calc(0.45 * var(--u));
+  height: calc(1.25 * var(--u));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 4px;
-  transition: background-color var(--dur-fast) ease;
+  padding: calc(0.1 * var(--u));
+  border-radius: 45px;
+  background: linear-gradient(180deg, var(--brand-accent) 0%, var(--brand-primary) 55%, var(--brand-primary-deep) 100%);
+  transition: box-shadow var(--dur-base) ease;
 }
 
-.notice-card:hover .notice-card__tag {
-  background: var(--brand-accent);
+.notice-card:hover .notice-card__rail,
+.notice-card:focus-within .notice-card__rail {
+  box-shadow: 0 10px 22px rgba(0, 53, 107, 0.28);
 }
 
-.notice-card__tag span {
+.notice-card__rail-text {
   writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-size: max(13px, calc(0.16 * var(--u)));
+  text-orientation: upright;
+  font-size: calc(0.18 * var(--u));
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 0.25em;
+  white-space: nowrap;
   color: var(--text-inverse);
-  letter-spacing: 3px;
-  line-height: 1;
-  white-space: nowrap;
 }
 
-.notice-card__body {
-  flex: 1 1 auto;
-  min-width: 0;
+/* 日期块：日 / 年月 / 星期胶囊 */
+.notice-card__date {
+  flex: 0 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: calc(0.18 * var(--u));
+  min-width: calc(0.63 * var(--u));
 }
 
-.notice-card__meta {
-  flex: 0 0 76px;
-  text-align: center;
-}
-
-.notice-card__num {
-  display: block;
+.notice-card__day {
   font-family: var(--font-numeric);
-  font-size: max(26px, calc(0.32 * var(--u)));
+  font-size: calc(0.34 * var(--u));
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--brand-primary);
+  letter-spacing: 0;
+  transition: color var(--dur-fast) ease;
 }
 
-.notice-card__sub {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--brand-primary-mid);
-  opacity: 0.86;
+.notice-card__day.is-muted {
+  color: var(--text-muted);
 }
 
-.notice-card__pill {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #eceae5;
-  font-size: 11px;
-  color: #6b727d;
+.notice-card__ym {
+  font-family: var(--font-numeric);
+  font-size: calc(0.14 * var(--u));
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.notice-card__week {
+  margin-top: calc(0.13 * var(--u));
+  padding: 0 12px;
+  height: 23px;
+  line-height: 23px;
+  border-radius: 45px;
+  background: rgba(var(--brand-primary-rgb), 0.06);
+  font-size: calc(0.13 * var(--u));
+  color: var(--text-secondary);
   white-space: nowrap;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
-.notice-card:hover .notice-card__pill {
-  background: rgba(0, 53, 107, 0.1);
-  color: var(--brand-primary);
-}
-
-.notice-card__title-wrap {
+/* 标题：20px / 行高 32px / 两行 */
+.notice-card__title {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-.notice-card__title {
-  font-size: max(15px, calc(0.185 * var(--u)));
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  font-size: calc(0.2 * var(--u));
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-primary);
   transition: color var(--dur-fast) ease;
 }
 
-.notice-card:hover .notice-card__title {
+.notice-card:hover .notice-card__title,
+.notice-card:focus-within .notice-card__title {
   color: var(--brand-primary);
 }
 
-.notice-card__truncated-hint {
-  display: inline-block;
-  margin-top: 6px;
+.notice-grid__note {
+  margin-top: 18px;
+  padding: 0 12px 4px;
   font-size: 11.5px;
+  line-height: 1.6;
   color: var(--text-muted);
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-card::before {
+    transition-duration: 1ms;
+  }
 }
 
 @media (max-width: 1200px) {
-  .notice-grid__list {
+  .notice-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .notice-section {
-    padding-top: 48px;
+    padding: 36px 0 0;
   }
 
-  .notice-grid__list {
+  .notice-frame {
+    margin-top: 24px;
+    padding: 4px;
+  }
+
+  .notice-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .notice-card {
-    background: var(--surface-white);
-    padding: 14px;
-    border-radius: 4px;
-    border-bottom: 0;
-    box-shadow: 0 2px 10px rgba(0, 26, 56, 0.05);
+    min-height: 0;
+  }
+
+  .notice-card__link {
+    gap: 14px;
+    padding: 10px 12px 12px 4px;
+  }
+
+  .notice-card__rail {
+    width: 40px;
+    height: 96px;
+    padding: 8px;
+  }
+
+  .notice-card__rail-text {
+    font-size: 15px;
+    letter-spacing: 4px;
+  }
+
+  .notice-card__date {
+    min-width: 58px;
+  }
+
+  .notice-card__day {
+    font-size: 26px;
+  }
+
+  .notice-card__week {
+    margin-top: 6px;
+    padding: 0 8px;
+    height: 20px;
+    line-height: 20px;
+    font-size: 11px;
+  }
+
+  .notice-card__title {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .notice-grid__note {
+    margin-top: 14px;
+    text-align: left;
   }
 }
 </style>

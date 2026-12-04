@@ -1,0 +1,28 @@
+/* 敦煌泥金回纹细线框（适配兰大青金蓝主色）：
+   泥金细线 + 四角回纹，用伪元素画在内容框外侧，不占布局尺寸 */
+.dh-frame {
+  position: relative;
+}
+
+.dh-frame::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1.5px solid rgba(197, 154, 69, 0.72);
+  background-image:
+    url('/assets/decorative/dunhuang/frame-corner-tl.webp'),
+    url('/assets/decorative/dunhuang/frame-corner-tr.webp'),
+    url('/assets/decorative/dunhuang/frame-corner-bl.webp'),
+    url('/assets/decorative/dunhuang/frame-corner-br.webp');
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .dh-frame::before {
+    inset: -7px;
+    background-size: 18px 18px;
+  }
+}

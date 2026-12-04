@@ -100,7 +100,7 @@ test.describe('LZU Academic Affairs Portal V1 — E2E & Compliance Suite', () =>
     // LZU identity present, zero SDU leakage
     expect(audit.bodyText).toContain('兰州大学');
     expect(audit.bodyText).toContain('改造演示原型');
-    expect(audit.bodyText).toContain('日期未核实');
+    expect(audit.bodyText).toContain('官方原文页核实');
     expect(audit.bodyText).not.toContain('山东大学');
     expect(audit.bodyText).not.toContain('本科生院');
     expect(audit.bodyText).not.toContain('山大');
@@ -216,6 +216,7 @@ test.describe('LZU Academic Affairs Portal V1 — E2E & Compliance Suite', () =>
     await page.goto('/article/notice-1', { waitUntil: 'networkidle' });
 
     await expect(page.locator('.article-inferred-badge')).toContainText('INFERRED');
+    await expect(page.locator('.arc-files')).toBeVisible();
     const officialCta = page.locator('.article-cta-primary');
     await expect(officialCta).toHaveAttribute(
       'href',

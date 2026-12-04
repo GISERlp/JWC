@@ -8,6 +8,8 @@ import './styles/reset.css';
 import './styles/typography.css';
 import './styles/global.css';
 import './styles/animations.css';
+import './styles/dh-frame.css';
+import './styles/dh-motifs.css';
 import './styles/responsive.css';
 
 const app = createApp(App);

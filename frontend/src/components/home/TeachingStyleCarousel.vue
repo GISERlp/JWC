@@ -53,6 +53,8 @@ const romanMarks = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌'];
         />
       </div>
 
+      <span class="dh-motif dh-motif--cloud-left" aria-hidden="true" />
+
       <div v-reveal="'fade-up'" class="style-carousel-wrap">
         <Swiper
           :modules="modules"
