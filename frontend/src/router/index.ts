@@ -4,11 +4,14 @@ import CategoryView from '@/views/CategoryView.vue';
 import ArticleView from '@/views/ArticleView.vue';
 import AssistantPlaceholderView from '@/views/AssistantPlaceholderView.vue';
 import NotFoundView from '@/views/NotFoundView.vue';
+import { takeDirectoryScroll } from './directory-scroll';
 
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
+    const readingPosition = takeDirectoryScroll(from.fullPath, to.fullPath);
     if (savedPosition) return savedPosition;
+    if (readingPosition) return readingPosition;
     return { top: 0 };
   },
   routes: [

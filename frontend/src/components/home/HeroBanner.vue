@@ -6,6 +6,7 @@ import type { Swiper as SwiperInstance } from 'swiper/types';
 import 'swiper/css';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-vue-next';
 import PortalLink from '@/components/common/PortalLink.vue';
+import KushuiRose from '@/components/common/KushuiRose.vue';
 import bannersData from '@/data/banners.json';
 import type { BannerSlide } from '@/types/portal';
 
@@ -97,16 +98,20 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
         <div class="hero-banner__caption-wrap pagecontainer">
           <h1 class="hero-banner__title">
             <PortalLink
-              class="hero-banner__cta"
+              class="hero-banner__cta kushui-rose-link"
               :target-type="slide.targetType"
               :local-route="slide.localRoute"
               :source-url="slide.sourceUrl"
               :aria-label="slide.title + '，了解详情'"
             >
-              <span>
-                <span v-for="(part, n) in slide.title.split(' · ')" :key="n" :class="{ 'hero-banner__motto': n > 0 }">{{ n ? ' · ' : '' }}{{ part }}</span>
+              <KushuiRose class="hero-banner__rose" />
+              <span class="hero-banner__lettering">
+                <span v-for="(part, n) in slide.title.split(' · ')" :key="n" :class="{ 'hero-banner__motto': n > 0 }"><span v-if="n" class="hero-banner__separator"> · </span>{{ part }}</span>
               </span>
-              <ChevronRight :size="16" aria-hidden="true" />
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" stroke="#173e68" stroke-width="4" />
+                <path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" />
+              </svg>
             </PortalLink>
           </h1>
         </div>
@@ -237,38 +242,42 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
 
 .hero-banner__caption-wrap {
   position: absolute;
-  inset: auto 0 calc(var(--service-height) + 16px);
+  /* Clear the entire moving tower, including during a service switch. */
+  inset: auto 0 calc(var(--service-height) + 1.06 * var(--u) + 12px);
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  padding-left: calc(12.5% + 12px);
+  justify-content: flex-end;
   pointer-events: none;
 }
 
 .hero-banner__title {
-  max-width: 65%;
+  max-width: 100%;
   font: 500 clamp(17px, 1.35vw, 25px)/1.35 var(--font-serif);
   letter-spacing: .06em;
 }
 
 .hero-banner__cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: .75em;
   min-height: 44px;
-  padding: 8px 16px;
-  border-left: 3px solid #e1be7e;
-  color: white;
-  background: rgba(7, 35, 49, .78);
+  padding: 9px 15px 9px 60px;
+  color: #f8fcff;
   pointer-events: auto;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
-.hero-banner__cta:hover {
-  background: var(--brand-primary);
-  border-color: var(--brand-gold-soft);
-  transform: translateX(4px);
+.hero-banner__cta .hero-banner__rose { background: none; }
+.hero-banner__lettering {
+  -webkit-text-stroke: 1.8px #173e68;
+  paint-order: stroke fill;
 }
+.hero-banner__cta:focus-visible {
+  outline: 2px solid #173e78;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+.hero-banner__cta > svg { flex: none; }
 
 .hero-banner__arrow {
   position: absolute;
@@ -387,12 +396,12 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
   }
 
   .hero-banner__caption-wrap {
-    bottom: 10px;
+    bottom: 66px;
     padding: 0;
   }
 
   .hero-banner__title {
-    max-width: calc(100% - 190px);
+    max-width: min(100%, 32rem);
     font-size: clamp(16px, 2.8vw, 20px);
   }
 
@@ -411,8 +420,25 @@ onUnmounted(() => motion.removeEventListener('change', respectMotion));
 }
 
 @media (max-width: 640px) {
+  .hero-banner {
+    --caption-track: 58px;
+    height: calc(clamp(220px, 54vw, 480px) + var(--caption-track));
+    background: transparent;
+  }
+  .hero-banner__media {
+    position: relative;
+    height: calc(100% - var(--caption-track));
+  }
+  .hero-banner__caption-wrap {
+    bottom: 0;
+    height: var(--caption-track);
+    align-items: center;
+  }
+  .hero-banner__controls { bottom: calc(var(--caption-track) + 8px); }
   .hero-banner__title { font-size: 15px; letter-spacing: .01em; }
-  .hero-banner__cta { padding: 4px 8px; gap: 2px; }
-  .hero-banner__motto, .hero-banner__arrow { display: none; }
+  .hero-banner__cta { padding: 6px 9px 6px 44px; gap: 4px; }
+  .hero-banner__lettering { color: #173e68; -webkit-text-stroke: .45px #477ba0; }
+  .hero-banner__motto { display: block; font-size: 13px; }
+  .hero-banner__arrow, .hero-banner__separator { display: none; }
 }
 </style>

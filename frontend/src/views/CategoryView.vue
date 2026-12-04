@@ -4,13 +4,16 @@ import { RouterLink, useRoute } from 'vue-router';
 import {
   ChevronRight,
   ChevronDown,
+  Minus,
+  Plus,
   ArrowUpRight,
   ExternalLink,
   FileText,
-  FolderKanban,
   Home
 } from 'lucide-vue-next';
+import KushuiRose from '@/components/common/KushuiRose.vue';
 import PortalLink from '@/components/common/PortalLink.vue';
+import { rememberDirectoryScroll } from '@/router/directory-scroll';
 import categoriesData from '@/data/categories.json';
 import navigationData from '@/data/navigation.json';
 import servicesData from '@/data/services.json';
@@ -46,6 +49,21 @@ const highlightedSub = computed(() =>
 );
 
 const category = computed(() => categories.find((c) => c.slug === slug.value) ?? null);
+const isDirectory = computed(() => category.value?.viewMode === 'directory');
+
+const sidebarToggle = ref<HTMLButtonElement | null>(null);
+function onSidebarClick(event: MouseEvent) {
+  if (!isDirectory.value || event.defaultPrevented || event.button !== 0 ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  if (!(link instanceof HTMLAnchorElement)) return;
+  rememberDirectoryScroll(route.fullPath, link);
+  if (mobileSidebarOpen.value) {
+    mobileSidebarOpen.value = false;
+    sidebarToggle.value?.focus({ preventScroll: true });
+  }
+}
 
 watch(slug, () => {
   currentPage.value = 1;
@@ -124,60 +142,44 @@ const goPage = (p: number) => {
 interface DirectoryEntry {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   sourceUrl: string;
   targetType: 'official' | 'external' | 'local';
   localRoute?: string;
-  badge: string;
 }
 
 const directoryEntries = computed<DirectoryEntry[]>(() => {
   if (!category.value || category.value.viewMode !== 'directory') return [];
   const s = category.value.slug;
 
-  if (s === 'zhuantilanmu') {
-    return specialColumns.map((sc) => ({
-      id: sc.id,
-      title: sc.title,
-      description: sc.description,
-      sourceUrl: sc.sourceUrl,
-      targetType: sc.targetType === 'external' ? 'external' : 'official',
-      badge: sc.tag
-    }));
-  }
-
-  if (s === 'jiaoxuefengcai') {
-    return teachingStyles.map((ts) => ({
-      id: ts.id,
-      title: ts.title,
-      description: ts.description,
-      sourceUrl: ts.sourceUrl,
-      targetType: ts.targetType === 'external' ? 'external' : 'official',
-      badge: ts.tag
+  const showcase = s === 'zhuantilanmu' ? specialColumns : s === 'jiaoxuefengcai' ? teachingStyles : null;
+  if (showcase) {
+    return showcase.map((item) => ({
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      sourceUrl: item.sourceUrl,
+      targetType: item.targetType === 'external' ? 'external' : 'official'
     }));
   }
 
   const svcGroup = serviceGroups.find((g) => g.slug === s);
   if (svcGroup) {
-    return svcGroup.items.map((item, idx) => ({
+    return svcGroup.items.map((item) => ({
       id: item.id,
       title: item.title,
-      description: `兰州大学教务处「${svcGroup.name}」已核实业务办事入口。`,
       sourceUrl: item.sourceUrl,
-      targetType: item.targetType === 'external' ? 'external' : 'official',
-      badge: `入口 ${String(idx + 1).padStart(2, '0')}`
+      targetType: item.targetType === 'external' ? 'external' : 'official'
     }));
   }
 
   const navMatch = navItems.find((n) => n.id === s);
   if (navMatch && navMatch.children.length > 0) {
-    return navMatch.children.map((ch, idx) => ({
+    return navMatch.children.map((ch) => ({
       id: ch.id,
       title: ch.name,
-      description: `直链兰州大学教务处「${navMatch.name} / ${ch.name}」官方栏目页面。`,
       sourceUrl: ch.sourceUrl,
-      targetType: ch.targetType === 'external' ? 'external' : 'official',
-      badge: `子栏目 ${String(idx + 1).padStart(2, '0')}`
+      targetType: ch.targetType === 'external' ? 'external' : 'official'
     }));
   }
 
@@ -186,10 +188,8 @@ const directoryEntries = computed<DirectoryEntry[]>(() => {
     {
       id: `${s}-official`,
       title: `${category.value.name} · 教务处官方栏目页`,
-      description: `当前首页基线未展开更多二级子栏目，可直接跳转兰州大学教务处「${category.value.name}」官方栏目查阅。`,
       sourceUrl: category.value.sourceUrl,
-      targetType: 'official',
-      badge: '官方栏目'
+      targetType: 'official'
     }
   ];
 
@@ -202,8 +202,7 @@ const directoryEntries = computed<DirectoryEntry[]>(() => {
         description: '来自 2026-11-25 首页观察基线的支部建设实景动态记录，点击查看详情导览。',
         sourceUrl: partyArticle.sourceUrl,
         targetType: 'local',
-        localRoute: partyArticle.localRoute,
-        badge: '关联动态'
+        localRoute: partyArticle.localRoute
       });
     }
   }
@@ -211,17 +210,15 @@ const directoryEntries = computed<DirectoryEntry[]>(() => {
   return related;
 });
 
-const hostnameOf = (url: string) => {
-  try {
-    return new URL(url).hostname;
-  } catch {
-    return 'jwc.lzu.edu.cn';
-  }
+const entryLabels: Record<DirectoryEntry['targetType'], string> = {
+  official: '教务处官网',
+  external: '外部网站',
+  local: '本站文章'
 };
 </script>
 
 <template>
-  <div class="ny-page" :class="{ 'ny-page--news': category?.viewMode === 'news' }">
+  <div class="ny-page" :class="{ 'ny-page--news': category?.viewMode === 'news', 'ny-page--directory': isDirectory }">
     <!-- Top inner banner mirroring SDU .nybanner -->
     <section class="ny-banner" aria-label="栏目顶图">
       <img :src="bannerImage" alt="" class="ny-banner__img" aria-hidden="true" />
@@ -244,12 +241,16 @@ const hostnameOf = (url: string) => {
             <button
               type="button"
               class="ny-sidebar-head__toggle"
+              ref="sidebarToggle"
               :aria-expanded="mobileSidebarOpen"
-              aria-label="展开或收起栏目列表"
+              :aria-controls="isDirectory ? 'directory-siblings' : undefined"
+              :aria-label="isDirectory ? (mobileSidebarOpen ? '收起栏目导航' : '展开栏目导航') : '展开或收起栏目列表'"
               @click="mobileSidebarOpen = !mobileSidebarOpen"
             >
-              <span>切换栏目</span>
+              <component :is="mobileSidebarOpen ? Minus : Plus" v-if="isDirectory" :size="19" aria-hidden="true" />
+              <span v-else>切换栏目</span>
               <ChevronDown
+                v-if="!isDirectory"
                 :size="16"
                 class="ny-sidebar-head__chevron"
                 :class="{ 'is-open': mobileSidebarOpen }"
@@ -257,28 +258,30 @@ const hostnameOf = (url: string) => {
             </button>
           </div>
 
-          <nav class="ny-subnav" :class="{ 'is-open': mobileSidebarOpen }" aria-label="同组栏目列表">
-            <ul class="ny-subnav__list">
-              <li
-                v-for="item in siblingCategories"
-                :key="item.id"
-                class="ny-subnav__item"
-                :class="{ 'is-active': category?.slug === item.slug }"
-              >
-                <RouterLink :to="`/category/${item.slug}`" class="ny-subnav__link">
-                  <span>{{ item.name }}</span>
-                  <ChevronRight class="ny-subnav__arrow" :size="15" aria-hidden="true" />
-                </RouterLink>
-              </li>
-            </ul>
+          <nav :id="isDirectory ? 'directory-siblings' : undefined" class="ny-subnav" :class="{ 'is-open': mobileSidebarOpen }" aria-label="同组栏目列表" @click.capture="onSidebarClick">
+            <div class="ny-subnav__contents">
+              <ul class="ny-subnav__list">
+                <li
+                  v-for="item in siblingCategories"
+                  :key="item.id"
+                  class="ny-subnav__item"
+                  :class="{ 'is-active': category?.slug === item.slug }"
+                >
+                  <RouterLink :to="`/category/${item.slug}`" class="ny-subnav__link">
+                    <span>{{ item.name }}</span>
+                    <ChevronRight class="ny-subnav__arrow" :size="15" aria-hidden="true" />
+                  </RouterLink>
+                </li>
+              </ul>
 
-            <div class="ny-subnav__switchers">
-              <span class="ny-subnav__switch-label">快捷切换</span>
-              <div class="ny-subnav__switch-links">
-                <RouterLink to="/category/tongzhigonggao">通知公告</RouterLink>
-                <RouterLink to="/category/jiaoxuexinwendongtai">教学新闻</RouterLink>
-                <RouterLink to="/category/xueshengfuwu">学生服务</RouterLink>
-                <RouterLink to="/category/jigoushezhi">机构设置</RouterLink>
+              <div class="ny-subnav__switchers">
+                <span class="ny-subnav__switch-label">快捷切换</span>
+                <div class="ny-subnav__switch-links">
+                  <RouterLink to="/category/tongzhigonggao">通知公告</RouterLink>
+                  <RouterLink to="/category/jiaoxuexinwendongtai">教学新闻</RouterLink>
+                  <RouterLink to="/category/xueshengfuwu">学生服务</RouterLink>
+                  <RouterLink to="/category/jigoushezhi">机构设置</RouterLink>
+                </div>
               </div>
             </div>
           </nav>
@@ -302,7 +305,10 @@ const hostnameOf = (url: string) => {
               <div class="ny-right__title-row">
                 <div>
                   <h1 class="ny-right__title">{{ category.name }}</h1>
-                  <p class="ny-right__desc">{{ category.description }}</p>
+                  <p v-if="isDirectory" class="sr-only">
+                    共 {{ directoryEntries.length }} {{ category.sidebarGroupId === 'services' ? '项服务' : slug === 'zhibujianshe' ? '个入口' : '个子栏目' }}
+                  </p>
+                  <p v-else class="ny-right__desc">{{ category.description }}</p>
                 </div>
 
                 <a
@@ -311,7 +317,7 @@ const hostnameOf = (url: string) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>访问兰大官方栏目</span>
+                  <span>{{ category.sourceUrl === 'https://jwc.lzu.edu.cn/' ? '教务处官网' : '访问兰大官方栏目' }}</span>
                   <ExternalLink :size="14" aria-hidden="true" />
                 </a>
               </div>
@@ -391,30 +397,30 @@ const hostnameOf = (url: string) => {
               </ul>
             </div>
 
-            <!-- MODE 3: Directory grid for nav columns & service halls -->
+            <!-- Directory mode for navigation and service groups -->
             <div v-else class="ny-content">
-              <div class="ny-directory-grid">
-                <PortalLink
-                  v-for="entry in directoryEntries"
-                  :key="entry.id"
-                  class="ny-dir-card"
-                  :class="{ 'is-highlighted': highlightedSub && entry.title === highlightedSub }"
-                  :target-type="entry.targetType"
-                  :local-route="entry.localRoute"
-                  :source-url="entry.sourceUrl"
-                >
-                  <div class="ny-dir-card__top">
-                    <span class="ny-dir-card__badge">
-                      <FolderKanban :size="13" aria-hidden="true" />
-                      {{ entry.badge }}
+              <ul class="ny-directory-rows" :aria-label="category.name">
+                <li v-for="entry in directoryEntries" :key="entry.id">
+                  <PortalLink
+                    class="ny-dir-card ny-directory-row kushui-rose-link"
+                    :class="{ 'is-highlighted': highlightedSub === entry.title }"
+                    :target-type="entry.targetType"
+                    :local-route="entry.localRoute"
+                    :source-url="entry.sourceUrl"
+                  >
+                    <KushuiRose class="ny-directory-flower" />
+                    <span class="ny-directory-row__body">
+                      <span class="ny-dir-card__title">{{ entry.title }}</span>
+                      <span v-if="entry.description" class="ny-directory-row__note">{{ entry.description }}</span>
                     </span>
-                    <ArrowUpRight class="ny-dir-card__ext" :size="16" aria-hidden="true" />
-                  </div>
-                  <h2 class="ny-dir-card__title">{{ entry.title }}</h2>
-                  <p class="ny-dir-card__desc">{{ entry.description }}</p>
-                  <span class="ny-dir-card__host">{{ hostnameOf(entry.sourceUrl) }}</span>
-                </PortalLink>
-              </div>
+                    <span :class="entry.targetType === 'official' ? 'sr-only' : 'ny-directory-row__source'">
+                      {{ entryLabels[entry.targetType] }}
+                    </span>
+                    <span v-if="entry.targetType !== 'local'" class="sr-only">（新窗口打开）</span>
+                    <component :is="entry.targetType === 'local' ? ChevronRight : ArrowUpRight" :size="17" aria-hidden="true" />
+                  </PortalLink>
+                </li>
+              </ul>
             </div>
 
             <!-- Pagination bar mirroring SDU .pb_sys_common -->
@@ -1045,88 +1051,222 @@ const hostnameOf = (url: string) => {
   .ny-news-link:is(:hover, :focus-visible) .ny-news-arrow { transform: none; }
 }
 
-/* Mode 3: Directory grid */
-.ny-directory-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Shared list treatment for the selected navigation and service directories. */
+.ny-page--directory .ny-banner {
+  height: auto;
+  aspect-ratio: 16 / 5;
+  min-height: 0;
+  max-height: none;
+}
+.ny-page--directory .ny-banner__inner { display: none; }
+
+.ny-page--directory .ny-right__head {
+  border-bottom: 2px solid var(--brand-primary);
+  padding-bottom: 16px;
+}
+
+.ny-page--directory .ny-content { padding-top: 0; margin-top: 0; }
+
+.ny-page--directory .ny-official-btn {
+  padding: 8px 0 8px 10px;
+  background: transparent;
+  color: var(--brand-primary);
+}
+
+.ny-directory-rows { margin: 0; padding: 0; list-style: none; }
+
+.ny-directory-row {
+  position: relative;
+  display: flex;
+  min-height: 57px;
+  flex-direction: row;
+  align-items: center;
   gap: 16px;
+  padding: 12px 15px 12px 64px;
+  border: 0;
+  border-bottom: 1px solid #d8e4ec;
+  color: #173854;
+  background: linear-gradient(white, white) left center / 0% 100% no-repeat #f9fcfd;
+  transition: background-size 500ms var(--ease-out), color var(--dur-fast) ease;
 }
 
-.ny-dir-card {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 22px;
-  background: var(--surface-paper);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--brand-primary);
-  transition:
-    background-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) ease;
+.ny-directory-row__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ny-directory-row__source,
+.ny-directory-row__note { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.ny-directory-row__source { flex: none; }
+.ny-directory-row__note { display: block; margin-top: 3px; }
+
+.ny-directory-row .ny-dir-card__title {
+  margin: 0;
+  font: 500 clamp(16px, 1.2vw, 19px)/1.55 var(--font-sans);
 }
 
-.ny-dir-card.is-highlighted {
-  border-color: var(--brand-gold);
-  border-left-color: var(--brand-gold);
-  background: var(--brand-gold-tint);
+.ny-directory-row svg {
+  flex: none;
+  color: #235889;
 }
 
-.ny-dir-card:hover {
-  background: var(--surface-white);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-3px);
+.ny-directory-row:is(:hover, :focus-visible, .is-highlighted) {
+  color: var(--brand-primary);
+  background-size: 100% 100%;
+  box-shadow: inset 3px 0 var(--brand-primary);
+  transform: none;
 }
 
-.ny-dir-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
+.ny-directory-row:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -2px; }
+
+@media (max-width: 640px) {
+  .ny-page--directory .ny-right__title-row { align-items: center; gap: 4px 12px; }
+  .ny-page--directory .ny-official-btn { font-size: 12px; min-height: 44px; }
+  .ny-directory-row { min-height: 49px; gap: 9px; padding: 10px 8px 10px 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-directory-row { transition: none; }
+}
+
+.ny-subnav__contents { display: contents; }
+
+.ny-page--directory .ny-subnav { background: white; }
+.ny-page--directory .ny-subnav__switch-links a {
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
   color: var(--brand-primary);
 }
+.ny-page--directory .ny-subnav__switch-links a:is(:hover, :focus-visible) { text-decoration: underline; }
 
-.ny-dir-card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
+@media (min-width: 1025px) {
+  .ny-page--directory .ny-layout { position: relative; gap: 6%; }
+  .ny-page--directory .ny-left {
+    flex-basis: 20%;
+    min-width: 180px;
+    margin-top: 0;
+  }
+
+  /* Anchor the heading to the photo edge; only the menu occupies the sidebar below. */
+  .ny-page--directory .ny-sidebar-head {
+    --directory-rule-width: clamp(88px, 8.4vw, 132px);
+    position: absolute;
+    inset: auto 0 100%;
+    min-height: 0;
+    padding: 0 0 14px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    text-shadow: 0 1px 3px #152c3a;
+  }
+  .ny-page--directory .ny-sidebar-head::before,
+  .ny-page--directory .ny-sidebar-head::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .ny-page--directory .ny-sidebar-head::before {
+    left: 0;
+    bottom: 5px;
+    width: var(--directory-rule-width);
+    height: 2px;
+    background: linear-gradient(90deg, #e3f2ff, #aacde4 54%, transparent);
+  }
+
+  .ny-page--directory .ny-sidebar-head::after {
+    left: calc(var(--directory-rule-width) - 24px);
+    bottom: 1px;
+    width: 53px;
+    height: 11px;
+    background:
+      radial-gradient(circle at 3px 6px, #c1e0f2 1px, transparent 2px),
+      radial-gradient(circle at 12px 5px, #d9eefa 1.6px, transparent 2.6px),
+      radial-gradient(circle at 22px 8px, #aecfe6 1px, transparent 1.8px),
+      radial-gradient(circle at 28px 2.5px, #b3d5ec 1.2px, transparent 2.3px),
+      radial-gradient(circle at 39px 5px, #c5e2f2 0.7px, transparent 1.9px),
+      radial-gradient(circle at 48px 3px, #9dbed5 0.5px, transparent 1.4px);
+    filter: blur(.3px);
+  }
+
+  .ny-page--directory .ny-sidebar-head__en {
+    color: #f7f4ea;
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  .ny-page--directory .ny-subnav {
+    padding-top: 0;
+    background: white;
+    border: 0;
+  }
+  .ny-page--directory .ny-subnav__item.is-active .ny-subnav__link,
+  .ny-page--directory .ny-subnav__link:hover {
+    box-shadow: none;
+  }
+  .ny-page--directory .ny-breadcrumb {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: 0;
+    color: white;
+    text-shadow: 0 1px 3px #152c3a;
+  }
+  .ny-page--directory .ny-breadcrumb__home,
+  .ny-page--directory .ny-breadcrumb strong { color: inherit; }
+  .ny-page--directory .ny-breadcrumb__home:hover { text-decoration: underline; }
+  .ny-page--directory .ny-right__title-row { margin-top: 0; }
 }
 
-.ny-dir-card__ext {
-  opacity: 0.5;
-  transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease;
+@media (max-width: 1024px) {
+  .ny-page--directory .ny-left { margin-top: 0; }
+  .ny-page--directory .ny-sidebar-head {
+    position: relative;
+    min-height: 47px;
+    padding: 0 14px;
+    color: var(--brand-primary-deep);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border-line);
+    box-shadow: none;
+  }
+  .ny-page--directory .ny-sidebar-head__en { display: none; }
+  .ny-page--directory .ny-sidebar-head__title { margin: 0; font-size: 17px; }
+  .ny-page--directory .ny-sidebar-head__toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-end;
+    padding-inline: 14px;
+    color: inherit;
+    background: transparent;
+  }
+  .ny-page--directory .ny-sidebar-head__toggle:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: -2px;
+  }
+
+  .ny-page--directory .ny-subnav {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    padding: 0;
+    border: none;
+    transition: grid-template-rows 400ms ease, visibility 0s 400ms;
+  }
+  .ny-page--directory .ny-subnav.is-open {
+    display: grid;
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .ny-page--directory .ny-subnav__contents {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 
-.ny-dir-card:hover .ny-dir-card__ext {
-  opacity: 1;
-  transform: translate(2px, -2px);
-}
-
-.ny-dir-card__title {
-  margin-top: 10px;
-  font-family: var(--font-serif);
-  font-size: 17.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.ny-dir-card:hover .ny-dir-card__title {
-  color: var(--brand-primary);
-}
-
-.ny-dir-card__desc {
-  margin-top: 8px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  flex: 1 1 auto;
-}
-
-.ny-dir-card__host {
-  margin-top: 12px;
-  font-family: var(--font-numeric);
-  font-size: 12px;
-  color: var(--text-muted);
+@media (prefers-reduced-motion: reduce) {
+  .ny-page--directory .ny-subnav { transition: none; }
 }
 
 /* Pagination mirroring SDU .pb_sys_common */
@@ -1266,9 +1406,6 @@ const hostnameOf = (url: string) => {
     padding-top: 4px;
   }
 
-  .ny-directory-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
