@@ -1,0 +1,615 @@
+{
+  "initial": [
+    {
+      "name": "学生服务",
+      "selected": true,
+      "clip": "inset(0% 0px 0px)",
+      "hiddenPct": 0,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 750,
+      "tabWidth": 150,
+      "tabX": 120,
+      "tabY": 738.75,
+      "tabColor": "rgb(21, 75, 106)",
+      "plinthColor": "rgb(21, 75, 106)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "教师服务",
+      "selected": false,
+      "clip": "inset(100% 0px 0px)",
+      "hiddenPct": 100,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 150,
+      "tabWidth": 150,
+      "tabX": 870,
+      "tabY": 738.75,
+      "tabColor": "rgb(208, 172, 114)",
+      "plinthColor": "rgb(208, 172, 114)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "教务服务",
+      "selected": false,
+      "clip": "inset(100% 0px 0px)",
+      "hiddenPct": 100,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 150,
+      "tabWidth": 150,
+      "tabX": 1020,
+      "tabY": 738.75,
+      "tabColor": "rgb(50, 109, 104)",
+      "plinthColor": "rgb(50, 109, 104)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "社会服务",
+      "selected": false,
+      "clip": "inset(100% 0px 0px)",
+      "hiddenPct": 100,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 150,
+      "tabWidth": 150,
+      "tabX": 1170,
+      "tabY": 738.75,
+      "tabColor": "rgb(165, 92, 70)",
+      "plinthColor": "rgb(165, 92, 70)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    }
+  ],
+  "groups": [
+    {
+      "name": "学生服务",
+      "selected": true,
+      "clip": "inset(0% 0px 0px)",
+      "hiddenPct": 0,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 750,
+      "tabWidth": 150,
+      "tabX": 120,
+      "tabY": 738.75,
+      "tabColor": "rgb(21, 75, 106)",
+      "plinthColor": "rgb(21, 75, 106)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "教师服务",
+      "selected": true,
+      "clip": "inset(0% 0px 0px)",
+      "hiddenPct": 0,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 750,
+      "tabWidth": 150,
+      "tabX": 270,
+      "tabY": 738.75,
+      "tabColor": "rgb(208, 172, 114)",
+      "plinthColor": "rgb(208, 172, 114)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "教务服务",
+      "selected": true,
+      "clip": "inset(0% 0px 0px)",
+      "hiddenPct": 0,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 750,
+      "tabWidth": 150,
+      "tabX": 420,
+      "tabY": 738.75,
+      "tabColor": "rgb(50, 109, 104)",
+      "plinthColor": "rgb(50, 109, 104)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    },
+    {
+      "name": "社会服务",
+      "selected": true,
+      "clip": "inset(0% 0px 0px)",
+      "hiddenPct": 0,
+      "opacity": "1",
+      "lockToTabPx": 1,
+      "containerBottomToTabPx": 1,
+      "width": 750,
+      "tabWidth": 150,
+      "tabX": 570,
+      "tabY": 738.75,
+      "tabColor": "rgb(165, 92, 70)",
+      "plinthColor": "rgb(165, 92, 70)",
+      "plinth": "M0 93H180V98H0Z",
+      "crownDuration": "0.5s",
+      "panelDuration": "0.5s, 0.5s",
+      "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "panelEase": "cubic-bezier(0.22, 1, 0.36, 1), ease"
+    }
+  ],
+  "sampledFrames": 60,
+  "transitionSample": [
+    {
+      "t": 7,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(0% 0px 0px)",
+          "opacity": "1",
+          "width": 750
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 63,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(43.7866% 0px 0px)",
+          "opacity": "1",
+          "width": 487.27
+        },
+        {
+          "gap": 1,
+          "clip": "inset(56.2134% 0px 0px)",
+          "opacity": "1",
+          "width": 412.72
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 118,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(71.7365% 0px 0px)",
+          "opacity": "1",
+          "width": 319.58
+        },
+        {
+          "gap": 1,
+          "clip": "inset(28.2635% 0px 0px)",
+          "opacity": "1",
+          "width": 580.41
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 196,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(90.247% 0px 0px)",
+          "opacity": "1",
+          "width": 208.52
+        },
+        {
+          "gap": 1,
+          "clip": "inset(9.75299% 0px 0px)",
+          "opacity": "1",
+          "width": 691.47
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 252,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(95.7861% 0px 0px)",
+          "opacity": "1",
+          "width": 175.28
+        },
+        {
+          "gap": 1,
+          "clip": "inset(4.2139% 0px 0px)",
+          "opacity": "1",
+          "width": 724.7
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 307,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(98.3655% 0px 0px)",
+          "opacity": "1",
+          "width": 159.8
+        },
+        {
+          "gap": 1,
+          "clip": "inset(1.63447% 0px 0px)",
+          "opacity": "1",
+          "width": 740.19
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 363,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(99.4904% 0px 0px)",
+          "opacity": "1",
+          "width": 153.05
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0.509557% 0px 0px)",
+          "opacity": "1",
+          "width": 746.94
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 418,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(99.8994% 0px 0px)",
+          "opacity": "1",
+          "width": 150.59
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0.100646% 0px 0px)",
+          "opacity": "1",
+          "width": 749.39
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 474,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(99.9954% 0px 0px)",
+          "opacity": "1",
+          "width": 150.02
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0.0045654% 0px 0px)",
+          "opacity": "1",
+          "width": 749.97
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 529,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0% 0px 0px)",
+          "opacity": "1",
+          "width": 750
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 585,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0% 0px 0px)",
+          "opacity": "1",
+          "width": 750
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    },
+    {
+      "t": 641,
+      "items": [
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(0% 0px 0px)",
+          "opacity": "1",
+          "width": 750
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        },
+        {
+          "gap": 1,
+          "clip": "inset(100% 0px 0px)",
+          "opacity": "1",
+          "width": 150
+        }
+      ]
+    }
+  ],
+  "rapidReversalCount": 3,
+  "rapidSampleCount": 63,
+  "rapidReversal": [
+    0,
+    100,
+    100,
+    100
+  ],
+  "reducedMotion": [
+    {
+      "clip": "inset(100% 0px 0px)",
+      "duration": "1e-05s"
+    },
+    {
+      "clip": "inset(0% 0px 0px)",
+      "duration": "1e-05s"
+    },
+    {
+      "clip": "inset(100% 0px 0px)",
+      "duration": "1e-05s"
+    },
+    {
+      "clip": "inset(100% 0px 0px)",
+      "duration": "1e-05s"
+    }
+  ],
+  "mobileCounts": [
+    10,
+    9,
+    9,
+    4
+  ],
+  "mobileCrownVisible": false,
+  "record": {
+    "file": "jishitang-transition.gif",
+    "source": "Chrome DevTools screencast，实页鼠标悬停，学生 → 教师 → 学生；仅裁取服务条及其上方照片。",
+    "viewport": [
+      1440,
+      900
+    ],
+    "clip": {
+      "x": 104,
+      "y": 613,
+      "width": 1232,
+      "height": 287
+    },
+    "sourceFrames": 59,
+    "gifFrames": 58,
+    "durationMs": 2790,
+    "loop": true
+  },
+  "errors": [],
+  "seamPixels": [
+    {
+      "group": "学生服务",
+      "rgb": [
+        21,
+        75,
+        106
+      ],
+      "rows": 5,
+      "width": 146,
+      "matchingPixels": 730
+    },
+    {
+      "group": "教师服务",
+      "rgb": [
+        208,
+        172,
+        114
+      ],
+      "rows": 5,
+      "width": 146,
+      "matchingPixels": 730
+    },
+    {
+      "group": "教务服务",
+      "rgb": [
+        50,
+        109,
+        104
+      ],
+      "rows": 5,
+      "width": 146,
+      "matchingPixels": 730
+    },
+    {
+      "group": "社会服务",
+      "rgb": [
+        165,
+        92,
+        70
+      ],
+      "rows": 5,
+      "width": 146,
+      "matchingPixels": 730
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { Search, X, ExternalLink, ArrowRight } from 'lucide-vue-next';
 import PortalLink from '@/components/common/PortalLink.vue';
 import { usePortalSearch } from '@/composables/usePortalSearch';
 
+const route = useRoute();
 const props = defineProps<{
   open: boolean;
 }>();
@@ -12,37 +14,56 @@ const emit = defineEmits<{
   (e: 'close'): void;
 }>();
 
+const dialog = ref<HTMLDialogElement | null>(null);
 const inputRef = ref<HTMLInputElement | null>(null);
 const { query, results, hotKeywords, totalIndexed } = usePortalSearch();
 
 watch(
   () => props.open,
-  async (val) => {
-    if (val) {
-      await nextTick();
+  (open) => {
+    if (open) {
+      dialog.value?.showModal();
       inputRef.value?.focus();
+    } else {
+      dialog.value?.close();
     }
-  }
+  },
+  { flush: 'post' }
 );
 
-const onKeydown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape' && props.open) {
-    emit('close');
-  }
-};
+function focusResult() {
+  dialog.value?.querySelector<HTMLElement>('.search-dialog-box__result-link')?.focus();
+}
 
-onMounted(() => window.addEventListener('keydown', onKeydown));
-onUnmounted(() => window.removeEventListener('keydown', onKeydown));
+function cycleTab(event: KeyboardEvent) {
+  const controls = dialog.value?.querySelectorAll<HTMLElement>('button, input, a[href]');
+  if (!controls?.length) return;
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function closeFromInput(event: KeyboardEvent) {
+  if (event.isComposing) return;
+  event.preventDefault();
+  emit('close');
+}
 </script>
 
 <template>
-  <div
+  <dialog
+    ref="dialog"
     class="search-dialog-box"
-    :class="{ 'is-open': open }"
-    role="dialog"
-    aria-modal="true"
+    :class="{ 'is-open': open, 'search-dialog-box--home': route.name === 'home' }"
+    @keydown.tab="cycleTab"
+    @cancel.prevent="emit('close')"
     aria-label="站内检索"
-    :aria-hidden="!open"
   >
     <div class="search-dialog-box__backdrop" @click="emit('close')" />
 
@@ -57,12 +78,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 
     <div class="search-dialog-box__content">
       <div class="search-dialog-box__inner">
-        <p class="search-dialog-box__eyebrow">本地站内检索 · 已索引 {{ totalIndexed }} 条真实兰大教务条目</p>
-        <form class="search-dialog-box__form" @submit.prevent>
+        <h2 v-if="route.name === 'home'" class="search-dialog-box__title">站内检索</h2>
+        <p v-else class="search-dialog-box__eyebrow">本地站内检索 · 已索引 {{ totalIndexed }} 条真实兰大教务条目</p>
+        <form class="search-dialog-box__form" @submit.prevent="focusResult" role="search">
           <input
             ref="inputRef"
             v-model="query"
             type="search"
+            aria-label="站内检索关键词"
+            @keydown.esc="closeFromInput"
             class="search-dialog-box__input"
             placeholder="请输入关键词检索通知、新闻、办事服务或业务系统..."
             autocomplete="off"
@@ -87,7 +111,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         </div>
 
         <div v-if="query.trim()" class="search-dialog-box__results">
-          <p class="search-dialog-box__count">
+          <p class="search-dialog-box__count" role="status">
             共找到 <strong>{{ results.length }}</strong> 条匹配结果
           </p>
           <ul v-if="results.length > 0" class="search-dialog-box__list">
@@ -112,7 +136,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
@@ -120,12 +144,23 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity .3s ease, visibility .3s, display .3s allow-discrete, overlay .3s allow-discrete;
 }
+.search-dialog-box::backdrop { background: transparent; }
+:global(html:has(.search-dialog-box[open])) { overflow: hidden; }
 
 .search-dialog-box.is-open {
+  transition-property: opacity, display, overlay;
   opacity: 1;
   visibility: visible;
 }
@@ -136,11 +171,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
   height: 0;
   background: rgba(5, 22, 44, 0.86);
   backdrop-filter: blur(8px);
-  transition: height 0.6s var(--ease-curtain);
+  transition: height .3s var(--ease-curtain);
 }
 
 .search-dialog-box.is-open .search-dialog-box__backdrop {
-  height: 100vh;
+  height: 100%;
+  transition-duration: .8s;
 }
 
 .search-dialog-box__close {
@@ -167,11 +203,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 .search-dialog-box__content {
   position: relative;
   z-index: 2;
-  height: 100%;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 76px 24px;
   pointer-events: none;
 }
 
@@ -184,6 +220,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 
 .search-dialog-box.is-open .search-dialog-box__inner {
   transform: translateY(0);
+}
+
+@starting-style {
+  .search-dialog-box.is-open { opacity: 0; }
+  .search-dialog-box.is-open .search-dialog-box__backdrop { height: 0; }
+  .search-dialog-box.is-open .search-dialog-box__inner { transform: translateY(32px); }
 }
 
 .search-dialog-box__eyebrow {
@@ -203,6 +245,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 
 .search-dialog-box__input {
   flex: 1 1 auto;
+  min-width: 0;
   height: 62px;
   padding: 0 22px;
   font-size: 17px;
@@ -329,4 +372,25 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
     font-size: 14px;
   }
 }
+.search-dialog-box--home .search-dialog-box__inner {
+  width: min(760px, 100%);
+  padding: clamp(20px, 3.5vw, 52px);
+  background: #fbf8f0;
+  border-top: 4px solid #b69354;
+  box-shadow: 0 20px 60px rgba(5,30,44,.24);
+}
+.search-dialog-box__title {
+  margin-bottom: .75em;
+  font: 600 clamp(26px, 3vw, 40px)/1.25 var(--font-serif);
+  color: #123e57;
+}
+.search-dialog-box--home .search-dialog-box__form {
+  border: 1px solid #b3c2c6;
+  border-radius: 0;
+  box-shadow: none;
+}
+.search-dialog-box--home .search-dialog-box__hots { color: #3e555e; }
+.search-dialog-box--home .search-dialog-box__hot-tag { border-color: #c8cbc3; }
+.search-dialog-box--home .search-dialog-box__hot-tag:hover { background: #ebe7d9; }
+.search-dialog-box--home .search-dialog-box__results { padding-inline: 0; background: transparent; }
 </style>

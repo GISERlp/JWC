@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
-import { Autoplay, Navigation, Pagination, A11y } from 'swiper/modules';
+import { Autoplay, A11y } from 'swiper/modules';
 import type { Swiper as SwiperInstance } from 'swiper/types';
 import 'swiper/css';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-vue-next';
@@ -10,18 +10,29 @@ import bannersData from '@/data/banners.json';
 import type { BannerSlide } from '@/types/portal';
 
 const banners = bannersData as BannerSlide[];
-const modules = [Autoplay, Navigation, Pagination, A11y];
+const modules = [Autoplay, A11y];
 
-const swiperInstance = ref<SwiperInstance | null>(null);
+const swiperInstance = shallowRef<SwiperInstance | null>(null);
 const activeIndex = ref(0);
 const isPaused = ref(false);
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function respectMotion() {
+  if (motion.matches) {
+    swiperInstance.value?.autoplay.stop();
+    isPaused.value = true;
+  }
+}
+
+function movePage(event: KeyboardEvent, index: number, step: number) {
+  const next = (index + step + banners.length) % banners.length;
+  goToSlide(next);
+  const list = (event.currentTarget as HTMLElement).parentElement;
+  list?.querySelectorAll('button')[next]?.focus();
+}
 
 const onSwiper = (swiper: SwiperInstance) => {
   swiperInstance.value = swiper;
-  if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    swiper.autoplay?.stop();
-    isPaused.value = true;
-  }
+  respectMotion();
 };
 
 const onSlideChange = (swiper: SwiperInstance) => {
@@ -51,16 +62,14 @@ const toggleAutoplay = () => {
   }
 };
 
-onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    isPaused.value = true;
-  }
-});
+onMounted(() => motion.addEventListener('change', respectMotion));
+onUnmounted(() => motion.removeEventListener('change', respectMotion));
 </script>
 
 <template>
   <section
     class="hero-banner"
+    :class="{ 'is-paused': isPaused }"
     role="region"
     aria-roledescription="carousel"
     aria-label="兰州大学教务处主题横幅轮播"
@@ -68,13 +77,13 @@ onMounted(() => {
     <Swiper
       :modules="modules"
       :loop="true"
-      :speed="500"
+      :speed="motion.matches ? 0 : 500"
       :autoplay="{ delay: 6000, disableOnInteraction: false }"
       class="hero-banner__swiper"
       @swiper="onSwiper"
       @slide-change="onSlideChange"
     >
-      <SwiperSlide v-for="slide in banners" :key="slide.id" class="hero-banner__slide">
+      <SwiperSlide v-for="(slide, idx) in banners" :key="slide.id" class="hero-banner__slide" :inert="idx !== activeIndex">
         <div class="hero-banner__media">
           <img
             :src="slide.image"
@@ -86,20 +95,20 @@ onMounted(() => {
         </div>
 
         <div class="hero-banner__caption-wrap pagecontainer">
-          <div class="hero-banner__caption">
-            <span class="hero-banner__badge">兰州大学 · 本科教育教学</span>
-            <h1 class="hero-banner__title">{{ slide.title }}</h1>
-            <p class="hero-banner__subtitle">{{ slide.subtitle }}</p>
+          <h1 class="hero-banner__title">
             <PortalLink
               class="hero-banner__cta"
               :target-type="slide.targetType"
               :local-route="slide.localRoute"
               :source-url="slide.sourceUrl"
+              :aria-label="slide.title + '，了解详情'"
             >
-              <span>了解详情</span>
-              <ChevronRight :size="16" />
+              <span>
+                <span v-for="(part, n) in slide.title.split(' · ')" :key="n" :class="{ 'hero-banner__motto': n > 0 }">{{ n ? ' · ' : '' }}{{ part }}</span>
+              </span>
+              <ChevronRight :size="16" aria-hidden="true" />
             </PortalLink>
-          </div>
+          </h1>
         </div>
       </SwiperSlide>
     </Swiper>
@@ -134,6 +143,9 @@ onMounted(() => {
           role="tab"
           :aria-selected="activeIndex === idx"
           :aria-label="`切换到第 ${idx + 1} 张：${slide.title}`"
+          :tabindex="activeIndex === idx ? 0 : -1"
+          @keydown.left.prevent="movePage($event, idx, -1)"
+          @keydown.right.prevent="movePage($event, idx, 1)"
           @click="goToSlide(idx)"
         >
           <svg
@@ -174,8 +186,7 @@ onMounted(() => {
   position: relative;
   width: 100%;
   height: 100vh;
-  min-height: 680px;
-  max-height: 1080px;
+  height: 100svh;
   overflow: hidden;
   background: var(--brand-primary-deep);
 }
@@ -203,71 +214,53 @@ onMounted(() => {
 /* SDU verified Ken Burns 6s linear zoom on active slide (in.css:57-61) */
 .hero-banner :deep(.swiper-slide-active) .hero-banner__img,
 .hero-banner :deep(.swiper-slide-duplicate-active) .hero-banner__img {
-  transform: scale(1.05);
-  transition: transform 6s linear;
+  animation: banner-zoom 6s linear both;
+}
+@keyframes banner-zoom {
+  to { transform: scale(1.05); }
+}
+.hero-banner.is-paused .hero-banner__img {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner :deep(.swiper-slide-active) .hero-banner__img {
+    animation: none;
+  }
 }
 
 .hero-banner__gradient {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(4, 22, 46, 0.56) 0%, rgba(4, 22, 46, 0.08) 32%, rgba(4, 22, 46, 0.14) 60%, rgba(4, 22, 46, 0.72) 100%),
-    linear-gradient(to right, rgba(4, 22, 46, 0.58) 0%, rgba(4, 22, 46, 0.18) 46%, rgba(4, 22, 46, 0) 75%);
+  background: linear-gradient(0deg, rgba(7, 28, 38, .32), transparent 34%);
   pointer-events: none;
 }
 
 .hero-banner__caption-wrap {
   position: absolute;
-  inset: 0;
+  inset: auto 0 calc(var(--service-height) + 16px);
   display: flex;
-  align-items: center;
-  padding-bottom: calc(2.45 * var(--u));
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-left: calc(12.5% + 12px);
   pointer-events: none;
 }
 
-.hero-banner__caption {
-  max-width: 680px;
-  color: var(--text-inverse);
-  pointer-events: auto;
-}
-
-.hero-banner__badge {
-  display: inline-block;
-  padding: 4px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: var(--brand-gold-soft);
-  background: rgba(0, 34, 72, 0.62);
-  border-left: 3px solid var(--brand-gold);
-}
-
 .hero-banner__title {
-  font-family: var(--font-serif);
-  font-size: clamp(28px, calc(0.46 * var(--u)), 48px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.04em;
-  text-shadow: 0 3px 16px rgba(0, 12, 30, 0.52);
-}
-
-.hero-banner__subtitle {
-  margin-top: 12px;
-  font-size: clamp(14px, calc(0.18 * var(--u)), 18px);
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 2px 8px rgba(0, 12, 30, 0.45);
+  max-width: 65%;
+  font: 500 clamp(17px, 1.35vw, 25px)/1.35 var(--font-serif);
+  letter-spacing: .06em;
 }
 
 .hero-banner__cta {
-  margin-top: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 22px;
-  font-size: 14px;
-  color: var(--text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  background: rgba(0, 53, 107, 0.48);
+  gap: .75em;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-left: 3px solid #e1be7e;
+  color: white;
+  background: rgba(7, 35, 49, .78);
+  pointer-events: auto;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
@@ -311,13 +304,13 @@ onMounted(() => {
 
 .hero-banner:hover .hero-banner__arrow--prev,
 .hero-banner:focus-within .hero-banner__arrow--prev {
-  left: 2.2%;
+  left: max(14px, 2vw);
   opacity: 1;
 }
 
 .hero-banner:hover .hero-banner__arrow--next,
 .hero-banner:focus-within .hero-banner__arrow--next {
-  right: 2.2%;
+  right: max(14px, 2vw);
   opacity: 1;
 }
 
@@ -328,14 +321,17 @@ onMounted(() => {
 
 .hero-banner__controls {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(2.38 * var(--u));
+  right: max(3%, calc((100% - var(--container-home)) / 2));
+  bottom: calc(var(--service-height) + 16px);
   z-index: 9;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  gap: 10px;
+  padding: 2px 10px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.44);
+  background: rgba(7,35,49,.75);
+  border-radius: 28px;
 }
 
 .hero-banner__dots {
@@ -387,59 +383,36 @@ onMounted(() => {
 
 @media (max-width: 1024px) {
   .hero-banner {
-    height: 480px;
-    min-height: 0;
-    margin-top: var(--header-height);
+    height: clamp(220px, 54vw, 480px);
   }
 
   .hero-banner__caption-wrap {
-    padding-bottom: 48px;
-    padding-inline: 58px;
-  }
-
-  .hero-banner__controls {
-    bottom: 18px;
-  }
-
-  .hero-banner__arrow {
-    opacity: 0.85;
-  }
-
-  .hero-banner__arrow--prev {
-    left: 14px;
-  }
-
-  .hero-banner__arrow--next {
-    right: 14px;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-banner {
-    height: 380px;
-    min-height: 0;
-  }
-
-  .hero-banner__caption-wrap {
-    padding-inline: 0;
+    bottom: 10px;
+    padding: 0;
   }
 
   .hero-banner__title {
-    font-size: 22px;
+    max-width: calc(100% - 190px);
+    font-size: clamp(16px, 2.8vw, 20px);
   }
 
-  .hero-banner__subtitle {
-    font-size: 13px;
+  .hero-banner__controls {
+    right: 4%;
+    bottom: 10px;
+    gap: 0;
+    padding: 0;
   }
 
-  .hero-banner__cta {
-    margin-top: 14px;
-    padding: 7px 14px;
-    font-size: 13px;
-  }
+  .hero-banner__dots { gap: 0; }
+  .hero-banner__dot, .hero-banner__pause { width: 44px; height: 44px; }
+  .hero-banner__arrow { opacity: .85; }
+  .hero-banner__arrow--prev { left: 14px; }
+  .hero-banner__arrow--next { right: 14px; }
+}
 
-  .hero-banner__arrow {
-    display: none;
-  }
+@media (max-width: 640px) {
+  .hero-banner__title { font-size: 15px; letter-spacing: .01em; }
+  .hero-banner__cta { padding: 4px 8px; gap: 2px; }
+  .hero-banner__motto, .hero-banner__arrow { display: none; }
 }
 </style>
