@@ -54,6 +54,8 @@ const tiles = impressionsData as ImpressionTile[];
           </div>
         </PortalLink>
       </div>
+
+      <div class="impressions-rule" aria-hidden="true" />
     </div>
   </section>
 </template>
@@ -61,7 +63,18 @@ const tiles = impressionsData as ImpressionTile[];
 <style scoped>
 .impressions-section {
   background: var(--surface-white);
-  padding: calc(0.64 * var(--u)) 0 calc(0.76 * var(--u));
+  padding: calc(0.64 * var(--u)) 0 calc(0.36 * var(--u));
+}
+
+/* 敦煌卷草宝相花章节过渡纹：与专题栏目底部遥相呼应，正中衔接下方左对齐的业务系统矩阵 */
+.impressions-rule {
+  width: min(46%, 600px);
+  aspect-ratio: 1105 / 167;
+  margin: calc(0.42 * var(--u)) auto 0;
+  background: url('/assets/decorative/dunhuang/rules/sheet2-row2.webp') no-repeat center / contain;
+  opacity: 0.86;
+  filter: saturate(0.86);
+  pointer-events: none;
 }
 
 /* 敦煌插画：兰大印象标题两侧的飞天与九色鹿 */
@@ -225,7 +238,12 @@ const tiles = impressionsData as ImpressionTile[];
 
 @media (max-width: 1024px) {
   .impressions-section {
-    padding: 48px 0;
+    padding: 48px 0 32px;
+  }
+
+  .impressions-rule {
+    width: min(86%, 460px);
+    margin-top: 28px;
   }
 
   .impressions-collage {
