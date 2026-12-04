@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   ExternalLink,
   FileText,
-  Newspaper,
   FolderKanban,
   Home
 } from 'lucide-vue-next';
@@ -16,7 +15,7 @@ import categoriesData from '@/data/categories.json';
 import navigationData from '@/data/navigation.json';
 import servicesData from '@/data/services.json';
 import noticesData from '@/data/notices.json';
-import newsData from '@/data/news.json';
+import { newsItems, newsSourceLabel, verifiedNewsDate } from '@/data/teaching-news';
 import specialColumnsData from '@/data/special-columns.json';
 import teachingStyleData from '@/data/teaching-style.json';
 import type {
@@ -33,7 +32,6 @@ const categories = categoriesData as CategoryDefinition[];
 const navItems = navigationData as NavItem[];
 const serviceGroups = servicesData as ServiceGroup[];
 const notices = noticesData as ArticleRecord[];
-const newsItems = (newsData as { items: ArticleRecord[] }).items;
 const specialColumns = specialColumnsData as ShowcaseCard[];
 const teachingStyles = teachingStyleData as ShowcaseCard[];
 
@@ -223,7 +221,7 @@ const hostnameOf = (url: string) => {
 </script>
 
 <template>
-  <div class="ny-page">
+  <div class="ny-page" :class="{ 'ny-page--news': category?.viewMode === 'news' }">
     <!-- Top inner banner mirroring SDU .nybanner -->
     <section class="ny-banner" aria-label="栏目顶图">
       <img :src="bannerImage" alt="" class="ny-banner__img" aria-hidden="true" />
@@ -326,6 +324,7 @@ const hostnameOf = (url: string) => {
                   type="button"
                   class="ny-filter-chip"
                   :class="{ 'is-active': selectedTag === tag }"
+                  :aria-pressed="selectedTag === tag"
                   @click="setTag(tag)"
                 >
                   {{ tag }}
@@ -365,30 +364,28 @@ const hostnameOf = (url: string) => {
               </ul>
             </div>
 
-            <!-- MODE 2: News list mirroring SDU .nynews thumbnail + text rows -->
             <div v-else-if="category.viewMode === 'news'" class="ny-content">
+              <p class="ny-news-count" aria-live="polite">
+                共 {{ filteredArticles.length }} 条新闻<span v-if="totalPages > 1"> · 第 {{ currentPage }} 页</span>
+              </p>
               <ul class="ny-news-list">
                 <li v-for="item in pagedArticles" :key="item.id" class="ny-news-row">
-                  <RouterLink :to="item.localRoute" class="ny-news-link" :title="item.title">
-                    <div class="ny-news-thumb">
-                      <img v-if="item.image" :src="item.image" :alt="item.title" loading="lazy" />
-                      <div v-else class="ny-news-thumb__placeholder" aria-hidden="true">
-                        <Newspaper :size="26" :stroke-width="1.5" />
-                        <span>{{ item.subCategoryTag }}</span>
-                      </div>
+                  <RouterLink :to="item.localRoute" class="ny-news-link">
+                    <div v-if="item.image" class="ny-news-thumb">
+                      <img :src="item.image" alt="" loading="lazy" />
                     </div>
                     <div class="ny-news-body">
                       <div class="ny-news-meta">
                         <span class="ny-news-tag">{{ item.subCategoryTag }}</span>
-                        <span class="ny-news-date">发布日期未核实 · 基线 {{ item.capturedAt }}</span>
-                        <span v-if="item.titleTruncated" class="ny-pill-warn">原首页节略标题</span>
+                        <time v-if="verifiedNewsDate(item)" :datetime="item.publishedAt ?? undefined">
+                          {{ item.publishedAt }}
+                        </time>
                       </div>
                       <h2 class="ny-news-title">{{ item.displayTitle }}</h2>
-                      <p class="ny-news-hint">
-                        来源域名：{{ hostnameOf(item.sourceUrl) }} · 点击进入详情导览卡片并可跳转官方原文
-                      </p>
+                      <p v-if="item.summary" class="ny-news-summary">{{ item.summary }}</p>
+                      <p class="ny-news-source">{{ newsSourceLabel(item.sourceUrl) }}</p>
                     </div>
-                    <ArrowUpRight class="ny-news-arrow" :size="18" aria-hidden="true" />
+                    <ChevronRight class="ny-news-arrow" :size="20" aria-hidden="true" />
                   </RouterLink>
                 </li>
               </ul>
@@ -426,7 +423,7 @@ const hostnameOf = (url: string) => {
               class="ny-pagination"
               aria-label="分页导航"
             >
-              <span class="ny-pagination__info">
+              <span v-if="category.viewMode !== 'news'" class="ny-pagination__info">
                 共 {{ filteredArticles.length }} 条 · 第 {{ currentPage }} / {{ totalPages }} 页
               </span>
               <div class="ny-pagination__controls">
@@ -940,33 +937,48 @@ const hostnameOf = (url: string) => {
   transform: translateX(3px);
 }
 
-/* Mode 2: SDU .nynews thumbnail rows */
-.ny-news-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* Teaching news */
+.ny-page--news .ny-banner__scrim {
+  background: rgb(7 36 71 / 64%);
+}
+
+.ny-page--news .ny-sidebar-head {
+  background: var(--brand-primary);
+}
+
+.ny-page--news .ny-right__head {
+  border-bottom: 1px solid var(--border-line);
+}
+
+.ny-news-count {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 .ny-news-link {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 16px;
+  gap: clamp(13px, 2vw, 26px);
+  min-height: 115px;
+  padding: 17px 10px 17px 0;
   background: var(--surface-white);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 14px rgba(0, 26, 56, 0.04);
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
+  border-bottom: 1px solid var(--border-line);
+  transition: background-color var(--dur-fast) ease;
 }
 
-.ny-news-link:hover {
-  border-color: rgba(var(--brand-primary-rgb), 0.34);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-2px);
+.ny-news-link:is(:hover, :focus-visible) {
+  background: #f2f6fa;
+}
+
+.ny-news-link:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 
 .ny-news-thumb {
-  flex: 0 0 210px;
-  height: 132px;
+  flex: 0 0 clamp(145px, 15vw, 215px);
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--surface-paper);
 }
@@ -978,22 +990,8 @@ const hostnameOf = (url: string) => {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.ny-news-link:hover .ny-news-thumb img {
-  transform: scale(1.07);
-}
-
-.ny-news-thumb__placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(145deg, #eef3f8 0%, #f7f4f0 100%);
-  color: var(--brand-primary);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 12.5px;
-  opacity: 0.85;
+.ny-news-link:is(:hover, :focus-visible) .ny-news-thumb img {
+  transform: scale(1.05);
 }
 
 .ny-news-body {
@@ -1006,36 +1004,27 @@ const hostnameOf = (url: string) => {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-size: 12px;
 }
 
 .ny-news-tag {
-  padding: 2px 8px;
-  background: rgba(var(--brand-primary-rgb), 0.08);
   color: var(--brand-primary);
-  font-weight: 600;
-}
-
-.ny-news-date {
-  color: var(--text-muted);
+  font-weight: 650;
 }
 
 .ny-news-title {
-  margin-top: 10px;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--text-primary);
-  transition: color var(--dur-fast) ease;
+  margin-top: 4px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--brand-primary-deep);
+  overflow-wrap: anywhere;
 }
 
-.ny-news-link:hover .ny-news-title {
-  color: var(--brand-primary);
-}
-
-.ny-news-hint {
-  margin-top: 8px;
+.ny-news-source,
+.ny-news-summary {
+  margin-top: 6px;
   font-size: 13px;
   color: var(--text-secondary);
 }
@@ -1043,13 +1032,17 @@ const hostnameOf = (url: string) => {
 .ny-news-arrow {
   flex: 0 0 auto;
   color: var(--brand-primary);
-  opacity: 0.45;
-  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.ny-news-link:hover .ny-news-arrow {
-  opacity: 1;
-  transform: translate(2px, -2px);
+.ny-news-link:is(:hover, :focus-visible) .ny-news-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-news-link, .ny-news-thumb img, .ny-news-arrow { transition: none; }
+  .ny-news-link:is(:hover, :focus-visible) .ny-news-thumb img,
+  .ny-news-link:is(:hover, :focus-visible) .ny-news-arrow { transform: none; }
 }
 
 /* Mode 3: Directory grid */
@@ -1313,19 +1306,13 @@ const hostnameOf = (url: string) => {
   }
 
   .ny-news-link {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
+    min-height: 94px;
+    gap: 12px;
+    padding-right: 0;
   }
 
   .ny-news-thumb {
-    flex: none;
-    width: 100%;
-    height: 185px;
-  }
-
-  .ny-news-arrow {
-    display: none;
+    flex-basis: clamp(64px, 24vw, 125px);
   }
 }
 </style>

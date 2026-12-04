@@ -67,7 +67,7 @@ npm run test        # 执行 tests/portal.spec.ts 全量 6 组 Playwright E2E �
 | --- | --- |
 | `/` | 兰大教务门户 V1 完整首页（10 个功能视觉带） |
 | `/category/:slug` | 14 个本地可浏览栏目页（支持通知列表、新闻图文列表、目录导航网格、子标签筛选与客户端分页） |
-| `/article/:id` | 20 条已核实通知/新闻的本地导览详情页（不编造正文与日期，提供已核实官方原文直链按钮；版式标记为 `INFERRED`） |
+| `/article/:id` | 通知详情提供官方原文入口。教学新闻在站内展示已有图文和可核实的摘要，正文缺失时标明待补充。 |
 | `/assistant` | 教务智能体扩展预留位（V1 默认 `featureEnabled: false`，不在首页渲染悬浮气泡） |
 | 业务系统与外部链接 | 8 项业务系统及官方子栏目通过 `PortalLink` 新窗口打开已核实 URL（`rel="noopener noreferrer"`）；需认证系统显式标注“需官方登录” |
 

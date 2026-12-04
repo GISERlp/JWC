@@ -85,8 +85,11 @@ export interface ArticleRecord {
   localRoute: string;
   image?: string;
   imageSource?: string;
+  imageCaption?: string;
+  alternateSource?: { label: string; url: string };
   summary: string | null;
   bodyHtml: string | null;
+  newsBody?: { kind: 'full' | 'summary'; paragraphs: string[] };
   capturedAt: string;
   evidenceStatus: VerificationStatus;
 }

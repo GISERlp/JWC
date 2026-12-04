@@ -100,7 +100,7 @@ test.describe('LZU Academic Affairs Portal V1 — E2E & Compliance Suite', () =>
     // LZU identity present, zero SDU leakage
     expect(audit.bodyText).toContain('兰州大学');
     expect(audit.bodyText).toContain('改造演示原型');
-    expect(audit.bodyText).toContain('发布日期未核实');
+    expect(audit.bodyText).toContain('日期未核实');
     expect(audit.bodyText).not.toContain('山东大学');
     expect(audit.bodyText).not.toContain('本科生院');
     expect(audit.bodyText).not.toContain('山大');
@@ -229,6 +229,14 @@ test.describe('LZU Academic Affairs Portal V1 — E2E & Compliance Suite', () =>
     // Article with verified local photo
     await page.goto('/article/news-1', { waitUntil: 'networkidle' });
     await expect(page.locator('.article-figure img')).toBeVisible();
+    await expect(page.locator('.news-detail__pending')).toContainText('正文待补充');
+    await expect(page.locator('.news-detail__paper a[target="_blank"]')).toHaveCount(0);
+
+    // News with locally rendered content
+    await page.goto('/article/news-6', { waitUntil: 'networkidle' });
+    await expect(page.locator('.news-detail__body h2')).toHaveText('报道摘要');
+    await expect(page.locator('.news-detail__body p')).toHaveCount(3);
+    await expect(page.locator('.news-detail__paper a[target="_blank"]')).toHaveCount(0);
 
     // Reserved assistant slot & 404 route
     await page.goto('/assistant', { waitUntil: 'networkidle' });

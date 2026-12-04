@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'LZU Portal Serif';
+  src: local('SourceHanSerifCN-Regular'), url('/assets/fonts/LzuSerifCN-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LZU Portal Serif';
+  src: local('SourceHanSerifCN-Bold'), url('/assets/fonts/LzuSerifCN-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root,
 [data-theme='lzu-blue'] {
   /* Fluid proportional unit matching SDU 1920px = 100px cadence without breaking root rem a11y */
@@ -58,7 +74,7 @@
   --shadow-service: 0 12px 24px rgba(0, 20, 44, 0.14);
 
   /* Typography stacks */
-  --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-serif: 'Source Han Serif CN', 'Source Han Serif SC', 'LZU Portal Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
   --font-numeric: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
   --font-sans: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif;
 
