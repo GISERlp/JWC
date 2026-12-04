@@ -178,7 +178,7 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   transition: opacity var(--dur-base) ease, background var(--dur-base) ease;
 }
 
-/* 下拉后：保持与顶部首屏一致的柔雾青蓝渐变（顶部通透微融、向下自然渐隐至透明，不压出厚重深色条），保留白字白徽与细线 */
+/* 下拉后：保持与顶部首屏一致的柔雾青蓝渐变（顶部通透、向下自然渐隐至透明，不压出厚重深色条或白线） */
 .portal-header.is-scrolled {
   background: transparent;
   border-bottom-color: transparent;
@@ -190,23 +190,14 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
   height: 140%;
   background: linear-gradient(
     180deg,
-    rgba(8, 38, 66, 0.86) 0%,
-    rgba(12, 49, 78, 0.66) 58%,
-    rgba(12, 49, 78, 0.16) 84%,
+    rgba(5, 32, 53, 0.87) 0%,
+    rgba(8, 45, 65, 0.63) 58%,
     transparent 100%
   );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-}
-
-.portal-header.is-scrolled .portal-header__inner {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
 }
 
 .portal-header.is-scrolled .portal-nav__link {
-  text-shadow: 0 1px 6px rgba(4, 20, 40, 0.42);
+  text-shadow: 0 1px 6px rgba(4, 20, 40, 0.45);
 }
 
 .portal-header__inner {
@@ -438,6 +429,11 @@ async function handleKeydown(event: KeyboardEvent, item: NavItem) {
 
 .portal-header--home .portal-header__inner {
   border-bottom: 1px solid rgba(255,255,255,.32);
+  transition: border-color var(--dur-base) ease;
+}
+
+.portal-header--home.is-scrolled .portal-header__inner {
+  border-bottom-color: transparent;
 }
 
 .portal-header--home .portal-header__logo {

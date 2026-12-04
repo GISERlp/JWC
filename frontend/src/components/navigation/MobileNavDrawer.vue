@@ -181,7 +181,7 @@ const toggleExpand = (id: string) => {
     align-items: center;
     justify-content: space-between;
     background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    border-bottom: 1px solid transparent;
   }
 
   .mobile-header__bar::before {
@@ -193,18 +193,11 @@ const toggleExpand = (id: string) => {
     pointer-events: none;
     background: linear-gradient(
       180deg,
-      rgba(8, 38, 66, 0.86) 0%,
-      rgba(12, 49, 78, 0.64) 60%,
+      rgba(5, 32, 53, 0.87) 0%,
+      rgba(8, 45, 65, 0.63) 58%,
       transparent 100%
     );
     transition: opacity var(--dur-base) ease;
-  }
-
-  .mobile-header.is-scrolled .mobile-header__bar::before {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   }
 
   .mobile-header__logo {
