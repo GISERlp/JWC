@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兰州大学教务处门户改版 · 三版本静态预览对比</title>
+  <style>
+    :root {
+      --lzu-blue: #00356b;
+      --lzu-deep: #072447;
+      --lzu-mid: #164b86;
+      --gold: #c59a45;
+      --gold-soft: #eecca2;
+      --paper: #f7f4f0;
+      --ink: #222933;
+      --muted: #5f6876;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+      background: linear-gradient(180deg, #f5f2ec 0%, #ffffff 55%, #f2eee6 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      background: linear-gradient(145deg, #072447 0%, #0d3a6d 58%, #184e88 100%);
+      color: #fff;
+      padding: 46px 24px 52px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(238,204,162,.5);
+      background: rgba(255,255,255,.08);
+      color: var(--gold-soft);
+      font-size: 12px;
+      letter-spacing: .06em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: "Source Han Serif CN", "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: .03em;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin-top: 12px;
+      max-width: 760px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.84);
+    }
+    main { flex: 1 0 auto; padding: 40px 24px 56px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e6dfd4;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(7, 36, 71, 0.07);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(7, 36, 71, 0.13);
+    }
+    .card__bar { height: 6px; }
+    .card--blue .card__bar { background: linear-gradient(90deg, #00356b, #1e50a2); }
+    .card--dunhuang .card__bar { background: linear-gradient(90deg, #8b4d2a, #c89643, #4c7c69); }
+    .card--fusion .card__bar { background: linear-gradient(90deg, #00356b 0%, #1c5391 52%, #c59a45 100%); }
+    .card__body { padding: 24px 24px 22px; flex: 1 1 auto; display: flex; flex-direction: column; }
+    .card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 3px;
+    }
+    .card--blue .tag { background: #e8f0fa; color: #00356b; }
+    .card--dunhuang .tag { background: #f8efe1; color: #8c5222; }
+    .card--fusion .tag { background: #fdf5e6; color: #7a5210; border: 1px solid rgba(197,154,69,.45); }
+    .branch { font-family: Consolas, monospace; font-size: 11.5px; color: #7b8494; }
+    .card h2 {
+      font-family: "Source Han Serif CN", "Songti SC", Georgia, serif;
+      font-size: 21px;
+      color: var(--lzu-deep);
+      margin-bottom: 10px;
+    }
+    .card__desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .points {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: #364152;
+      flex: 1 1 auto;
+    }
+    .points li { padding-left: 16px; position: relative; line-height: 1.55; }
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .card--blue .points li::before { background: #1e50a2; }
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .btn--primary { background: var(--lzu-blue); color: #fff; }
+    .btn--primary:hover { background: var(--lzu-mid); }
+    .card--dunhuang .btn--primary { background: #8c4d27; }
+    .card--dunhuang .btn--primary:hover { background: #a45b2f; }
+    .card--fusion .btn--primary { background: linear-gradient(135deg, #00356b, #144880); }
+    .card--fusion .btn--primary:hover { background: linear-gradient(135deg, #0d457f, #1c5ba0); }
+    .btn--ghost {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border: 1px solid #d8d1c5;
+      color: #3c4654;
+      background: #faf8f5;
+      font-weight: 500;
+    }
+    .btn--ghost:hover { border-color: var(--lzu-blue); color: var(--lzu-blue); }
+    .note {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid #e6dfd4;
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .note strong { color: var(--lzu-deep); }
+    footer {
+      text-align: center;
+      padding: 18px 24px 26px;
+      font-size: 12px;
+      color: #828b99;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">改造演示原型 · 非正式官网 · 纯前端静态托管</span>
+      <h1>兰州大学教务处门户改版 — 三版本对比预览</h1>
+      <p>
+        本页面汇总了当前团队研发的三个前端视觉与功能方案，无需本地安装 Node 环境，点击下方卡片即可在浏览器直接体验完整交互、栏目列表与文章详情，页面左下角随时可一键切换版本。
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <article class="card card--fusion">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="tag">推荐对比 · 融合版</span>
+              <span class="branch">feat/lzu-blue-dunhuang-fusion</span>
+            </div>
+            <h2>兰大蓝 × 敦煌融合版</h2>
+            <p class="card__desc">以兰州大学校色青金蓝为主视觉骨架，克制融入精修后的敦煌泥金卷轴、宝相花纹样与飞天/九色鹿点缀。</p>
+            <ul class="points">
+              <li>完整整合首屏校园实景、教学新闻精修与 WOFF2 思源宋体子集</li>
+              <li>整合 10 条核实通知日期、补全标题、13 个官方附件直链与详情页折叠横幅</li>
+              <li>下拉导航保持通透青蓝渐变，所有敦煌纹样均已完成防裁切与对齐精修</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--primary" href="./fusion/">进入预览 →</a>
+              <a class="btn btn--ghost" href="./fusion/" target="_blank" rel="noopener">新窗口 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--blue">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="tag">主干基线 · 兰大蓝</span>
+              <span class="branch">develop</span>
+            </div>
+            <h2>纯兰大蓝现代版</h2>
+            <p class="card__desc">保留高校门户清爽现代的蓝色学术视觉，已合并导航首屏服务栏改版与教学新闻动态精修模块。</p>
+            <ul class="points">
+              <li>全站兰大校色主视觉，无传统彩绘装饰，界面简洁庄重</li>
+              <li>包含至公堂校园实景轮播、积石堂剪影四列服务手风琴</li>
+              <li>包含教学新闻轮播时间轴、本地摘要详情页与 1.44 MB WOFF2 宋体</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--primary" href="./blue/">进入预览 →</a>
+              <a class="btn btn--ghost" href="./blue/" target="_blank" rel="noopener">新窗口 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--dunhuang">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <div class="card__top">
+              <span class="tag">特色方案 · 敦煌风</span>
+              <span class="branch">dev</span>
+            </div>
+            <h2>全站敦煌主题版</h2>
+            <p class="card__desc">以河西走廊敦煌壁画赭红、石绿、泥金与宣纸暖调为核心视觉，突出甘肃地域文化辨识度。</p>
+            <ul class="points">
+              <li>全站暖宣纸底色与敦煌矿物质色系，风格高度统一</li>
+              <li>包含逐条对照官网核实的通知公告数据、官方附件列表与详情页壁画侧栏</li>
+              <li>适合与兰大蓝主干版及融合版同屏对比文化气质与可读性</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn--primary" href="./dunhuang/">进入预览 →</a>
+              <a class="btn btn--ghost" href="./dunhuang/" target="_blank" rel="noopener">新窗口 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>说明：</strong>三个演示站点均为独立构建的纯前端静态原型，不连接原网站后端，也不提供或采集任何账号登录凭据；业务系统与原文链接均指向兰州大学教务处公开官方页面。如需隐藏任一页面左下角的版本切换浮条，点击浮条右侧的 <code>×</code> 即可。
+      </div>
+    </div>
+  </main>
+
+  <footer>兰州大学教务处前端改版项目组 · 三版本静态对比预览</footer>
+</body>
+</html>
